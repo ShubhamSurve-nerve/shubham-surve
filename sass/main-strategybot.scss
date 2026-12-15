@@ -1,0 +1,42 @@
+@import 'strategybot/abstracts/variables';
+@import 'strategybot/abstracts/mixins';
+@import 'strategybot/abstracts/utils';
+@import 'strategybot/abstracts/animations';
+
+@import 'strategybot/base/reset';
+@import 'strategybot/base/base';
+@import 'strategybot/base/typography';
+
+@import 'strategybot/components/global-search';
+@import 'strategybot/components/trade-container';
+@import 'strategybot/components/payoff-chart';
+@import 'strategybot/components/cta-insights';
+@import 'strategybot/components/insights';
+@import 'strategybot/components/checkbox';
+@import 'strategybot/components/toggle';
+@import 'strategybot/components/mc-datepicker';
+@import 'strategybot/components/settings';
+@import 'strategybot/components/symbol-info';
+@import 'strategybot/components/trades-added';
+@import 'strategybot/components/add-trade';
+@import 'strategybot/components/trade-edit';
+@import 'strategybot/components/breakeven';
+@import 'strategybot/components/direction-switch';
+@import 'strategybot/components/imp-information';
+@import 'strategybot/components/iepcheckbox';
+@import 'strategybot/components/trade-marketdepth';
+
+@import 'strategybot/layout/header';
+@import 'strategybot/layout/toggle-area';
+@import 'strategybot/layout/oc-table';
+
+@import 'strategybot/pages/strategy-init';
+@import 'strategybot/pages/strategy-manage';
+@import 'strategybot/pages/strategy-execute';
+@import 'strategybot/pages/option-chain';
+@import 'strategybot/pages/payoff-analyzer';
+@import 'strategybot/pages/readymade-strategy';
+@import 'strategybot/pages/backtest';
+@import 'strategybot/pages/autobot';
+@import 'strategybot/pages/backtest-analysis';
+@import 'strategybot/pages/transaction_details.scss';

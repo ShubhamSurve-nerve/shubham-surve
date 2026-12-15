@@ -1,0 +1,334 @@
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
+    <meta name="theme-color" content="#EBF8FA" />
+    <% if(initialParams.path == 'strategybot') { %>
+        <title>Strategy Bot</title>
+    <% } else { %>
+        <title>OneTouch</title>
+    <% } %>
+
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" onerror="this.onerror=null; this.href='<%= assetPath(`/css/external/Roboto-font/style.css`, initialParams.CDN, initialParams.env) %>'">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet" onerror="this.onerror=null; this.href='<%= assetPath(`/css/external/Inter-font/style.css`, initialParams.CDN, initialParams.env) %>'">
+
+    <!-- <link href="https://cdn.jsdelivr.net/npm/mc-datepicker/dist/mc-calendar.min.css" rel="stylesheet" /> -->
+    <% if(initialParams.path == 'payoff' || initialParams.path == 'strategybot') { %>
+        <link href="<%= assetPath('/css/external/jsdelivr_mc-calendar.min.css', initialParams.CDN, initialParams.env) %>" rel="stylesheet" />
+        <link rel="stylesheet" href="<%= assetPath('/css/error-style.css', initialParams.CDN, initialParams.env) %>">
+    <% } %>
+    <% if(initialParams.path == 'insta') { %>
+        <link rel="stylesheet" href="<%= assetPath('/css/error-style.css', initialParams.CDN, initialParams.env) %>">
+          <% if(initialParams.env == 'prod') { %>
+            <link rel="stylesheet" href="<%= assetPath('/css/style-insta.css', initialParams.CDN, initialParams.env) %>">
+        <% } else { %>
+            <link rel="stylesheet" href="<%= initialParams.CDN %>/css/style-insta.css?<%= initialParams.cacheVersion %>">
+        <% } %>
+    <% } else if(initialParams.path == 'strategybot') { %>
+        <% if(initialParams.env == 'prod') { %>
+            <link rel="stylesheet" href="<%= assetPath('/css/style-strategybot.css', initialParams.CDN, initialParams.env) %>">
+        <% } else { %>
+            <link rel="stylesheet" href="<%= initialParams.CDN %>/css/style-strategybot.css?<%= initialParams.cacheVersion %>">
+        <% } %>
+    <% } else { %>
+        <% if(initialParams.env == 'prod') { %>
+            <link rel="stylesheet" href="<%= assetPath('/css/style.css', initialParams.CDN, initialParams.env) %>">
+        <% } else { %>
+            <link rel="stylesheet" href="<%= initialParams.CDN %>/css/style.css?<%= initialParams.cacheVersion %>">
+        <% } %>
+    <% } %>
+    <!-- <script defer src="https://cdn.jsdelivr.net/npm/mc-datepicker/dist/mc-calendar.min.js"></script> -->
+    <!-- <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>     -->
+    <!-- <script defer src="js/external/jsdelivr_chart.js"></script>     -->
+    <!-- <script type="text/javascript" src="https://code.jquery.com/jquery-1.12.0.min.js"></script> -->
+    <!-- <script type="text/javascript" src="js/external/jquery-1.12.0.min.js"></script> -->
+
+    <!-- Drum js and Hammer js for time picker -->
+    <!-- <link href="http://www.jqueryscript.net/css/jquerysctipttop.css" rel="stylesheet" type="text/css"> -->
+    <link href="<%= assetPath('/css/external/jqueryscripttop.css', initialParams.CDN, initialParams.env) %>" rel="stylesheet" type="text/css">
+    <!-- <script defer src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script> -->
+    <!-- <script defer src="js/external/jquery-1.10.2.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js"></script>
+    <!-- <script defer src="js/external/jquery-3.7.0.min.js"></script> -->
+
+    <script nonce="<%= cspNonce %>">
+        if (!window.jQuery) {
+            document.write('<script src="<%= assetPath(`/js/external/jquery@3.7.0/jquery.min.js`, initialParams.CDN, initialParams.env) %>"><\/script>');
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/hacktimer@1.1.3/HackTimer.min.js"></script>
+
+    <script nonce="<%= cspNonce %>">
+        var isHackTimerLoaded = !window.setTimeout.toString().includes('[native code]');
+
+        if (!isHackTimerLoaded) {
+            document.write('<script src="<%= assetPath(`/js/external/HackTimer.min.js`, initialParams.CDN, initialParams.env) %>"><\/script>');
+        }
+    </script>
+
+    <% if(initialParams.env != 'dev') { %>
+          <script nonce="<%= cspNonce %>">
+            (function (s, t, a, n) {
+              s[t] || (s[t] = a, n = s[a] = function () { n.q.push(arguments) },
+                n.q = [], n.v = 2, n.l = 1 * new Date)
+            })(window, "InstanaEumObject", "ineum");
+            ineum('reportingUrl', 'https://lapi.kotaksecurities.com/eum/');
+            ineum('key', '5ILgCuJwQXiwlB-q_0XH4A');
+            ineum('trackSessions');
+            ineum('allowedOrigins', [/.api\.kotaksecurities\.online./i, /.lapi\.kotaksecurities\.com./i, /.hsi\.kotaksecurities\.online./i, /.hsi\.kotaksecurities\.com./i, /.mksapi\.kotaksecurities\.com./i, /.onetouchcug\.kotaksecurities\.com./i]);
+          </script>
+          <script defer crossorigin="anonymous" src="https://lapi.kotaksecurities.com/eum/eum.min.js"></script>
+    <% } %>
+
+      
+    <% if(initialParams.path == 'payoff') { %>
+        <% if(initialParams.env == 'prod') { %>
+            <script defer src="<%= assetPath('/js/external/jsdelivr_chart.js', initialParams.CDN, initialParams.env) %>"></script>
+            <script defer src="<%= assetPath('/js/hammer.min.js', initialParams.CDN, initialParams.env) %>"></script>
+            <script defer src="<%= assetPath('/js/hammer.fakemultitouch.js', initialParams.CDN, initialParams.env) %>"></script>
+            <link rel="stylesheet" href="<%= assetPath('/css/drum.css', initialParams.CDN, initialParams.env) %>">
+            <script defer src="<%= assetPath('/js/drum.js', initialParams.CDN, initialParams.env) %>"></script>
+        <% } else { %>
+            <script defer src="js/external/jsdelivr_chart.js"></script>
+            <script defer src="js/hammer.min.js"></script>
+            <script defer src="js/hammer.fakemultitouch.js"></script>
+            <link rel="stylesheet" href="css/drum.css">
+            <script defer src="js/drum.js"></script>
+        <% } %>
+
+        <% if(initialParams.env == 'dev') { %>
+            <script defer src="js/socket.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/validate.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/main.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/mc-calendar.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/chart.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/option-chain.js?<%= initialParams.cacheVersion %>"></script>
+        <% } else { %>
+             <script defer src="<%= assetPath('/js/index-payoff.min.js', initialParams.CDN, initialParams.env) %>"></script>
+        <% } %>
+
+    <% } else if(initialParams.path == 'alert') { %>
+        <% if(initialParams.env == 'dev') { %>
+            <script defer src="js/socket.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/validate.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/main.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/alerts.js?<%= initialParams.cacheVersion %>"></script>
+        <% } else { %>
+            <script defer src="<%= assetPath('/js/index-alert.min.js', initialParams.CDN, initialParams.env) %>"></script>
+        <% } %>
+
+    <% } else if(initialParams.path == 'insta') { %>
+        <script defer src="<%= assetPath('/js/external/jsdelivr_chart.js', initialParams.CDN, initialParams.env) %>"></script>
+        <!-- <script src="https://preferred.kotaksecurities.com/pubapi/sdk/js/1.0.0/client.js"></script> -->
+        <script src="https://preferred.kotaksecurities.com/pubapi/sdk/js/1.0.0/client.js"></script>
+
+        <script nonce="<%= cspNonce %>">
+            if (!window.PubAPI) {
+                document.write('<script src="<%= assetPath(`/js/external/pubapi-client.js`, initialParams.CDN, initialParams.env) %>"><\/script>');
+            }
+        </script>
+        <% if(initialParams.env == 'dev') { %>
+            <script defer src="js/insta/socket.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/main.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/option-chain.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/chart.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/dummy-data.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/vikas.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/insta/brokerage-integration.js?<%= initialParams.cacheVersion %>"></script>
+        <% } else { %>
+            <script defer src="<%= assetPath('/js/index-insta.min.js', initialParams.CDN, initialParams.env) %>"></script> 
+        <% } %>
+
+        <!-- Added by Ankit for Trading view chart -->
+        <!-- <script src="js/insta/external/jquery-1.12.0.min.js"></script> -->
+        <script src="<%= assetPath('/js/insta/external/moment.min.js', initialParams.CDN, initialParams.env) %>"></script>
+        <script src="<%= assetPath('/js/insta/external/datafeeds/udf/dist/bundle.js', initialParams.CDN, initialParams.env) %>"></script>
+        <script src="<%= assetPath('/js/insta/external/charting_library/charting_library.js', initialParams.CDN, initialParams.env) %>"></script>
+
+        <!-- <script nonce="<%= cspNonce %>" type="text/javascript">
+            var clevertap = {event:[], profile:[], account:[], onUserLogin:[], notifications:[], privacy:[]};
+        // replace with the CLEVERTAP_ACCOUNT_ID with the actual ACCOUNT ID value from your Dashboard -> Settings page
+       clevertap.account.push({ "id": "R7R-R87-9K7Z" }, "in1");
+       clevertap.privacy.push({optOut: false}); //set the flag to true, if the user of the device opts out of sharing their data
+       clevertap.privacy.push({useIP: false}); //set the flag to true, if the user agrees to share their IP data
+        (function () {
+                var wzrk = document.createElement('script');
+                wzrk.type = 'text/javascript';
+                wzrk.async = true;
+                wzrk.src = ('https:' == document.location.protocol ? 'https://d2r1yp2w7bby2u.cloudfront.net' : 'http://static.clevertap.com') + '/js/clevertap.min.js';
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(wzrk, s);
+         })();
+       </script> -->
+    
+
+    </script>
+    <% } else if(initialParams.path == 'strategybot') { %>
+        <% if(initialParams.env == 'prod') { %>
+            <script defer src="<%= assetPath('/js/external/jsdelivr_chart.js', initialParams.CDN, initialParams.env) %>" async></script>
+            <script defer src="<%= assetPath('/js/hammer.min.js', initialParams.CDN, initialParams.env) %>"></script>
+            <script defer src="<%= assetPath('/js/hammer.fakemultitouch.js', initialParams.CDN, initialParams.env) %>"></script>
+            <link rel="stylesheet" href="<%= assetPath('/css/sb-drum.css', initialParams.CDN, initialParams.env) %>">
+            <script defer src="<%= assetPath('/js/strategybot/sb-drum.js', initialParams.CDN, initialParams.env) %>" async></script>
+        <% } else { %>
+            <script defer src="js/external/jsdelivr_chart.js" async></script>
+            <script defer src="js/hammer.min.js"></script>
+            <script defer src="js/hammer.fakemultitouch.js"></script>
+            <link rel="stylesheet" href="css/sb-drum.css">
+            <script defer src="js/strategybot/sb-drum.js" async></script>
+        <% } %>
+        <!-- <script src="https://preferred.kotaksecurities.com/pubapi/sdk/js/1.0.0/client.js" async onerror="var s=document.createElement('script');s.src='<%= assetPath(`/js/external/pubapi-client.js`, initialParams.CDN, initialParams.env) %>';document.head.appendChild(s);"></script> -->
+        <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script> -->
+        
+        <% if(initialParams.env == 'dev') { %>
+            <!-- <script defer src="js/strategybot/sb_waitlist.js?<%= initialParams.cacheVersion %>"></script>   -->
+            <script defer src="js/strategybot/mc-calendar.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/utils.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/socket.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/validate.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/main.js?<%= initialParams.cacheVersion %>"></script>    
+            <script defer src="js/strategybot/chart.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/option-chain.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/strategy.js?<%= initialParams.cacheVersion %>"></script>
+            <script defer src="js/strategybot/debug-utility.js?<%= initialParams.cacheVersion %>"></script>    
+            <%if(initialParams.mode == 'web'){%>
+                <script defer src="js/strategybot/backtest.js?<%= initialParams.cacheVersion %>"></script>  
+                <script defer src="js/strategybot/backtest-chart.js?<%= initialParams.cacheVersion %>"></script> 
+                <script defer src="js/strategybot/backtest-transactiondetail.js?<%= initialParams.cacheVersion %>"></script> 
+                <script defer src="js/strategybot/autobot.js?<%= initialParams.cacheVersion %>"></script> 
+
+                <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+
+                <script nonce="<%= cspNonce %>">
+                    if (!window.jQuery) {
+                        document.write('<script src="<%= assetPath(`/js/external/jquery-latest/jquery.min.js`, initialParams.CDN, initialParams.env) %>"><\/script>');
+                    }
+                </script>
+
+                <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+                
+                <script nonce="<%= cspNonce %>">
+                    if(!window.moment) {
+                        document.write('<script src="<%= assetPath(`/js/external/moment.min.js`, initialParams.CDN, initialParams.env) %>"><\/script>');
+                    }
+                </script>
+                
+            <%}%> 
+        <% } else { %>
+            <script defer src="<%= assetPath('/js/index-strategybot.min.js', initialParams.CDN, initialParams.env) %>"></script>
+        <% } %>
+            <!-- <script nonce="<%= cspNonce %>" type="text/javascript">
+                var clevertap = {event:[], profile:[], account:[], onUserLogin:[], notifications:[], privacy:[]};
+                // replace with the CLEVERTAP_ACCOUNT_ID with the actual ACCOUNT ID value from your Dashboard -> Settings page
+                // clevertap.account.push({ "id": "TEST-8RZ-658-9K7Z" }, "in1");
+                clevertap.account.push({ "id": "R7R-R87-9K7Z" }, "in1");
+                clevertap.privacy.push({optOut: false}); //set the flag to true, if the user of the device opts out of sharing their data
+                clevertap.privacy.push({useIP: false}); //set the flag to true, if the user agrees to share their IP data
+                (function () {
+                    var wzrk = document.createElement('script');
+                    wzrk.type = 'text/javascript';
+                    wzrk.async = true;
+                    wzrk.src = ('https:' == document.location.protocol ? 'https://d2r1yp2w7bby2u.cloudfront.net' : 'http://static.clevertap.com') + '/js/clevertap.min.js';
+                    var s = document.getElementsByTagName('script')[0];
+                    s.parentNode.insertBefore(wzrk, s);
+                })();
+            </script> -->
+            <script nonce="<%= cspNonce %>" type="text/javascript">
+                (function (f, b) {
+                    if (!b.__SV) {
+                        var e, g, i, h;
+                        var hasRetriedMixpanelLoad = false;
+                        var mixpanelLocalLibUrl = "<%= assetPath('/js/external/mixpanel-2-latest.min.js', initialParams.CDN, initialParams.env) %>";
+                        var mixpanelCdnLibUrl = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL
+                            ? MIXPANEL_CUSTOM_LIB_URL
+                            : "file:" === f.location.protocol && "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//)
+                                ? "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"
+                                : "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";
+
+                        window.mixpanel = b;
+                        b._i = [];
+                        b.init = function (e, f, c) {
+                            function g(a, d) {
+                                var b = d.split(".");
+                                2 == b.length && ((a = a[b[0]]), (d = b[1]));
+                                a[d] = function () {
+                                    a.push([d].concat(Array.prototype.slice.call(arguments, 0)));
+                                };
+                            }
+
+                            var a = b;
+                            "undefined" !== typeof c ? (a = b[c] = []) : (c = "mixpanel");
+                            a.people = a.people || [];
+                            a.toString = function (a) {
+                                var d = "mixpanel";
+                                "mixpanel" !== c && (d += "." + c);
+                                a || (d += " (stub)");
+                                return d;
+                            };
+                            a.people.toString = function () {
+                                return a.toString(1) + ".people (stub)";
+                            };
+
+                            i = "disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");
+                            for (h = 0; h < i.length; h++) {
+                                g(a, i[h]);
+                            }
+
+                            var j = "set set_once union unset remove delete".split(" ");
+                            a.get_group = function () {
+                                function b(c) {
+                                    d[c] = function () {
+                                        call2_args = arguments;
+                                        call2 = [c].concat(Array.prototype.slice.call(call2_args, 0));
+                                        a.push([e, call2]);
+                                    };
+                                }
+
+                                for (var d = {}, e = ["get_group"].concat(Array.prototype.slice.call(arguments, 0)), c = 0; c < j.length; c++) {
+                                    b(j[c]);
+                                }
+
+                                return d;
+                            };
+                            b._i.push([e, f, c]);
+                        };
+
+                        b.__SV = 1.2;
+                        e = f.createElement("script");
+                        e.type = "text/javascript";
+                        e.async = !0;
+                        e.src = mixpanelCdnLibUrl;
+                        e.onerror = function () {
+                            // nTangle - Fallback to local Mixpanel library if CDN fails. Create new script element
+                            // instead of reusing the failed one to ensure proper load behavior.
+                            if (!hasRetriedMixpanelLoad) {
+                                hasRetriedMixpanelLoad = true;
+                                var fallbackScript = f.createElement("script");
+                                fallbackScript.type = "text/javascript";
+                                fallbackScript.async = !0;
+                                fallbackScript.src = mixpanelLocalLibUrl;
+                                var parentScript = f.getElementsByTagName("script")[0];
+                                parentScript.parentNode.insertBefore(fallbackScript, parentScript);
+                            }
+                        };
+                        g = f.getElementsByTagName("script")[0];
+                        g.parentNode.insertBefore(e, g);
+                    }
+                })(document, window.mixpanel || []);
+            
+                // Create an instance of the Mixpanel object
+                // UAT : f5715983c6059345f1216881ec0c1c2a
+                // PROD : 72e48e2a8e1ecf2697d1eb66b5b4ed8f
+                mixpanel.init('<%= (initialParams.mixpanelToken && initialParams.mixpanelToken.trim()) ? initialParams.mixpanelToken : "72e48e2a8e1ecf2697d1eb66b5b4ed8f" %>', {
+                    api_host: 'https://api-in.mixpanel.com',
+                    // autocapture: true,
+                    // track_pageview: "full-url",
+                });
+            </script>
+    <% } %>
+</head>

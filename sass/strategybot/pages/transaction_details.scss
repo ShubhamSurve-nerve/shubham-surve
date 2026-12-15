@@ -1,0 +1,527 @@
+#transactionOrderDetails-logo-cont{
+    .hidden-dEmpty{
+        display: none;
+    }
+    max-height: 500px;
+    width: 100%;
+    // border: 1px solid red;
+    padding-left: 8px;
+    padding-right: 8px;
+    margin-top: 8px;
+    // background-color: white;
+    
+    #transactionOrderDetails_subdiv{
+        //height: 558px;
+         border-radius: 3px;
+         background-color: #fff;
+         border-radius: 12px;
+        box-shadow: 0px 2px 4px 0px #1E88FA29;
+        box-shadow: 0px 1px 2px 0px #0000000A;
+        box-shadow: 0px 0px 1px 0px #00000014;
+
+    }
+    #transactionOrderDetails_heading{
+        //border: 1px solid rgb(251, 16, 16);
+        font-size: 20px;
+        font-weight: 700;
+        color: #2B3133E0;
+        padding: 16px 0px 16px 16px;
+        letter-spacing: 0.15%;
+    }
+    #subdiv_header{
+    //  border: 1px solid black;
+    justify-content: space-between;
+     display: flex;
+     gap: 20px;
+    //  padding: 10px;
+     .subdiv_header_child{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 14px;
+        color: #4b4b4b;
+        font-weight: 400;
+        span{
+            font-weight: 600;
+            color: #2B3133E0;
+            margin-left: 8px;
+        }
+     }
+     #input_div{
+        border: 2px solid #e2e2e2;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        padding: 5px;
+        width: 90px;
+       img{
+        margin-right: 10px;
+       }
+       p{
+        margin-left: 10px;
+       }
+     }
+    }
+    #hr1_separator{
+        border: 1px solid #e2e2e2;
+    }
+   .transation-types-btns{
+     display: flex;
+     gap: 8px;
+     padding: 16px;
+     .type-btn{
+        padding: 4px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        background-color: transparent;
+        color: #2B3133E0;
+        border: 1px solid #2B3133E0;
+        border-radius: 12px;
+        cursor: pointer;
+        height: 28px;
+        font-family: 'Roboto';
+     }
+     .active{
+        background-color: #0D4582;
+        color: white;
+     }
+   }
+    h2 {
+        color: #333;
+    }
+    #data_table_parentdiv{
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            thead{
+                border: none;
+                tr{
+                    th{
+                        color: #2B3133E0;
+                        letter-spacing: 0.5px;
+                        font-size: 12px;
+                        font-weight: 500;
+                        background-color: #F6F8F9;
+                    
+                    }
+                }
+                .thHead{
+                    border: none;
+                    text-align: center;
+                }
+            }
+            tbody{
+                border: none;
+                tr{
+                    border-bottom: 1px solid #EEF3F6;
+                    th{
+                        color: #2B3133E0;
+                        letter-spacing: 0.5px;
+                        font-size: 12px;
+                    }
+                    .bodytd{
+                        border: none;
+                        border-bottom: 1px solid #EEF3F6;
+                        div{
+                            display: flex;
+                            align-items: center;
+                        p{
+                            font-size: 14px;
+                            margin-left: 5px;
+                            margin-top: 4px;
+                        }
+                        }
+                    }
+                }
+            }
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            border: none;
+        // border: 1px solid #919191;
+            text-align: left;
+        }
+    }
+    #yearly-table-parentdiv{
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            table-layout: fixed;
+            thead {
+                border: none;
+                tr{
+                    th{
+                        height: 42px;
+                        color: #2B3133E0;
+                        letter-spacing: 0.5px;
+                        font-size: 12px;
+                        font-weight: 500;
+                        background-color: #F6F8F9;
+                        border: none;
+                        text-align: end;
+                    
+                    }
+                }
+            }
+            tbody{
+                 border: none;
+                tr{
+                    border-bottom: 1px solid #EEF3F6;
+                    td{
+                        height: 38px;
+                        color: #2B3133E0;
+                        letter-spacing: 0.5px;
+                        font-size: 14px;
+                        font-weight: 400;
+                        border: none;
+                        text-align: end;
+                    }
+                }
+            }
+        }
+   }
+    // td {
+    //     border: 1px solid #919191;
+    // }
+    .merged {
+        border-right: none;
+        text-align: left;
+        width: 440px;
+    
+    }
+    .tablennumIcons{
+        transition: 0.3s ease;
+    }
+    .tablennumIcons.rotate{
+        transform: rotate(180deg);
+    }
+
+    .next-to-merged {
+        border: none;
+        border-bottom: 1px solid #EEF3F6;
+        text-align: left;
+        color: #6e6d6d;
+        font-weight: 500;
+        font-size: 12px;
+    }
+    .merged_right {
+        border: none;
+        border-bottom: 1px solid #EEF3F6;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .pnlTextAlign{
+        text-align: center;
+    }
+    .next-to-merged_right {
+        border: none;
+        border-bottom: 1px solid #EEF3F6;
+        text-align: right;
+        font-weight: 500;
+        font-size: 12px;
+    }
+    .entryexit_time{
+        border: none;
+        border-bottom: 1px solid #EEF3F6;
+        color: #424F56;
+        letter-spacing: 0.25%;
+        font-size: 14px;
+        font-weight: 400;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #29a3e5;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #4b9bc6;
+    }
+    
+}
+
+.trade-history-bottompanel{
+        height: 52px;
+        width: 100%;
+        background-color: #fff;
+        position: sticky;
+        bottom: 0.5rem;
+        box-shadow: 0px -2px 14px 0px #0000001A;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        display: flex;
+        align-items: center;
+        padding-left: 1.6rem;
+        .trade-history-text{
+            font-size: 14px;
+            font-weight: 400;
+            font-family: 'roboto';
+            color: #2B3133E0;
+        }
+    }
+#paginationDiv{
+    display: flex;
+    // padding: 10px;
+    align-items: center;
+    background-color: white;
+   // padding-right: 22px;
+    // #downloadCSV{
+    //     height: 20px;
+    //     width: 15px;
+    // }
+    #textdiv{
+        font-size: 12px;
+        color: #0D4582;
+        font-weight: 500;
+        padding: 16px;
+        span{
+            color: #5f5d5d;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    }
+    #paginationBtnDiv{
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       font-size: 16px;
+       gap: 8px;
+       padding-right: 16px;
+       .arrows{
+        color: black;
+        float: left;
+        padding: 8px 8px;
+        text-decoration: none;
+        transition: background-color .3s;
+        font-size: 22px;
+        cursor: pointer;
+       }
+       .parentOfallBtns{
+         display: flex;
+         gap: 8px;
+         max-width: 80px;
+         overflow: scroll;
+         scrollbar-width: none;
+         color: #0D4582;
+       }
+       .btnDiv{
+        color: #2B3133B2;
+        font-weight: 500;
+        font-size: 18px;
+       }
+       .activeBtnDiv{
+        //background-color: #ebf8fa;
+        color: #0D4582;
+       }
+       
+       .pageBtns{
+            padding: 10px 5px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #0D4582;
+            border-radius: 0px;
+            cursor: pointer;
+       }
+       .active{
+        font-size: 16px;
+        color: #0D4582;
+        cursor: pointer;
+       }
+    
+    #paginatedBtns:hover:not(.active) {
+        background-color: #ffffff;
+        color: #0D45824D;
+    }
+    
+    }
+}
+#paginationDiv_yearlyData{
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    #textdiv_yearlyData{
+        font-size: 12px;
+        color: #0d4582;
+        font-weight: 500;
+        padding: 16px;
+    }
+    #paginationBtnDiv_yearlyData{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        gap: 8px;
+        padding-right: 16px;
+        .btnDiv {
+            color: #2B3133B2;
+            font-weight: 500;
+            font-size: 18px;
+        }
+        .activeBtnDiv{
+            //background-color: #ebf8fa;
+            color: #0D4582;
+        }
+        .parentOfallBtns_yr {
+            display: flex;
+            gap: 8px;
+            max-width: 80px;
+            overflow: scroll;
+            scrollbar-width: none;
+            color: #0d4582;
+        }
+    }
+}
+.dark-theme{
+    #paginationDiv{
+        background-color: #1d242a;  
+        #paginationBtnDiv .pageBtns{
+            background-color: #1d242a;  
+        }
+        #paginationBtnDiv .active{
+           color: #317CCC; 
+        }
+        #textdiv{
+            color: #317CCC; 
+        }
+        #paginationBtnDiv .btnDiv {
+            color: #f5fafcf5;
+        }
+        #paginationBtnDiv .activeBtnDiv {
+            color: #317CCC;
+        }
+    }
+    #paginationDiv_yearlyData{
+        background-color: #1d242a;  
+        #paginationBtnDiv_yearlyData .btnDiv{
+            background-color: #1d242a;  
+        }
+        #paginationBtnDiv_yearlyData .active{
+           color: #317CCC; 
+        }
+        #textdiv_yearlyData{
+            color: #317CCC; 
+        }
+        #paginationBtnDiv_yearlyData .btnDiv {
+            color: #f5fafcf5;
+        }
+        #paginationBtnDiv_yearlyData .activeBtnDiv {
+            color: #317CCC;
+        }
+    }
+    #parentdiv__pnlbardiv .pnlbardiv__pnl{
+        border: 1px solid rgb(255 255 255 / 16%);
+    }
+    #transactionOrderDetails-logo-cont{
+        background-color: #181818;
+        #transactionOrderDetails_subdiv{
+            background-color: #1d242a;
+            color: #fff;
+           // height: 558px;
+        }
+
+       .transation-types-btns {
+         .type-btn{
+           color: #f5fafc;
+           border: 1px solid #f5fafc;
+         }
+         .active{
+            background-color: #029fed;
+            border: 1px solid #029fed;
+         }
+        
+       }
+       #yearly-table-parentdiv{
+        table{
+            thead{
+                tr{
+                    th{
+                      background-color: #101419;
+                      color: #f5fafc;
+                    }
+                }
+            }
+            tbody{
+                tr{
+                    border-bottom: 1px solid rgba(181, 196, 204, .15);
+                    td{
+                        color: #8F9FA8;
+                    }
+                }
+            }
+        }
+       }
+        
+        #transactionOrderDetails_heading{
+            color: #d5d9db;
+        }
+        #data_table_parentdiv{
+            table{
+                thead{
+                    tr{
+                        th{
+                            background-color: #101419;  
+                            color: #F5FAFC;
+                        }
+                    }
+                }
+            }
+        }
+    }
+     .trade-history-bottompanel{
+          background-color: #1d242a;
+          position: sticky;
+        bottom: 0.5rem;
+            .trade-history-text{
+                color: #d5d9db;
+            }
+       }
+    #transactionOrderDetails-logo-cont #subdiv_header .subdiv_header_child{
+        color: #d5d9db;
+        span{
+            color: #d5d9db;  
+        }
+    }
+    #transactionOrderDetails-logo-cont #hr1_separator{
+        border: 1px solid rgba(181, 196, 204, .15);
+    }
+    #transactionOrderDetails-logo-cont #data_table_parentdiv table tbody tr .bodytd{
+        border-bottom: 1px solid rgba(181, 196, 204, .15);
+    }
+    #transactionOrderDetails-logo-cont .entryexit_time{
+        border-bottom: 1px solid rgba(181, 196, 204, .15);
+        color: white;
+    }
+    #transactionOrderDetails-logo-cont .merged_right{
+        border-bottom: 1px solid rgba(181, 196, 204, .15);
+    }
+   
+    #transactionOrderDetails-logo-cont .next-to-merged_right{
+        border-bottom: 1px solid rgba(181, 196, 204, .15);
+    }
+     #transactionOrderDetails-logo-cont .darkThemeHeader{
+        border-bottom: none
+    }
+    .mainrow5{
+        #howtoUseDiv_viewStratDetail{
+            img{
+                height: 24px;
+                width: 24px;
+            }
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}
+
+

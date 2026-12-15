@@ -1,0 +1,84 @@
+1/2/2026, 5:31:20.783 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:31:21.856 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:31:21.911 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:31:22.968 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:31:24.451 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:31:52.213 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:33:11.387 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:35:52.603 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:35:53.361 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:36:13.842 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:37:43.026 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:19.902 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:39:20.569 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:39:20.608 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:39:20.632 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:20.637 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:20.640 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:22.156 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:22.321 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:22.327 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:22.915 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:23.336 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:23.551 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:24.866 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:39:25.309 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:39:25.351 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:39:25.578 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:26.781 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:27.374 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:27.717 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:40.484 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:39:40.599 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:15.514 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:40:18.751 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:40:18.796 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:40:18.828 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:18.834 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:18.838 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:18.841 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:19.760 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:20.487 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:21.055 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:29.385 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:40:29.842 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:40:29.876 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:40:31.144 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:40:31.970 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:19.828 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:41:21.307 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:41:21.410 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:41:23.139 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:25.490 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:50.419 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:41:53.235 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:41:53.729 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:41:53.763 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:41:55.023 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:55.608 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:41:55.646 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:41:57.428 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of undefined (reading 'Status') UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:57.956 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:41:58.152 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:00.295 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:16.359 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:42:20.472 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:42:20.510 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:42:20.535 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:20.539 pm : Error occured in marginCal : TypeError: Failed to fetch UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:21.304 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:22.851 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:42:26.741 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:43:26.183 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:43:26.664 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:43:26.754 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:43:35.182 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:43:37.937 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:43:37.970 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:43:39.032 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:43:41.617 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:44:03.950 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/2/2026, 5:44:04.782 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/2/2026, 5:44:04.821 pm : SLT page loaded: N3RV32o19_YI1LK
+1/2/2026, 5:44:06.999 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/2/2026, 5:44:08.987 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK

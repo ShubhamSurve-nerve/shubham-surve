@@ -1,0 +1,171 @@
+//readymade-strategies-balram
+.web{
+    .readymade-strat{
+      //padding: 0px 20px 0px 30px;
+      // box-shadow: 0px 2px 4px 0px #1E88FA29;
+      border-radius: 12px;
+      //height: calc(100vh - 171px);
+      margin-top: -8px;
+      padding-left: 24px;
+      padding-right: 24px;
+      .rm-empty-loader{
+        width: 50px;
+        height: 50px;
+        margin: 110px auto 0;
+        border:solid 5px #0d4582;
+        border-radius: 50%;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        -webkit-transition: all 0.5s ease-in;
+        -webkit-animation-name:rotate; 
+        -webkit-animation-duration: 1.0s; 
+        -webkit-animation-iteration-count:  infinite;
+        -webkit-animation-timing-function: linear;
+        transition: all 0.5s ease-in;
+        animation-name: rotate; 
+        animation-duration:1.0s; 
+        animation-iteration-count:  infinite;
+        animation-timing-function: linear; 
+      }
+      .rm-strat-toggles_wrapper{
+        background-color: antiquewhite;
+      }
+      .rm-strat-toggles_wrapper{
+        background-color: #F6F9F9;
+        height: 52px;
+        display: flex;
+        align-items: center;
+      }
+      .rm-toggle-wrapper{
+        background-color: #fff;
+        box-shadow: 0px 2px 4px 0px rgba(30, 136, 250, .16);
+        border-radius: 12px;
+        height:calc(100vh - 181px);
+      }
+      .rm-strat-toggles{
+        display: flex;
+        justify-content: space-between;
+        // gap:8px;
+        padding: 8px;
+        margin-left: 23px;
+        width: 435px;
+      }
+      .rmTypesBtns{
+        border-radius: 12px;
+        width: 77px;
+        height: 28px;
+        gap: 8px;
+        font-size: 14px;
+        color: #2B3133E0;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #2B3133E0;
+        cursor: pointer;
+      }
+      .active-startT-btn{
+        color: #fff;
+        background-color: #0d4582;
+        // height: 28px;
+        // width: 49px;
+      }
+      .rm-strate-type{
+        height: 125px;
+        width: 160px;
+        border: 1px solid #00000014;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        // align-items: center;
+        align-items: flex-start;
+        padding-left: 16px;
+        justify-content: center;
+        gap: 10px;
+      }
+      .rm-strates{
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top:10px;
+      }
+      .rm-renderall-strat{
+        //padding-bottom: 20px;
+        background: #fff;
+        overflow: scroll;
+        max-height: calc(100vh - 232px);
+      }
+      .rm-strats-card{
+        padding-left: 28px;
+        // width:1400px;
+        width: 100%;
+      }
+      .rm-strat-types-names_wrapper{
+        height: 52px;
+        display: flex;
+        align-items: center;
+        margin-top: 6px;
+      }
+      .rm-strat-types-names{
+        // padding-top: 20px;
+        padding-left: 3px;
+        // padding-bottom: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #2B3133B2;
+      }
+      .rm-strateName{
+        font-size: 14px;
+        font-weight: 500;
+        color: #2B3133E0;
+        max-height: calc(1.2rem * 2);
+        // align-self: flex-start;
+        //  margin-left: 12px;
+        // text-align: left;
+        // padding-top: 12px;
+        // padding-left: 16px;
+      }
+      .img-cont-rm{
+        display: flex;
+        height: 75px;
+        width: 128px;
+      }
+      .rm-strats-imgs{
+        height: 75px;
+        width: 164px;
+      }
+    }
+}
+
+.dark-theme{
+  .readymade-strat{
+    .rm-strat-toggles_wrapper{
+      background-color: #141a1f;
+    }
+    .rm-toggle-wrapper {
+      background-color: #1d242a;
+      box-shadow: 0px -3px 2px rgba(0, 0, 0, .08), 0px -5px 5px rgba(0, 0, 0, .08), 0px -5px 9px rgba(0, 0, 0, .08) !important;
+    }
+    .rmTypesBtns{
+      color: #F5FAFC;
+      border: 1px solid #F5FAFC;
+    }
+    .active-startT-btn{
+      background-color: #029FED;
+      border: 1px solid #029FED;
+    }
+    .rm-renderall-strat{
+      background : #1d242a;
+    }
+    .rm-strat-types-names{
+      color: #F5FAFC;
+    }
+    .rm-strateName{
+      color: #F5FAFC;
+    }
+    .rm-strate-type{
+     border: 1px solid #656f75;
+    }
+  }
+}

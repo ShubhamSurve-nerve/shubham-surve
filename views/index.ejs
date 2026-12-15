@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="no-scrollbar">
+
+<%- include('./partials/head'); %> 
+
+<% if (initialParams.theme === 'dark') { %> 
+    <!-- <body id="body" class="dark-theme"> -->
+    <% if (initialParams.mode === 'web') { %>
+        <body id="body" class="dark-theme web disableTextSelection <%= initialParams.path %>">
+    <% } else { %>
+        <body id="body" class="dark-theme disableTextSelection <%= initialParams.view %>">
+    <% } %>
+<% } else { %> 
+    <!-- <body id="body" class=""> -->
+    <% if (initialParams.mode === 'web') { %>
+        <body id="body" class="web disableTextSelection <%= initialParams.view %>">
+    <% } else { %>
+        <body id="body" class="disableTextSelection <%= initialParams.view %>">
+    <% } %>
+<% } %> 
+    <% if (initialParams.mode === 'web') { %>
+        <div id="main" class="<%= initialParams.path %>">
+            <% if(initialParams.path == 'payoff') {%>
+                <div class="main-payoff">
+                    <%- include('./partials/web/web'); %>   
+                </div>
+            <% } else if(initialParams.path == 'alert'){ %>   
+                
+                <!-- Rendering retry page when socket is not connected and hiding topbar and homealerts for web  -->
+                <div class="main-alerts">
+
+                    <%- include('./partials/top-bar'); %> 
+                    <%- include('./partials/web/home-alerts-web'); %>
+                    <%- include('./partials/web/create-modify-alert-web'); %>
+
+                </div>
+
+                <%- include('./partials/web/login-page-web', {alertNEOURL: initialParams.api.alertNEOURL}); %>
+                
+            <% } else if(initialParams.path == 'strategybot'){ %>
+                <div class="main-strategybot">
+                    <div id="wsStatus"></div>
+                    <%- include('./partials/web/strategybot/strategy-init-web', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %>
+                    <%- include('./partials/web/strategybot/web', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %>
+                    <%- include('./partials/web/strategybot/strategy-manage-web', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %> 
+                    <%- include('./partials/web/strategybot/backtest'); %> 
+                    <%- include('./partials/web/strategybot/backtest-analysis-web'); %> 
+                    <%- include('./partials/web/strategybot/transaction-orderdetails-web'); %> 
+                    <%- include('./partials/web/strategybot/autobot'); %> 
+                </div>
+                
+            <% } %> 
+        </div>
+        <%- include('./partials/web/retry-page-web'); %>
+        <% if(initialParams.path == 'payoff' || initialParams.path == 'strategybot') { %>
+            <%- include('./error/session-timeout-insta-mob'); %>
+        <% } %> 
+        
+    <% } else { %>
+        <div id="main" class="<%= initialParams.path %>" >
+
+            <% if(initialParams.path == 'payoff') {%>
+
+                    <%- include('./partials/top-bar'); %>
+                    <%- include('./partials/payoff-analyzer', { view: initialParams.view }) %> 
+                    <%- include('./partials/option-chain'); %>
+
+            <% } else if(initialParams.path == 'alert'){ %>
+
+                <div class="main-alerts">
+                    <%- include('./partials/top-bar'); %>
+                    <%- include('./partials/home-alerts'); %>
+                    <%- include('./partials/create-modify-alert'); %>
+                    <%- include('./partials/vikas'); %>
+                </div>
+
+                <%- include('./partials/login-page'); %>
+
+            <% } else if(initialParams.path == 'insta'){ %>
+
+                <div class="main-insta"  style="height: 100%;">
+                    <div id="wsStatus"></div>
+                    <%- include('./partials/insta/home'); %>                
+                    <%- include('./partials/insta/chart'); %>                
+                    <%- include('./partials/insta/bottom-panel'); %>
+                    <%- include('./partials/insta/vikas'); %>
+                </div>
+
+                <%- include('./error/session-timeout-insta-mob'); %>
+
+            <% } else if(initialParams.path == 'strategybot'){ %>
+                
+                <div class="main-strategybot" style="height: 100%;">
+                    <div id="wsStatus"></div>
+                    <%- include('./partials/strategybot/strategy-init'); %> 
+                    <div class="mobBody hidden-d" style="height: calc(100vh - 2px);">
+                        <div class="load hidden-d" id="duplicate-load" style="position: absolute; left: calc(50% - 30px); top: calc(50% - 86px); width: 60px; height: 60px; margin: 0 auto;"></div>
+                        <%- include('./partials/strategybot/top-bar', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %> 
+                        <%- include('./partials/strategybot/option-chain', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %>
+                        <%- include('./partials/strategybot/payoff-analyzer', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %> 
+                        <%- include('./partials/strategybot/strategy-execute', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %> 
+                    </div>
+                    <%- include('./partials/strategybot/strategy-manage', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %>
+                    <%- include('./partials/strategybot/global', {legsAddedLimit: initialParams.cache.legsAddedLimit}); %>
+                </div>
+                
+            <% } %>
+
+        </div>
+        <%- include('./partials/retry-page'); %>
+        <% if(initialParams.path == 'payoff' || initialParams.path == 'strategybot') { %>
+            <%- include('./error/session-timeout-insta-mob'); %> 
+        <% } %>
+    <% } %>
+
+    <%- include('./partials/network-error'); %>
+
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js"></script>
+    <script nonce="<%= cspNonce %>">
+        let status = '<%- status %>';
+        let message = '<%- message %>';
+        const cryptoJS = window.CryptoJS;
+
+        const deepFreeze = (value) => {
+            if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+                Object.getOwnPropertyNames(value).forEach((property) => deepFreeze(value[property]));
+                Object.freeze(value);
+            }
+            return value;
+        };
+        function decryptPayload(encryptedPayload, keyHex) {
+            const masterKey = cryptoJS.enc.Hex.parse(keyHex);
+            const encryptionKey = cryptoJS.HmacSHA256('render-payload-encryption', masterKey);
+            const authenticationKey = cryptoJS.HmacSHA256('render-payload-authentication', masterKey);
+            const authenticatedValue = `${encryptedPayload.iv}:${encryptedPayload.ciphertext}`;
+            const expectedMac = cryptoJS.HmacSHA256(authenticatedValue, authenticationKey).toString(cryptoJS.enc.Hex);
+
+            if (expectedMac !== encryptedPayload.mac) {
+                throw new Error('Payload authentication failed');
+            }
+
+            const plaintext = cryptoJS.AES.decrypt(
+                { ciphertext: cryptoJS.enc.Hex.parse(encryptedPayload.ciphertext) },
+                encryptionKey,
+                {
+                    iv: cryptoJS.enc.Hex.parse(encryptedPayload.iv),
+                    mode: cryptoJS.mode.CBC,
+                    padding: cryptoJS.pad.Pkcs7,
+                }
+            ).toString(cryptoJS.enc.Utf8);
+
+            return JSON.parse(plaintext);
+        }
+        const data = deepFreeze(decryptPayload(
+            JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(`<%- Buffer.from(JSON.stringify(data)).toString('base64') %>`), byte => byte.charCodeAt(0)))),
+            `<%- encryptionKey %>`
+        ));
+        const initialParams = deepFreeze(JSON.parse('<%- JSON.stringify(initialParams) %>'));
+        const api = data.api;
+        const cache = data.cache;
+        const CDN = data.CDN;
+        const credentials = deepFreeze(decryptPayload(
+            JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(`<%- Buffer.from(JSON.stringify(credentials)).toString('base64') %>`), byte => byte.charCodeAt(0)))),
+            `<%- encryptionKey %>`
+        ));
+        let cachePosition;
+        let cacheExchange;
+        let feedChacheExchange;
+        let feedExchangeToken;
+        let cachePositionToken;
+        let tempTrades = {};
+        let tempPositions;
+        let tokensCM;
+        let tokensFO;
+        let tokensBSE;
+        let tokensCD;
+        let tokensMCX;
+        let tokensBSEFO;
+        let tokensBSECM;
+        let positionsFetched;
+        // let alertsFetched;
+        // let getMaxAlertRes;
+        // let MaxAlerts;
+        // let UtilisedAlerts;
+        const theme = data.theme;
+        const path = data.path;
+        const env = data.env;
+        const prod_env = data.prod_env
+        const newMarginOldFormula = data.newMarginOldFormula
+        let urlContract;
+        let cacheVersion;
+        let cacheVersionPath;
+        //for checking the market hrs for insta only.
+        let disableMarketHrsflag;
+        let ucc;
+        let secondFlowInsta;
+        let fundsCMexchgToken;
+        let sbOpenMaxLimit;
+        let sbSavedMaxLimit;
+        let sbFAQ;
+        let sbHTU;
+        let isBseEnable;
+        let isMcxEnable;
+        let isWeekendOff;
+        let disabledWeekendDays;
+        let urlSymbolFlag;
+        let basketIDFlag;
+        let basketValues;
+        let legsAddedLimit;
+        let freezeLimitMultiplier;
+        let urlSymbol;
+        let journey;
+        let freezeLimitObj;
+        let indexPricePercent;
+        let stockPricePercent;
+        let MCX_SOCKET_SOURCE;
+
+      const GLOBAL_EXCHANGE_MAP = {
+        'NSEFO': 'NSE',
+        'NSECM': 'NSE',
+        'NSECD': 'NSE',
+        'BSEFO': 'BSE',
+        'BSECM': 'BSE',
+        'NSE': 'NSE',
+        'BSE': 'BSE',
+        'MCX': 'MCX'
+    };
+        // if (status == 401 || status == 500) {
+        if (status == 500) {
+            // alert(message);
+            // window.stop();
+            // location.reload();
+
+            // credentials = data.credentials;
+            cachePosition = cache.position;
+            cacheExchange = cache.exchange;
+        } else if (status == 404) {
+            // window.stop();
+            // location.reload();
+
+            /* credentials = '<%- JSON.stringify(credentials) %>';
+            api = data.api;
+            cache = data.cache;
+            cachePosition = cache.position;
+            cachePositionToken = cache.positionToken;
+            tempTrades = cache.trades;
+            tempPositions = cache.positionTokens;
+            tokensCM = cache.tokensCM;
+            tokensFO = cache.tokensFO;
+            positionsFetched = cache.positionsFetched; */
+        } else if (status == 200) {
+            // credentials = data.credentials;
+            cachePosition = cache.position;
+            cacheExchange = cache.exchange;
+            cachePositionToken = cache.positionToken;
+            tempTrades = structuredClone(cache.trades)
+            freezeLimitObj = cache.freezeLimitObj;
+            // tempAllTrades = cache.allTrades;
+            tempPositions = structuredClone(cache.positionTokens);
+            tokensCM = structuredClone(cache.tokensCM);
+            tokensFO = structuredClone(cache.tokensFO);
+            tokensBSE = structuredClone(cache.tokensBSE);
+            tokensCD = structuredClone(cache.tokensCD);
+            tokensMCX = structuredClone(cache.tokensMCX);
+            tokensBSECM = structuredClone(cache.tokensBSECM);
+            tokensBSEFO = structuredClone(cache.tokensBSEFO);
+            // alertTokensCM =cache.alertTokensCM;
+            // alertTokensFO =cache.alertTokensFO;
+            // alertTokensCD =cache.alertTokensCD; 
+            positionsFetched = structuredClone(cache.positionsFetched);
+            // alertsFetched = cache.alertsFetched;
+            // getMaxAlertRes = cache.getMaxAlertRes;
+            // MaxAlerts = cache.MaxAlerts;
+            // UtilisedAlerts = cache.UtilisedAlerts;
+            urlContract = structuredClone(cache.urlContract);
+            cacheVersion = cache.cacheVersion;
+            cacheVersionPath = cache.cacheVersionPath;
+            disableMarketHrsflag = cache.disableMarketHrsflag;
+            ucc = cache.ucc;
+            secondFlowInsta = cache.secondFlowInsta;
+            fundsCMexchgToken = cache.fundsCMexchgToken;
+            sbOpenMaxLimit = cache.sbOpenMaxLimit;
+            sbSavedMaxLimit = cache.sbSavedMaxLimit;
+            sbFAQ = cache.sbFAQ;
+            sbHTU = cache.sbHTU;
+            isBseEnable = cache.isBseEnable;
+            isMcxEnable = cache.isMcxEnable;
+            MCX_SOCKET_SOURCE = cache.MCX_SOCKET_SOURCE;
+            isWeekendOff = cache.isWeekendOff;
+            disabledWeekendDays = cache.disabledWeekendDays;
+            urlSymbolFlag = cache.urlSymbolFlag;
+            basketValues = structuredClone(cache.basketValues);
+            basketIDFlag = cache.basketIDFlag;
+            legsAddedLimit = cache.legsAddedLimit;
+            freezeLimitMultiplier = cache.freezeLimitMultiplier;
+            urlSymbol = cache.urlSymbol;
+            journey = cache.journey;
+            indexPricePercent = cache.indexPricePercent;
+            stockPricePercent = cache.stockPricePercent;
+        }
+        // credentials = JSON.parse(credentials);
+        function getTimeZoneOffset() {
+            return -new Date().getTimezoneOffset() * 60;
+        }
+        function getISTdate(dt = new Date()) {
+            try{
+                const utcDate = new Date(dt);
+                const date = utcDate.toLocaleDateString('en-US', { timeZone: 'Asia/Kolkata' });
+                const time = utcDate.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour12: false });
+                return new Date(date + ' ' + time);
+            }catch(e){
+                console.log("Error occured in getISTdate: " + e);
+            }
+        }
+
+        function removeQueryParams(urlString, paramsToRemove) {
+            try {
+                const url = new URL(urlString);
+                
+                paramsToRemove.forEach(param => url.searchParams.delete(param));
+                
+                return url.toString();
+            } catch (error) {
+                console.error('Error removing query params:', error);
+                return urlString;
+            }
+        }
+        // Keep history cleanup web-only; mobile deep links must retain their query parameters.
+        if (initialParams?.queryCookieEnabled && String(initialParams?.mode || '').toLowerCase() === 'web' && initialParams?.env !== 'dev') {
+            const newUrl = removeQueryParams(window.location.href, ["SLT", "OTT", "Basket", "Flag", "rh"]);
+            window.history.replaceState(null, '', newUrl);
+        }
+    </script>
+</body>
+</html>

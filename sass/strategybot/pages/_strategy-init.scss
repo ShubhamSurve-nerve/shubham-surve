@@ -1,0 +1,276 @@
+.strategy{
+    background-color: $color-white;
+    // height: 100vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    // justify-content: space-around;
+    justify-content: space-evenly;
+    height: calc(100vh - 7px);
+    &-added{
+        padding: 10% 0rem;
+        display: flex;
+        justify-content: center;
+        img{
+            width: 100%;
+        }
+    }
+    &-guide-container{
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+    }
+    &-guide{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 12px;
+        gap: 8px;
+        width: 95%;
+        height: 136px;
+        margin-left: auto;
+        margin-right: auto;
+        background: #EBF8FA;
+        border-radius: 8px;
+        position: absolute;
+        left: -100%;
+        transition: left 0.4s ease-in-out;
+        &-left{
+            line-height: 20px;
+        }
+        h2{
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.02em;
+            color: #0D4582;
+        }
+        p{
+            font-weight: 400;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.0025em;
+            font-feature-settings: 'liga' off;
+            color: #0D4582;
+        }
+        &-right{
+            display: flex;
+        }
+        &-1{
+            left:2.5%;
+        }
+        &-2,&-3{
+            left: 100%;
+        }
+    }
+    .guide-toggle{
+        display: flex;
+        justify-content: center;
+        margin-top: 8px;
+        input[type="radio"]:not(:last-child){
+            margin-right: 8px;
+        }
+        input[type="radio"]{
+            width: 9px;
+            height: 10px;
+        }
+        input[type="radio"]:after{
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            top: -2px;
+            left: -1px;
+            position: relative;
+            background-color: $color-white;
+            content: '';
+            display: inline-block;
+            visibility: visible;
+            border: 1px solid #0D4582;
+        }
+        input[type='radio']:checked:after {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            top: -2px;
+            left: -1px;
+            position: relative;
+            background-color: #0D4582;
+            content: '';
+            display: inline-block;
+            visibility: visible;
+            border: 1px solid #0D4582;
+        }
+    }
+    &-bottom{
+        // position: fixed;
+        // bottom: 1rem;
+        width: 100%;
+        max-width: 48rem;
+    }
+    &-add-new{
+        width: 95%;
+        margin: 3% auto;
+        // margin: 3rem auto 1.4rem auto;
+        background: #0D4582;
+        box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.08), 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 4px 10px rgba(30, 136, 250, 0.1);
+        border-radius: 16px;
+        display: flex;
+        height: 5.6rem;
+        justify-content: center;
+        align-items: center;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 24px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        font-feature-settings: 'liga' off;
+        color: rgba(245, 250, 252, 0.96);
+        img{
+            margin-right: 1.4rem;
+        }
+    }
+    &-how-to-use{
+        display: flex;
+        justify-content: center;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 24px;
+        text-align: center;
+        letter-spacing: 0.02em;
+        color: #0C75C0;
+    }
+}
+.dark-theme{
+    .strategy-bottom{
+        background-color: #101419!important;
+    }
+    .strategy{
+        background-color: $dark-color-black-1;
+        &-added{
+            img{
+                content: url('/img/dark-mode/no-strategy-added.svg');
+            }
+        }
+        &-guide{
+            background: rgba(2, 159, 237, 0.15);
+            h2,p{
+                color: rgba(245, 250, 252, 0.96);
+            }
+        }
+        .guide-toggle{
+            input[type="radio"]:after{
+                background-color: $dark-color-black-1;
+                border: 1px solid #029FED;
+            }
+            input[type='radio']:checked:after {
+                background-color: #029FED;
+                border: 1px solid #029FED;
+            }
+        }
+        &-add-new{
+            background: #029FED;
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.08), 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 4px 10px rgba(30, 136, 250, 0.1);
+        }
+        &-how-to-use{
+            color: #029FED;
+        }
+    }
+}
+.web{
+    .strategy{
+        background-image: url(/img/strategy-bg.svg);
+        // background-position: center;
+        // background-repeat: no-repeat;
+        // background-size: cover;
+        // display: flex;
+        // flex-direction: column;
+        // justify-content: space-around;
+        // height: calc(100vh - 7px);
+        &-added{
+            padding: 0;
+            img{
+                width: auto;
+            }
+            
+        }
+        &-bottom{
+            // position: initial;
+            max-width: 24rem;
+            button,a{
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 24px;
+            }
+        }
+        &-guide-container{
+            height: auto;
+            .guide{
+                text-align: center;
+                width: 32rem;
+                div:first-child{
+                    height: 11.2rem;
+                }
+            }
+            img{
+                margin-bottom: 16px;
+            }
+            h2{
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 19px;
+                color: #001933;
+                margin-bottom: 4px;
+            }
+            p{
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 150%;
+                color: rgba(43, 49, 51, 0.6);
+            }
+        }
+    }
+}
+.dark-theme.web{
+    .strategy{
+        &-added{
+            img{
+                content: url('/img/dark-mode/no-strategy-added-web.svg');
+            }
+        }
+        &-guide-container{
+            h2{
+                color: rgba(245, 250, 252, 0.96);
+            }
+            p{
+                color: rgba(213, 217, 219, 0.6);
+            }
+        }
+    }
+}
+
+.empty-strat-cta{
+    cursor: pointer;
+    padding: 12px;
+    border: 1px solid #0D4582;
+    border-radius: 12px;
+    margin-top: 18px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    font-feature-settings: 'liga' off;
+    color: #0D4582;
+    mix-blend-mode: normal;
+    gap: 8px;
+    height: 40px;
+}
+.dark-theme{
+    .empty-strat-cta{
+        border: 1px solid #029fed;
+        color: #029fed;
+    }
+}

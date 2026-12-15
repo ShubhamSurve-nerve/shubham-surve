@@ -1,0 +1,222 @@
+<div class="top-bar-main disableTextSelection">
+    <div class="top-bar sticky">
+            <div class="symbol" id="symbol-dropdown-icon" onclick="topBarDropdown()">
+             <h3 class="symbol-name" id="selectedSymbol"></h3>
+             <h3 class="symbol-exp-icon hidden-d">EXP</h3>
+
+    <% if (initialParams.theme === 'dark') { %>
+    <img
+      class="symbol-img"
+      
+      src="/img/dark-mode/chevron-big-down.svg"
+      id="symbol-dropdown-icon"
+    
+      alt="down-arrow"
+    />
+
+    <% } else { %>
+    <img
+      class="symbol-img"
+      src="/img/chevron-big-down.svg"
+      id="symbol-dropdown-icon"
+      alt="down-arrow"
+    />
+    <% } %>
+  </div>
+
+  <div class="line">
+    <% if (initialParams.theme === 'dark') { %>
+    <img class="symbol-line" src="/img/dark-mode/line.svg" alt="line" />
+
+    <% } else { %>
+    <img class="symbol-line" src="/img/line.svg" alt="line" />
+    <% } %>
+  </div>
+
+  
+  <!-- <div class="time-render">
+    <h1 class="timeOCFeed"></h1>
+  </div> -->
+
+  <div class="unrealised-total-pnL tot-pnl-container loading-state" onclick="PnLChange()">
+
+    <div class="profit-loss-current-val" id="unrealised-pnl">
+      <div class="profit-loss">
+        <h1 class="profit-loss-label" id="insta-unrealised">Insta Unrealised P&L</h1>
+      </div>
+
+      <div class="current-val">
+        <span class="loading-bar hidden-d"></span>
+        <span class="present-val c-green" id="tot-unrealised-pnl">0.00</span>
+        <div class="arrows" id="containerArrow1" >
+          <% if (initialParams.theme === 'dark') { %>
+          <img src="/img/dark-mode/insta-chevron-up.svg" alt="up-arrow" />
+          <img
+            src="/img/dark-mode/insta-chevron-up.svg"
+            id="symbol-dropdown-icon"
+            alt="down-arrow"
+          />
+
+          <% } else { %>
+          <img src="/img/insta-chevron-up.svg" alt="up-arrow" />
+          <img
+            src="/img/insta-chevron-up.svg"
+            id="symbol-dropdown-icon"
+            alt="down-arrow"
+          />
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="profit-loss-current-val hidden-d" id="total-pnL">
+      <div class="profit-loss">
+        <h1 class="profit-loss-label" id="insta-total">Insta TOTAL P&L</h1>
+      </div>
+
+      <div class="current-val">
+        <span class="loading-bar hidden-d"></span>
+        <span class="present-val c-green" id="tot-realised-pnl">0.00</span>
+        <div class="arrows" id="containerArrow2">
+          <% if (initialParams.theme === 'dark') { %>
+          <img
+            src="/img/dark-mode/insta-chevron-up.svg"
+            id="symbol-dropdown-icon-up"
+            alt="up-arrow"
+          />
+          <img
+            src="/img/dark-mode/insta-chevron-up.svg"
+            id="symbol-dropdown-icon"
+            alt="down-arrow"
+          />
+
+          <% } else { %>
+          <img
+            src="/img/insta-chevron-up.svg"
+            id="symbol-dropdown-icon-up"
+            alt="up-arrow"
+          />
+          <img src="/img/insta-chevron-up.svg" id="symbol-dropdown-icon" alt="down-arrow" />
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+
+</div>
+
+
+ <div class="symbol-dropdown hidden-d" id="symbol-dropdown-list">
+  
+  <div class="symbol-content-nifty  dropdown-symbol-option">
+    <div class="symbol-inner-content">
+
+      <span>NIFTY</span>
+      <span class="symbol-exp-indicator hidden-d">EXP</span>
+    </div>
+
+    <label class="symbol-nifty">
+      <input type="radio" name="options" value="NIFTY"  class="hidden-d" type="checkbox" checked /> 
+      <span></span>
+    </label>
+  </div>
+
+<div class="symbol-content-banknifty dropdown-symbol-option">
+
+  <div class="symbol-inner-content">
+
+    <span>BANKNIFTY</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+  </div>
+  <label class="symbol-banknifty">
+    <input type="radio" name="options" value="BANKNIFTY" class="hidden-d" type="checkbox" />
+    <span></span>
+  </label>
+
+</div>
+
+<div class="symbol-content-sensex dropdown-symbol-option ">
+  <div class="symbol-inner-content">
+    <span>SENSEX</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+
+  </div>
+
+  <label class="symbol-sensex">
+    <input type="radio" name="options" value="SENSEX" class="hidden-d"  type="checkbox"/>
+    <span></span>
+  </label>
+</div>
+
+<div class="symbol-content-finnifty dropdown-symbol-option">
+
+  <div class="symbol-inner-content">
+    <span>FINNIFTY</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+
+  </div>
+  <label class="symbol-finnifty">
+    <input type="radio" name="options" value="FINNIFTY" class="hidden-d" type="checkbox"/>
+    <span></span>
+  </label>
+</div>
+
+
+<div class="symbol-content-midcapnifty dropdown-symbol-option">
+  <div class="symbol-inner-content">
+    <span>MIDCPNIFTY</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+  </div>
+  <label class="symbol-midcapnifty">
+    <input type="radio" name="options" value="MIDCPNIFTY" class="hidden-d"  type="checkbox"/>
+    <span></span>
+  </label>
+</div>
+
+<div class="symbol-content-niftynext50 dropdown-symbol-option hidden-d">
+  <div class="symbol-inner-content">
+    <span>NIFTYNXT50</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+
+  </div>
+
+  <label class="symbol-niftynext50">
+    <input type="radio" name="options" value="NIFTYNXT50" class="hidden-d"  type="checkbox"/>
+    <span></span>
+  </label>
+</div>
+
+
+
+<div class="symbol-content-bankex dropdown-symbol-option ">
+  <div class="symbol-inner-content">
+    <span>BANKEX</span>
+    <span class="symbol-exp-indicator hidden-d">EXP</span>
+
+  </div>
+
+  <label class="symbol-bankex">
+    <input type="radio" name="options" value="BANKEX" class="hidden-d"  type="checkbox"/>
+    <span></span>
+  </label>
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+          

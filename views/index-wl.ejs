@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
+    <meta name="theme-color" content="#EBF8FA" />
+    <title>Strategy Bot</title>
+
+    <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/hacktimer@1.1.3/HackTimer.min.js"></script>
+
+    <script nonce="<%= cspNonce %>">
+        var isHackTimerLoaded = !window.setTimeout.toString().includes('[native code]');
+
+        if (!isHackTimerLoaded) {
+            document.write('<script src="<%= assetPath(`/js/external/HackTimer.min.js`, data.CDN, data.env) %>"><\/script>');
+        }
+    </script>
+
+
+    <script nonce="<%= cspNonce %>">
+    (function (s, t, a, n) {
+        s[t] || (s[t] = a, n = s[a] = function () { n.q.push(arguments) },
+        n.q = [], n.v = 2, n.l = 1 * new Date)
+    })(window, "InstanaEumObject", "ineum");
+    ineum('reportingUrl', 'https://lapi.kotaksecurities.com/eum/');
+    ineum('key', '5ILgCuJwQXiwlB-q_0XH4A');
+    ineum('trackSessions');
+    ineum('allowedOrigins', [/.api\.kotaksecurities\.online./i, /.lapi\.kotaksecurities\.com./i, /.hsi\.kotaksecurities\.online./i, /.hsi\.kotaksecurities\.com./i, /.mksapi\.kotaksecurities\.com./i, /.onetouchcug\.kotaksecurities\.com./i]);
+    </script>
+    <script defer crossorigin="anonymous" src="https://lapi.kotaksecurities.com/eum/eum.min.js"></script>
+    
+    <!-- css link -->
+    <!-- !need to cross check again -->
+    <% if(data.env == 'prod') { %>
+        <link rel="stylesheet" href="<%= assetPath('/css/style-strategybot.css', data.CDN, data.env) %>">
+    <% } else { %>
+        <link rel="stylesheet" href="<%= data.CDN %>/css/style-strategybot.css?<%= initialParams.cacheVersion %>">
+    <% } %>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <!-- js link -->
+    <% if(data.env == 'dev') { %>
+        <script defer src="js/strategybot/sb_waitlist.js?<%= initialParams.cacheVersion %>"></script> 
+    <% } else { %>
+        <script defer src="<%= assetPath('/js/index-sb_waitlist.min.js', data.CDN, data.env) %>"></script>
+    <% } %>
+</head>
+<% if (data.mode === 'web') { %>
+    <body id="body" class="web disableTextSelection">
+<% } else { %>
+    <body id="body" class="disableTextSelection">
+<% } %>
+    <div id="main" class="strategybot">
+    <% if (data.mode == 'web') { %>
+        <%- include('./partials/web/strategybot/sb_waitlist-web'); %>
+    <% } else { %>
+        <%- include('./partials/strategybot/sb_waitlist'); %>
+    <% } %>
+    </div>
+    <script nonce="<%= cspNonce %>">
+        // let status = '<%- status %>';
+        // let message = '<%- message %>';
+        // let data = '<%- JSON.stringify(data) %>';
+        // let credentials = '<%- JSON.stringify(credentials) %>';
+        // data = JSON.parse(data);
+        // credentials = JSON.parse(credentials);
+
+        // let api;
+        // let wlMessage;
+        // let wlNumber;
+        // let path = data.path;
+        // if (status == 200) {
+        //     api = data.api;
+        //     wlMessage = data.wlMessage;
+        //     wlNumber = data.wlNumber;
+        // }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+#calendar-container {
+  margin: auto;
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .weekend,
+.dx-calendar-cell:not(.dx-calendar-other-month) .holyday {
+  text-shadow: none;
+  font-weight: bold;
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .weekend {
+  color: #3030ff;
+}
+
+.dx-state-disabled.dx-calendar .dx-calendar-cell:not(.dx-calendar-other-month) .weekend {
+  color: #8080ff;
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .holyday {
+  color: #ff3030;
+}
+
+.dx-state-disabled.dx-calendar .dx-calendar-cell:not(.dx-calendar-other-month) .holyday {
+  color: #ff8080;
+}
+
+.dx-container {
+    position: absolute !important;
+    width: 80% !important;
+    height: 100% !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    // opacity: 0 !important;
+    background-color: transparent !important;
+    z-index: 100 !important;
+}
+
+#selected-date {
+    width: 10rem !important;
+    // height: 5rem !important;
+
+    // width: 80% !important;
+    height: 100% !important;
+
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    // border: none !important;
+    background-color: transparent !important;
+}
+
+.dx-popup-normal {
+  background-color: #fff !important;
+}

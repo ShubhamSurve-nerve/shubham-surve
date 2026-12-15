@@ -1,0 +1,96 @@
+<style nonce="<%= cspNonce %>">
+    .network-error-container {
+        display: flex;
+        width: 100%;
+        height: calc(100vh - 2px);
+        padding-bottom: 0px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        background-color: #F7F9FA;
+        position: relative;
+
+    }
+
+    .error-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .network-error-section {
+        display: flex;
+        padding: 0px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        align-self: stretch;
+
+
+    }
+
+    .network-error-title {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        color: var(--solid-gray-800, #424F56);
+        text-align: center;
+        font-family: Roboto;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: 0.05px;
+
+    }
+
+    .network-error-note {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        color: var(--solid-gray-700, #68767D);
+        text-align: center;
+        font-family: Roboto;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    .dark-theme .network-error-container {
+        background: #101419;
+    }
+
+    .dark-theme .network-error-container .error-content .network-error-section .network-error-title {
+        color: var(--text-high-emphasis-on-dark, rgba(245, 250, 252, 0.96));
+    }
+
+    .dark-theme .network-error-container .error-content .network-error-section .network-error-note {
+        color: var(--translucent-on-dark-a-90, rgba(255, 255, 255, 0.88));
+    }
+
+</style>
+
+<div class="network-error-container hidden-d" id="network-error">
+
+    <div class="error-content">
+
+    <% if(initialParams.theme == 'dark') {%>
+        <img src="/img/dark-mode/network-error-icon.svg" alt="network-error">
+    <% } else {%>
+        <img src="/img/error/network-error-icon.svg" alt="network-error">
+    <% } %>
+    
+    <div class="network-error-section">
+        <span class="network-error-title">Network issue!</span>
+        <span class="network-error-note">Please check your connection and try again</span>
+    </div>
+
+    </div>
+</div>

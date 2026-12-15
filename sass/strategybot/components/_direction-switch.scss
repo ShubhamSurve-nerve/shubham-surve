@@ -1,0 +1,57 @@
+.direction-switch {
+    display: inline-block;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 0.8rem;
+    padding: 0.2rem 0;
+    margin-bottom: 1.5rem;
+
+    &__label {
+        input {
+            display: none;
+        }
+
+        span {
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: $color-black-secondary;
+            border-radius: 0.7rem;
+            padding: 0.6rem 1.5rem;
+            text-transform: capitalize;
+        }
+
+        input:checked + .direction-switch__buy {
+            color: $color-white;
+            background: #0C75C0;
+            transition: 0.3s ease;
+        }
+
+        input:checked + .direction-switch__sell {
+            color: $color-white;
+            background-color: #CC4514;
+            transition: 0.3s ease;
+        }
+    }
+}
+
+.dark-theme {
+    .direction-switch {
+        background-color: rgba(255, 255, 255, 0.1);
+
+        &__label {
+            span {
+                color: $dark-color-grey;
+            }
+
+            input:checked + .direction-switch__buy {
+                color: $color-white;
+                background-color: #029FED;
+            }
+
+            input:checked + .direction-switch__sell {
+                color: $color-white;
+                background-color: #FA474D;
+            }
+        }
+    }
+}

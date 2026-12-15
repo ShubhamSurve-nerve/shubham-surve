@@ -1,0 +1,393 @@
+
+<% if(initialParams.path == 'payoff') {%>
+    <div class="top-bar sticky  <%= initialParams.view === 'payoff-chart' ? 'hidden-d' : '' %>">
+        <div id="wsStatus"></div>
+        <div class="global-search">
+            <div class="global-search__left">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="global-search__search" src="<%= initialParams.CDN %>/img/dark-mode/search.svg" alt="Search">
+                <% } else { %> 
+                    <img class="global-search__search" src="<%= initialParams.CDN %>/img/search.svg" alt="Search">
+                <% } %> 
+                <div class="global-search__data" data-token="47828">
+                    <div style="display: flex; align-items: center; margin-bottom: 0.4rem;">
+                        <h1 class="global-search__title">-</h1>
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <div class="global-search__info hidden-d">
+                                <img class="global-search__info-icon" src="<%= initialParams.CDN %>/img/dark-mode/info.svg" alt="Info">
+                            </div>
+                        <% } else { %> 
+                            <div class="global-search__info hidden-d">
+                                <img class="global-search__info-icon" src="<%= initialParams.CDN %>/img/info.svg" alt="Info">
+                            </div>
+                        <% } %>
+                    </div>
+                    <div class="global-search__price">
+                        <span id="0-searched-ltp" class="global-search__ltp">0.00</span>
+                        <span id="0-searched-percentchange" class="global-search__change c-green">(0.00%)</span>
+                        <!-- info icon -->
+                    </div>
+                    <div class="opt-fut-toggle hidden-d" onclick="optfutToggle(event)" id="opt-fut-toggle-bar">
+                        <span id="opt" class="opt-fut-active">OPT</span>
+                        <span id="fut">FUT</span>
+                    </div>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="table-toggle-container__settings hidden-d" src="<%= initialParams.CDN %>/img/dark-mode/settings.svg" alt="Settings">
+                    <% } else { %> 
+                        <img class="table-toggle-container__settings hidden-d" src="<%= initialParams.CDN %>/img/settings.svg" alt="Settings">
+                    <% } %> 
+                </div>
+                <input class="global-search__input hidden-d" type="text">
+            </div>
+    
+            <% if (initialParams.theme === 'dark') { %> 
+                <img class="global-search__close" src="/img/dark-mode/modal-close.svg" alt="Close">
+            <% } else { %> 
+                <img class="global-search__close" src="/img/modal-close.svg" alt="Close">
+            <% } %> 
+    
+            <div class="global-search__autocomplete hidden-d"></div>
+        </div>
+    
+        <button class="hidden-d" id="rotatechartbtn" onclick="rotatechart()"><img src="<%= initialParams.CDN %>/img/rotate.svg" alt=""></button>
+    
+        <div class="trade-container">
+            <div class="trade-container__sticky">
+                <div class="trade-container__header">
+                    <div class="trade-container__left">                    
+                        <h2 class="trade-container__trades">0 leg selected</h2>
+                    </div>
+                    <div class="trade-container__right">
+                        <span id="trades-total-pnl" class="trade-container__price c-green">&#8377;0.00</span>
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img class="trade-container__dropdown" src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="Expand">
+                        <% } else { %> 
+                            <img class="trade-container__dropdown" src="<%= initialParams.CDN %>/img/dropdown.svg" alt="Expand">
+                        <% } %> 
+                    </div>
+                </div>
+                <div class="select-all-checkbox">
+                    <div class="checkbox-container" >
+                        <label class="trade-container__checkbox">
+                            <input class="select-all-trade-positions-checkbox trade-positions-checkbox" type="checkbox" checked>
+                            <span></span>
+                        </label>
+                        <span>Select all</span>
+                    </div>
+                    <div class="h-divider"></div>
+                </div>
+                
+                
+                <div class="trade-positions-wrapper">
+                    <div class="trade-positions trade-positions--animate">
+                        <div class="trade-positions__header">
+                            <span>Positions</span>
+                            <span>P&L</span>
+                        </div>
+    
+                        <% for (let i = 0; i < 0; i++) { %> 
+                        <div class="trade-position" data-token="44972">
+                            <div class="trade-position__data">
+                                <div class="trade-position__left">
+                                    <div class="trade-position__upper">
+                                        <div class="trade-position__checkbox-container">
+                                            <label class="trade-container__checkbox">
+                                                <input class="trade-position-checkbox" type="checkbox" checked>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                        <span class="trade-position__title">NIFTY</span> 
+                                        <span class="trade-position__action c-put-background">12000 PUT</span> 
+                                        <span class="trade-position__month c-put-background">MAR</span>
+                                    </div>
+                                    <div class="trade-position__lower">
+                                        <div class="trade-position__qty">
+                                            <div>QTY</div> 
+                                            <div>125</div> 
+                                        </div> 
+                                        <div class="trade-position__avg">
+                                            <div>AVG</div>
+                                            <div>302.00</div>  
+                                        </div>
+                                        <div  class="trade-position__ltp">
+                                            <div>LTP</div>
+                                            <div id="44972-tradeposition-ltp">306.10</div>
+                                        </div>
+                                    </div> 
+                                </div>
+                                <div class="trade-position__right">
+                                    <span class="trade-position__price c-green">+ &#8377;275.50</span>
+                                </div>
+                            </div>
+                        </div>
+                        <% } %>
+                    </div>
+    
+                    <div class="trade-container__trades-added trade-positions--animate">
+                        <!-- <div class="trade-positions__header">
+                            <span>Added trades</span>
+                            <span><img src="img/reload-grey.svg" alt="Reload"> LTP</span>
+                        </div> -->
+    
+                        <% for (let i = 0; i < 0; i++) { %> 
+                        <div class="trade-position" data-token="44972">
+                            <div class="trade-position__data">
+                                <div class="trade-position__left">
+                                    <!-- <div class="trade-position__top-action <%= i == 0 ? 'c-buy' : 'c-sell' %>"><%= i == 0 ? 'BUY' : 'SELL' %></div> -->
+                                    <div class="trade-position__upper">                                    
+                                        <div class="trade-position__checkbox-container">
+                                            <label class="trade-container__checkbox">
+                                                <input class="trade-position-checkbox" type="checkbox" checked>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                        <span class="trade-position__title">NIFTY</span> 
+                                        <span class="trade-position__action <%= i == 0 ? 'c-call-background' : 'c-put-background' %>">12000 PUT</span> 
+                                        <span class="trade-position__month <%= i == 0 ? 'c-call-background' : 'c-put-background' %>">MAR</span>
+                                    </div>
+                                    <div class="trade-position__lower">
+                                        <div class="trade-position__qty">
+                                            <div>QTY</div>
+                                            <div>125</div>
+                                        </div> 
+                                    </div> 
+                                </div>
+                                <div class="trade-position__right">
+                                    <span class="trade-position__price">306.10</span>
+                                </div>
+                            </div>
+    
+                            <div class="trade-position__actions">
+                                <div class="trade-position__actions-edit">
+                                    <img src="<%= initialParams.CDN %>/img/action-edit.svg" alt="Edit">
+                                    <span>Edit</span>
+                                </div>
+                                <div class="trade-position__actions-delete">
+                                    <img src="<%= initialParams.CDN %>/img/action-delete.svg" alt="Delete">
+                                    <span>Delete</span>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- <div class="trade-position-added" data-token="44972">
+                            <div class="trade-position-added__checkbox-container">
+                                <label class="trade-container__checkbox">
+                                    <input class="trade-position-added-checkbox" type="checkbox" checked>
+                                    <span></span>
+                                </label>
+                            </div>
+    
+                            <div class="trade-position-added__data">
+                                <div class="trade-position-added__left">
+                                    <div class="trade-position-added__top-action c-sell">SELL</div>
+                                    <div class="trade-position-added__upper">
+                                        <span class="trade-position-added__title">NIFTY</span> 
+                                        <span class="trade-position-added__action c-put-background">12000 PUT</span> 
+                                        <span class="trade-position-added__month c-put-background">MAR</span>
+                                    </div>
+                                    <div class="trade-position-added__lower">
+                                        <span class="trade-position-added__qty">QTY 125</span> 
+                                    </div> 
+                                </div>
+                                <div class="trade-position-added__right">
+                                    <span class="trade-position-added__price">306.10</span>
+                                </div>
+                            </div>
+    
+                            <div class="trade-position-added__actions">
+                                <div class="trade-position-added__actions-edit">
+                                    <img src="img/action-edit.svg" alt="Edit">
+                                    <span>Edit</span>
+                                </div>
+                                <div class="trade-position-added__actions-delete">
+                                    <img src="img/action-delete.svg" alt="Delete">
+                                    <span>Delete</span>
+                                </div>
+                            </div>
+                        </div> -->
+                        <% } %>
+                    </div>
+    
+                    <div class="trade-positions__add-wrapper" >
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <button class="trade-positions__add"><img src="<%= initialParams.CDN %>/img/dark-mode/add-trade.svg" alt="Add">Add a new leg</button>
+                        <% } else { %> 
+                            <button class="trade-positions__add"><img src="<%= initialParams.CDN %>/img/plus.svg" alt="Add">Add a new leg</button>
+                        <% } %> 
+                    </div>
+                    <!-- <button class="trade-positions__add trade-positions__add--mute"><img src="img/plus.svg" alt="Add">Add trade</button> -->
+                </div>
+            </div>
+        </div>
+    
+        <!-- toggle is visible for mobile 23-11-2022 -->
+        <div class="table-toggle-container hidden-d">
+            <div class="toggle-container">
+                <div id="active-option-toggle" class="toggle-selector">Normal</div>
+                <div class="toggle toggle--1">Normal</div>
+                <div class="toggle-vertical-divider toggle-vertical-divider--left hidden-d"></div>
+                <div class="toggle toggle--2">Straddle</div>
+                <div class="toggle-vertical-divider toggle-vertical-divider--right"></div>
+                <div class="toggle toggle--3">Strangle</div>
+            </div>
+        </div>
+    
+        <div class="table-filter-container hidden-d">
+            <div class="table-filter__date">
+                <div class="table-filter__date-options">
+                    <span></span>
+                    <% if(initialParams.theme == 'dark') {%>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="" class="dropdown-arrow" id="table-filter__date-dropdown-arrow">
+                    <%} else {%>
+                        <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" alt="" class="dropdown-arrow" id="table-filter__date-dropdown-arrow">
+                    <%}%>
+                </div>
+                <div class="table-filter__date-dropdown hidden-d" >
+                </div>
+            </div>
+    
+            <div class="table-filter__toggle">
+                <div class="toggle-container">
+                    <div class="toggle-selector">LTP</div>
+                    <div class="toggle toggle--1">LTP</div>
+                    <div class="toggle-vertical-divider toggle-vertical-divider--middle hidden-d"></div>
+                    <div class="toggle toggle--2">Greeks</div>
+                </div>
+            </div>
+        </div>
+    </div>
+<% } else {%>      
+
+    <% if (initialParams.mode === 'web') { %> 
+        <div id="wsStatus"></div>
+        <nav class="nav-bar-alerts">
+            <!-- <h1>1Touch <span> / Alerts</span></h1> -->
+            <h1>Price Alerts</h1>
+        </nav>
+        <div class="top-bar sticky" style="margin: 0 24px; top: 68px;">
+            <div class="switch-home-toggle " >
+                <div class="switch-home-toggle-web" onclick="toggleHome(event)" >
+                        <button id="homepage-active" class="active-home">Active</button>
+                        <button id="homepage-triggered" >Triggered <span id="trigger-count" class="hidden-d">0</span></button>
+                </div>      
+                <button id="add-alert" class="create-new-alert-web">New alert 
+                <% if (initialParams.theme === "dark") { %>
+                    <img class="add-alert-plus-svg" src="/img/dark-mode/plus-icon-web.svg" alt="">
+                <% } else { %>
+                    <img class="add-alert-plus-svg" src="/img/plus-icon-web.svg" alt="">
+                <% } %>
+                <img class="add-alert-load-svg rotateSVG hidden-d" class="hidden-d" src="/img/reload-white.svg" alt="">
+                </button>
+            </div>
+
+            <div class="search-filter">
+                <div class="search-bar alerts-search-input">
+
+                    <% if(initialParams.theme == 'dark') {%>
+                        <img  class="search-alert" src="/img/dark-mode/search-web.svg" alt="">
+                    <% } else {%>
+                        <img  class="search-alert" src="/img/search-web.svg" alt="">
+                    <% } %>
+
+                    <input onclick="openSearchAlert()" class="search-alert search-alert-web" id="input-alert-search" type="text" name="" placeholder="Search alert here">
+                </div>
+
+
+                <div class="filter-web"   >
+                    <div class="filter-alert" id="blurEvent" onclick="openSortOverlay() ;"style="position: relative;">
+                        <span class="sort-overlay_body_date">Date created:</span>
+                        <span class="filter-option"><span id="sort-filter-label">Newest first</span> <span class="filter-image">
+
+                            <% if(initialParams.theme == 'dark') {%>
+                                <img id="rotateImage" class=""  src="/img/dark-mode/filter-icon-web.svg" alt="" >
+                            <% } else {%>
+                                <img id="rotateImage" class="" src="/img/filter-icon-web.svg" alt="">
+                            <% } %>
+                        </span>
+                        </span>
+                        <div class="sort-overlay_body hidden-d" >
+                            <label class="sort-opt">
+                                <span class="sort-overlay_body_created">Newest first</span>
+                                <input checked  data-option="below" onclick="selectSortOption('new')" type="radio" name="sort-checkbox" value="newest-first" class="hidden-d">
+            
+                                <% if(initialParams.theme == 'dark') {%>
+                                    <img  class="search-alert" src="/img/dark-mode/checkmark-icon-web.svg" alt="">
+                                <% } else {%>
+                                 <img src="/img/checkmark-icon-web.svg" alt="">
+                                 <% } %>
+                                 
+                            </label>
+                            <label class="sort-opt">
+        
+                                <span class="sort-overlay_body_created">Oldest first</span>
+                                 <input data-option="above" onclick="selectSortOption('old')" type="radio" name="sort-checkbox" value="oldest-first" class="hidden-d">
+         
+                                 <% if(initialParams.theme == 'dark') {%>
+                                     <img  class="search-alert" src="/img/dark-mode/checkmark-icon-web.svg" alt="">
+                                 <% } else {%>
+                                  <img src="/img/checkmark-icon-web.svg" alt="">
+                                  <% } %>
+         
+                             </label>
+                        </div>  
+                    </div>
+                                      
+                </div>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="top-bar alert-top-bar sticky">
+            <div id="wsStatus"></div> 
+            <div class="alerts-search hidden-d">
+                <div class="alerts-search-panel flex-sb">
+                    <div class="alerts-search_left">
+                        <% if(initialParams.theme == 'dark') {%>
+                            <img class="hidden-d" src="/img/dark-mode/arrow.svg" alt="" onclick="handleAlertBackBtn()">
+                        <% } else {%>
+                            <img class="hidden-d" src="/img/back-arrow.svg" alt="" onclick="handleAlertBackBtn()">
+                        <% } %>
+                        <h1 class="alerts-label" >Alerts</h1>
+                    </div>
+                    
+                </div>
+                <div class="alerts-search-input hidden-d">
+                    <!-- <% if(initialParams.theme == 'dark') {%>
+                        <img class="close-alert-search" onclick="closeSearchAlert()" src="/img/dark-mode/oc-left-arrow.svg" alt="">
+                    <% } else {%>
+                        <img class="close-alert-search" onclick="closeSearchAlert()" src="/img/left-arrow-black.svg" alt="">
+                    <% } %>
+
+                    
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="close-alert-search" onclick="closeSearchAlert()" src="/img/dark-mode/close-columbia-blue.svg" alt="">
+                    <% } else { %> 
+                        <img class="close-alert-search" onclick="closeSearchAlert()" src="/img/close-columbia-blue.svg" alt="">
+                    <% } %>                     -->
+                </div>
+            </div>
+            <div class="switch-home-toggle" onclick="toggleHome(event)">
+                <button id="homepage-active" class="active-home">Active</button>
+                <button id="homepage-triggered">Triggered <span id="trigger-count" class="hidden-d">0</span></button>
+            </div>
+            <div class="search-filter-container flex-sb">
+                <div class="search-container flex-l">
+                    <div class="flex-sb w-100">
+                        <% if(initialParams.theme == 'dark') {%>
+                            <img class="search-alert" src="/img/dark-mode/search.svg" alt="">
+                        <% } else {%>
+                            <img class="search-alert" src="/img/search-top-btn.svg" alt="">
+                        <% } %>
+                        <input id="input-alert-search" type="text" name="" placeholder="Search in active alerts">                        
+                    </div>
+                </div>
+                <div class="sort-filter-container">
+                    <% if(initialParams.theme == 'dark') {%>
+                        <img onclick="openSortOverlay()" class="filter-alert" src="/img/dark-mode/sort-filter.svg" alt="">
+                    <% } else {%>
+                        <img onclick="openSortOverlay()" class="filter-alert" src="/img/sort-filter.svg" alt="">
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    <% } %>        
+<% } %>    

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EBF8FA" />
+    <title>OneTouch | Error</title>
+
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" onerror="this.onerror=null; this.href='<%= assetPath(`/css/external/Roboto-font/style.css`) %>'">
+    <link rel="stylesheet" href="<%= assetPath('/css/error-style.css') %>">
+
+    <script nonce="<%= cspNonce %>">
+      (function (s, t, a, n) {
+        s[t] || (s[t] = a, n = s[a] = function () { n.q.push(arguments) },
+          n.q = [], n.v = 2, n.l = 1 * new Date)
+      })(window, "InstanaEumObject", "ineum");
+      ineum('reportingUrl', 'https://lapi.kotaksecurities.com/eum/');
+      ineum('key', '5ILgCuJwQXiwlB-q_0XH4A');
+      ineum('trackSessions');
+      ineum('allowedOrigins', [/.api\.kotaksecurities\.online./i, /.lapi\.kotaksecurities\.com./i, /.hsi\.kotaksecurities\.online./i, /.hsi\.kotaksecurities\.com./i, /.mksapi\.kotaksecurities\.com./i, /.onetouchcug\.kotaksecurities\.com./i]);
+    </script>
+    <script defer crossorigin="anonymous" src="https://lapi.kotaksecurities.com/eum/eum.min.js"></script>
+
+    <style nonce="<%= cspNonce %>">
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+            overscroll-behavior: none;
+        }
+    </style>
+  
+</head>
+<body>
+    <div class="server-error-container hidden-d" id="server-error">
+        <div class="server-content">
+
+        <% if(data.theme == 'dark') {%>
+            <img src="/img/dark-mode/server-error-icon.svg" alt="server-error">
+        <% } else {%>
+            <img src="/img/error/server-error-icon.svg" alt="server-error">
+        <% } %>
+    
+        <div class="server-error-section">
+          <span class="server-error-title">Server error!</span>
+          <span class="server-error-note">Unable to connect. Please try after sometime</span>
+        </div>
+
+      </div>
+
+    </div>
+</body>
+</html>

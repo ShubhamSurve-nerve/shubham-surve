@@ -1,0 +1,222 @@
+
+<div class="toast-massage disableTextSelection">
+<div class="toast-notification-section hidden-d">
+  <div class="toast-notification-container">
+
+    <img id="order-icon" src="/img/checkmark-circle-green.svg" alt="cross btn">
+
+        <!-- <p class="order-popup" id="order-details">
+          <span>Order completed <span>
+        </p> -->
+
+        <!-- <div class="order-popup">
+          <span>Order<span id="order-details">completed</span></span>
+        </div> -->
+
+        <div class="order-popup">
+          <span><span class="orderStatuscount hidden-d"></span> <span class="orderText hidden-d">Order </span><span id="order-details">completed</span></span>
+        </div>
+  </div>
+</div>
+
+<div class="squareOff-toast-notification-section hidden-d">
+  <div class="toast-notification-container">
+
+    <img id="order-icon-squareoff" src="/img/checkmark-circle-green.svg" alt="cross btn">
+
+        <!-- <p class="order-popup" id="order-details">
+          <span>Order completed <span>
+        </p> -->
+
+        <!-- <div class="order-popup">
+          <span><span class="orderText">Order </span><span id="order-details">completed</span></span>
+        </div> -->
+
+        <div class="order-popup" >
+          <span style="display: flex;"><span class="orderStatuscountSquareOff" ></span> <span class="orderText hidden-d" >Orders</span><span id="order-details-new"></span> <span ></span></span>
+        </div>
+  </div>
+</div>
+</div>
+ <!-- Error states - Server Error Page -->
+
+      <!-- <div class="server-error-container hidden-d" id="server-error">
+        <div class="server-content">
+
+        <% if(initialParams.theme == 'dark') {%>
+            <img src="/img/dark-mode/server-error-icon.svg" alt="server-error">
+        <% } else {%>
+            <img src="/img/error/server-error-icon.svg" alt="server-error">
+        <% } %>
+    
+        <div class="server-error-section">
+          <span class="server-error-title">Server error!</span>
+          <span class="server-error-note">Unable to connect. Please try after sometime</span>
+        </div>
+
+      </div>
+
+    </div> -->
+
+ <!-- Error states - Network Error Page -->
+
+ <!-- moving network error page to globally so commenting this  -->
+ <!-- <div class="network-error-container hidden-d" id="network-error">
+
+  <div class="error-content">
+
+    <% if(initialParams.theme == 'dark') {%>
+        <img src="/img/dark-mode/network-error-icon.svg" alt="network-error">
+    <% } else {%>
+        <img src="/img/error/network-error-icon.svg" alt="network-error">
+    <% } %>
+  
+    <div class="network-error-section">
+      <span class="network-error-title">Network issue!</span>
+      <span class="network-error-note">Please check your connection and try again</span>
+    </div>
+
+  </div>
+</div> -->
+
+
+
+
+<!-- Market Depth EJS -->
+
+<div class="overlay animate__modal-rise hidden-d disableTextSelection" id="market-depth-overlay">
+  <div class="overlay-model no-scrollbar">
+    <div class="market-depth-main-overlay">
+      <div class="market-depth-container-main w-100 flex-sb">
+        <div class="market-depth-box">
+          <div class="market-depth-header">
+            <h1 class="market-depth-note md-label">Market depth</h1>
+          </div>
+
+
+          
+          <div class="market-depth-bottom-header">
+            <!-- <h1 class="market-depth-price-note md-subtitle">Tap on a price to set as limit </h1> -->
+            <h1 class="symbol-buy-depth" id="order-symbol-depth"></h1>
+            <span class="symbol-call-depth" id="order-strike-option-depth"></span>
+            <span class="symbol-date-depth" id="order-expiry-depth"></span>
+          </div>
+
+
+
+        </div>
+
+        <% if(initialParams.theme=='dark' ) {%>
+          <img class="market-depth-close-btn" src="/img/dark-mode/buy-cross.svg" alt="market-depth-cross-icon" />
+          <% } else {%>
+            <img class="market-depth-close-btn" src="/img/buy-cross.svg" alt="market-depth-cross-icon" />
+            <% } %>
+      </div>
+
+      <div class="market-depth-container" style="padding: 8px 16px">
+        <div class="w-100" style="padding-right: 8px;">
+          <div class="buyers-label">Buyers</div>
+          <div class="market-col">
+            <div class="md-col-1" style="width: 30%;">
+            <p class="col-title">Orders</p>
+            <div class="md-buy-orders-section">
+              <p class="orderDepthVal">-</p>
+              <p class="orderDepthVal">-</p>
+              <p class="orderDepthVal">-</p>
+              <p class="orderDepthVal">-</p>
+              <p class="orderDepthVal">-</p>
+            </div>
+          </div>
+              <div class="md-col-2" style="width: 35%;">
+                  <p class="col-title">QTY</p>
+                  <div id="BuyQuantityDepth" class="quant-blue">
+                      <p class="quantityDepthVal">
+                          <span class="quant-green-mkt">-</span>
+                      </p>
+                      <p class="quantityDepthVal">
+                          <span class="quant-green-mkt">-</span>
+                      </p>
+                      <p class="quantityDepthVal">
+                          <span class="quant-green-mkt">-</span>
+                      </p>
+                      <p class="quantityDepthVal">
+                          <span class="quant-green-mkt">-</span>
+                      </p>
+                      <p class="quantityDepthVal">
+                          <span class="quant-green-mkt">-</span>
+                      </p>
+                  </div>
+              </div>
+  
+              <div id="BuyPriceDepth" class="md-col-1" style="width: 35%;text-align: right;">
+                <p  class="col-title buy-price-title">Price</p>
+                <p class="priceDepthVal">-</p>
+                <p class="priceDepthVal">-</p>
+                <p class="priceDepthVal">-</p>
+                <p class="priceDepthVal">-</p>
+                <p class="priceDepthVal">-</p>
+            </div>
+          </div>
+        </div>
+        <div class="sellers-cont w-100" style="padding-left: 8px;">
+          <div class="sellers-label">Sellers</div>
+          <div class="market-col">
+  
+              <div id="SellPriceDepth" class="md-col-1" style="width: 35%;">
+                  <p class="col-title sell-price-title">Price</p>
+                  <p class="priceDepthVal">-</p>
+                  <p class="priceDepthVal">-</p>
+                  <p class="priceDepthVal">-</p>
+                  <p class="priceDepthVal">-</p>
+                  <p class="priceDepthVal">-</p>
+  
+              </div>
+              <div class="md-col-2 " style="width: 35%;">
+                <p class="col-title">QTY</p>
+                <div id="SellQuantityDepth" class="quant-red">
+                  <p class="quantityDepthVal">
+                    <span class="quant-red-mkt">-</span>
+                  </p>
+                  <p class="quantityDepthVal">
+                    <span class="quant-red-mkt">-</span>
+                  </p>
+                  <p class="quantityDepthVal">
+                    <span class="quant-red-mkt">-</span>
+                  </p>
+                  <p class="quantityDepthVal">
+                    <span class="quant-red-mkt">-</span>
+                  </p>
+                  <p class="quantityDepthVal">
+                    <span class="quant-red-mkt">-</span>
+                  </p>
+                </div>
+              </div>
+              <div class="md-col-1" style="width: 30%;text-align: right;">
+                <p class="col-title">Orders</p>
+                <div class="md-sell-orders-section">
+                  <p class="orderDepthVal">-</p>
+                  <p class="orderDepthVal">-</p>
+                  <p class="orderDepthVal">-</p>
+                  <p class="orderDepthVal">-</p>
+                  <p class="orderDepthVal">-</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </div>
+      <div class="md-footer flex-sb w-100" style="padding: 8px 16px 12px;">
+        <div class="tot-bid-qty-cont flex-sb w-100">
+          <div class="total-qty-label">Total QTY</div>
+          <div id="tot-bid-qty">-</div>
+        </div>
+        <div class="tot-offer-qty-cont w-100">
+          <div id="tot-offer-qty">-</div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+</div>

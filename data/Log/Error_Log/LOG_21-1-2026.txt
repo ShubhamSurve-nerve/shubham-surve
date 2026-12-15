@@ -1,0 +1,9 @@
+21/1/2026, 4:35:34.563 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+21/1/2026, 4:39:40.020 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:40:12.867 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:40:17.911 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:40:23.920 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:40:29.843 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:40:34.858 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:42:23.051 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19
+21/1/2026, 4:42:32.841 pm : Strategy Socket Connection successful. SLT: N3RV32o19 UCC: N3RV32o19

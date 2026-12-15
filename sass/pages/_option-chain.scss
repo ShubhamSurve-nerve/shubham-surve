@@ -1,0 +1,1584 @@
+.table-toggle-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background-color: $color-white;
+
+    .toggle-container {
+        width: 100%;
+        height: 3.2rem;
+    }
+
+    &__settings {
+        width: 2rem;
+        position: absolute;
+        top: 50%;
+        right: 1.5rem;
+        transform: translateY(-50%);
+    }
+}
+
+.table-filter-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    padding-top: 0.8rem;
+    // border-bottom: 0.1rem solid rgba(213, 217, 219, 0.38);
+    border-bottom: 0.1rem solid transparent;
+    background-color: $color-white;
+
+    .table-filter {
+        &__date {
+            // width: 50%;
+            position: relative;
+
+            &-options {
+
+                span {
+                    font-size: 1.25rem;
+                    font-weight: 500;
+                    letter-spacing: 0.02em;
+                    color: $color-black-secondary;
+                    margin-right: 0.5rem;
+                }
+            }
+
+            &-dropdown {
+                position: absolute;
+                left: 0;
+                top: 2.2rem;
+                border-radius: 0.8rem;
+                // box-shadow: 0.2rem 0.2rem 0.4rem 0.2rem rgba(0, 0, 0, 0.08);
+                box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px rgba(0, 0, 0, 0.04), 0px 2px 4px rgba(30, 136, 250, 0.16);
+                // min-width: 10rem;
+                max-height: 22rem;
+                width: 11.5rem;
+                text-align: center;
+                padding: 0.8rem 0;
+                background-color: $color-white;
+                overflow-y: auto;
+
+                span {
+                    display: block;
+                    background-color: $color-white;
+                    padding: 1rem 0;
+                    font-weight: 500;
+                    font-size: 1.3rem;
+                    letter-spacing: 0.02em;
+                    color: $color-black-secondary;
+                }
+            }
+        }
+
+        &__toggle {
+            width: 50%;
+            display: flex;
+            justify-content: right;
+        }
+    }
+
+    // Override styles for table filter toggle 
+    .toggle-container {
+        height: 3.1rem;
+        width: 60%;
+        border-radius: 1rem;
+
+        .toggle-selector {
+            left: calc((100% / 2) * 0 + 0.4rem);
+            width: calc((100% / 2) - 0.8rem);
+            border-radius: 0.8rem;
+        }
+
+        .toggle {
+            width: calc(100% / 2);
+        }
+    }
+}
+
+
+.option-chain {
+    width: 100%;
+    background-color: $color-white;
+    transition: opacity 0.3s linear;
+}
+
+.dark-theme {
+    .table-toggle-container {
+        // background-color: $dark-color-black-1;
+        background-color: #101419;
+        .toggle-container{
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+    }
+
+    .table-filter-container {
+        // border-bottom: 0.1rem solid rgba(255, 255, 255, 0.1);
+        border-bottom: 0.1rem solid transparent;
+        // background-color: $dark-color-black-1;
+        background-color: #101419;
+
+        .table-filter {
+            &__date {
+                &-options {
+                    span {
+                        color: $dark-color-grey;
+                    }
+                }
+
+                &-dropdown {
+                    // box-shadow: 0.2rem 0.2rem 0.4rem 0.2rem rgb(0 0 0 / 8%);
+                    box-shadow: 0px 3px 2px rgba(0, 0, 0, 0.08), 0px 5px 5px rgba(0, 0, 0, 0.08), 0px 5px 9px rgba(0, 0, 0, 0.08);
+                    background-color: $dark-color-black-1;
+
+                    span {
+                        background-color: $dark-color-black-1;
+                        color: $dark-color-grey;
+                    }
+                }
+            }
+        }
+    }
+
+    .option-chain {
+        background-color: $dark-color-black-1;
+    }
+}
+
+//18 oct
+.web {
+    //10-11-2022 Prajakta
+    .option-topbar{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2.5rem;
+        margin: 2rem 0;
+    }
+    .option-webContainer{
+        display: flex;
+        justify-content: space-between;
+        padding: 0rem 4rem;
+    }
+    .nav-bar{
+        h1{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    }
+    .option-right{
+        overflow:unset !important;
+        margin: 0rem;
+    }
+    .global-search__left{
+        width: 100%;
+        justify-content: initial;
+        .global-search__data{
+            width: 100%;
+            // gap: 5px;
+        }
+    }
+    
+    .option-chain,
+    .option-chain-right-container,
+    .option-chain-nav-bar {
+        font-family: 'Roboto';
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        // text-align: center; //10-11-2022 Prajakta
+        letter-spacing: 0.02em;
+        color: rgba(43, 49, 51, 0.6);
+    }
+
+    .option-left {
+        margin:0rem;
+    }
+
+    .divider-container {
+        margin: 0px 21px;
+    }
+
+    .option-chain-nav-bar {
+        width: 100%;
+        // height: 72px;
+        background-color: #fff;
+        display: grid;
+        grid-template-columns: 25% 45% 30%;
+        // padding: 1.5rem 0rem;
+        h2{
+            margin-left: 1rem;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            letter-spacing: 0.02em;
+            font-feature-settings: 'liga' off;
+            color: rgba(43, 49, 51, 0.88);
+        }
+    }
+
+    // #option-chain-logo {
+    //     margin-left: 5.7rem;
+    // }
+
+    .label-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .label-element {
+        margin-right: 3rem;
+        display: flex;
+        align-items: center;
+
+
+    }
+
+    .profile {
+        display: flex;
+        align-items: center;
+        justify-content: right;
+        margin-right: 54px;
+    }
+
+    .label-element,
+    .profile {
+        img {
+            margin-right: 5px;
+        }
+    }
+
+    .option-global-search,
+    .option-chain-right-container {
+        height: 62px;
+    }
+
+    .option-global-search {
+        width: max-content;
+        padding: 1.1rem 1.2rem;
+        // margin-bottom: 2rem;
+        background: #FFFFFF;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        margin: 0;
+
+        .global-search {
+            border: 1px solid #DFE7EC;
+            border-radius: 8px;
+            justify-content: unset;
+            height: 4rem;
+
+            //11-07-2022 Prajakta
+            &__autocomplete {
+                z-index: 110;
+            }
+        }
+
+        .global-search__title,
+        .global-search__ltp,
+        .global-search__change {
+            font-weight: 400;
+            color: #2B3133;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+
+        .global-search__close {
+            position: absolute;
+            top: 26%;
+            right: 1.5rem;
+        }
+
+        .global-search__left {
+            width: 100%;  //17-11-2022 prajakta
+            margin-right: 45px;
+        }
+
+
+        #opt-fut-toggle-bar {
+            cursor: context-menu; //17-11-2022 parth
+            display: flex;
+            padding: 2px;
+            width: 100px;
+            height: 32px;
+            background: #E4F1FE;
+            border-radius: 8px;
+
+            span {
+                padding: 6px 12px;
+                font-weight: 500;
+                font-size: 12px;
+                color: rgba(43, 49, 51, 0.6);
+            }
+
+            .opt-fut-active {
+                background: #0D4582;
+                box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 1px 1px 4px rgba(0, 0, 0, 0.16);
+                border-radius: 8px;
+                color: #FFFFFF;
+            }
+        }
+
+    }
+
+    .option-chain-right-container {
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        margin-left: 9rem;
+        background-color: #fff;
+        padding: 0rem 1.2rem;
+        // position: absolute;
+        // right: 4rem;
+
+        .table-filter-container {
+            border-bottom: none;
+            padding: 0px;
+
+            .table-filter__date-dropdown {
+                z-index: 110; //11-07-2022 Prajakta
+            }
+        }
+
+        .table-toggle-container {
+            width: auto;
+            padding: 0px;
+
+            .toggle-container {
+                width: 30rem;
+            }
+
+            &__settings {
+                position: initial;
+                top: 0;
+                right: 0;
+                transform: translateY(0%);
+            }
+
+            .settings-container {
+                display: flex;
+                position: relative;
+                align-items: center;
+
+                .settings-overlay {
+                    position: absolute;
+                    top: 177%;
+                    width: 40rem;
+                    left: -184%; //28-10-2022 solving settings glitch
+                    background-color: transparent;
+
+                    .settings {
+                        width: auto;
+                        position: relative;
+                        border-radius: 6px;
+                        box-shadow: 0px 1px 0px rgb(0 0 0 / 10%);
+                        padding: 16px;
+                        padding-bottom: 0px;
+                        transform: translateX(-40%);
+                        .greeks-options-container {
+                            display: grid;
+                            grid-template-columns: repeat(2, 50%);
+
+                            .trade-container__checkbox span:after {
+                                left: 25%;
+                                top: 40%;
+                            }
+
+                            .greek-option {
+                                display: flex;
+                                margin-bottom: 12px;
+
+                                p {
+                                    color: rgba(43, 49, 51, 0.88);
+                                    font-weight: 400;
+                                }
+
+                                .greek-checkbox {
+                                    margin-right: 10px;
+                                }
+                            }
+
+                        }
+                    }
+                }
+
+            }
+
+            #settings {
+                color: rgba(43, 49, 51, 0.88);
+                margin-left: 8px;
+                cursor: default;
+            }
+        }
+    }
+
+    .settings {
+        #settings-heading {
+            text-align: left;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 20px;
+            color: #202628;
+            margin-bottom: 16px;
+        }
+
+        .settings__row {
+            margin-bottom: 16px;
+        }
+    }
+
+    .option-chain {
+        scroll-behavior: smooth;
+        margin: 0px 5.5rem;
+        width: auto;
+        height: calc(100vh - 22.8rem); //10-11-2022 Prajakta
+        // height: calc(100vh - 17rem); //20-02-2023
+        overflow-y: scroll;
+        overflow-x: scroll;
+        padding-left: 10px;
+        &_fut{
+            margin: 0 2.4rem;
+        }
+
+        .symbol-info-overlay {
+            width: 100%;
+        }
+
+        .symbol-info {
+            top: 17%;
+            height: 40rem;
+            border-radius: 4px;
+            box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 3px 4px rgba(0, 0, 0, 0.04), 0px 4px 10px rgba(30, 136, 250, 0.12);
+        }
+    //10-11-2022 Prajakta
+       .trades-added--modal-overlay{
+        height: auto;
+       }
+
+    }
+    .option-chain::-webkit-scrollbar{
+        height: 0px;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        // background-color: #F6F8F9;
+        border-radius: 10px;
+        padding-right: 5px;
+        
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background-color: #DADBDC;
+        border-radius: 10px;
+    }
+
+    //27-10-2022
+    //table css
+    .option-chain {
+        .oc-table {
+            margin: 0px 5rem;
+            width: calc(100% - 10rem);
+            border-spacing: 0px; //09-11-2022 
+            border-collapse: initial; //09-11-2022 Prajakta
+
+            //18-11-2022 prajakta
+            .add-trade-active{
+                background-color: rgb(246, 248, 249);
+            }
+            &__percent{
+                font-size: 12px;
+            }
+            &__IV{
+                font-size: 12px;
+                color: rgba(43, 49, 51, 0.88);
+            }
+            &__strike{
+                font-weight: 400;
+            }
+            .th--iv{
+                font-size: 14px;
+            }
+
+            //17-11-2022 prajakta
+            .row-header{
+                th{
+                    padding: 16px;
+                    font-size: 14px;
+                    
+                }
+                &--1{
+                    th{
+                        border-bottom:  1px solid rgba(0, 0, 0, 0.05);
+                        font-weight: 600;
+                    }
+                }
+            }
+            .row-header--1 th{
+                padding-bottom: 12px;
+            }
+            td,
+            th {
+                width: auto;
+                padding: 12px;
+            }
+
+            td span {
+                // margin-right: 5px; //17-11-2022 prajakta
+                display: initial;
+            }
+
+            tr {
+                height: auto;
+                bottom: 0rem; //09-11-2022 Prajakta
+            }
+            .oc-row-mid{
+                bottom: 0rem; //10-11-2022 Prajakta
+                top: 101px;
+            }
+            //17-11-2022
+            // .row-header th {
+            //     padding: 5px;
+            // }
+
+            &__iv-col {
+                background-color: #f6f8f9;
+            }
+
+            .oc-row-mid td {
+                background-color: #ebf8fa !important;
+            }
+
+            //23-11-2022-Prajakta
+            
+            .oc-table__call{
+                border-left: 1px solid #dfe7ec;
+                border-right: none;
+                
+            }
+            .oc-table__put{
+                border-right:  1px solid #dfe7ec;
+                border-left: none;
+            }
+            td{
+                border-top: 1px solid #DFE7EC;
+                height: 36px !important;
+                font-size: 12px;
+                line-height: 12px;
+            }
+            tr:last-child{
+                td{
+                    border-bottom: 1px solid #DFE7EC;
+                }
+            }
+            .oc-table__strike-col{            
+                border-left: 1px solid #dfe7ec;
+                border-right:  1px solid #dfe7ec;  
+                              
+            }
+            .oc-table__iv-col{
+                border-right:  1px solid #dfe7ec;
+            }
+
+            //17-11-2022 prajakta
+           .oc-call-oi{
+                justify-content: left;
+                .oi-add-trade-wrapper{
+                    justify-content: right;  
+                }
+            }
+            .oc-put-oi{
+                justify-content: right;
+                .oi-add-trade-wrapper{
+                    justify-content: left;
+                }
+            }
+            .oc-oi{
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                position: relative;
+                height: 46px;
+                .oi-add-trade-wrapper{
+                    display: flex;
+                    width: 100%;
+                    gap: 5px;
+                    z-index: 5;
+                    transition: all 0.5s ease;
+                    cursor: default;
+                    .add-trade-element{
+                        padding: 9px 5px;
+                        width: 28px;
+                        height: 26px;
+                        background: #FFFFFF;
+                        border: 1px solid #CAD5DC;
+                        font-family: 'Inter';
+                        font-weight: 500;
+                        font-size: 10px;
+                        line-height: 12px;
+                        text-align: center;
+                        color: rgba(43, 49, 51, 0.88);
+                        cursor: pointer;
+                    }
+                    .active-buy,.active-sell{                        
+                        color: rgba(255, 255, 255, 0.88);
+                    }
+                    .active-buy{
+                        background-color: #0C75C0;
+                    }
+                    .active-sell{
+                        background-color: #cc4514 !important;
+                    }
+                }
+            }
+            .add-trade-element,.add-trade-market-depth{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .oc-table__val{
+                margin-bottom: 0px;
+            }
+                       
+    
+        }
+
+        // 9-11-2022 parth
+        .oc-fut-table{
+            width: calc(100% - 10rem);
+            // margin: 1rem 5rem 0rem;
+            margin: 0rem 5rem 0rem;
+            // border-collapse: collapse;
+            th{
+                // padding: 1.2rem;
+                padding: 2.2rem 1.2rem 1.2rem;
+                font-weight: 500;
+                font-size: 14px;
+                line-height: 16px;
+                align-items: center;
+                text-align: center;
+                color: rgba(43, 49, 51, 0.6);
+            }
+            tr > td:last-child > span {
+                float: right;
+            }
+            td{
+                padding: 0rem;
+                height: 3.6rem;
+                vertical-align: middle;
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 100%;
+                text-align: center;
+                color: rgba(43, 49, 51, 0.88);
+                border: 1px solid #DFE7EC;
+                // span{
+                //     margin-right: 5px;
+                // }
+            }
+            .fut-oibar{
+                // background: rgba(156, 243, 214, 0.4);
+                border-radius: 8px 0px 0px 8px;
+                position: absolute;
+                // right: 10rem;
+                height: 2.2rem;
+                top: 0.6rem;
+                width: 0%;
+                transition: 0.5s;
+            }
+            //25-11-2022 prajakta
+            #buy-sell-popup--fut{
+                display: none;
+            }
+            //24-11-2022 prajakta            
+            .add-trade-active{
+                background-color: rgb(246, 248, 249);
+            }
+            .fut-oi-container{
+                justify-content: right;
+                display: flex;
+                width: 100%;
+                gap: 0.5rem;
+            }
+            .oi-add-trade-wrapper{
+                justify-content: left;
+            }
+            
+            .oc-oi{
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                position: relative;
+                height: 36px;
+                padding: 0px 10px;
+                .oi-add-trade-wrapper{
+                    display: flex;
+                    // width: 100%;
+                    gap: 5px;
+                    z-index: 1;
+                    transition: all 0.5s ease;
+                    
+                    cursor: default;
+                    .add-trade-element{
+                        padding: 9px 5px;
+                        width: 28px;
+                        height: 26px;
+                        background: #FFFFFF;
+                        border: 1px solid #CAD5DC;
+                        font-family: 'Inter';
+                        font-weight: 500;
+                        font-size: 10px;
+                        line-height: 12px;
+                        text-align: center;
+                        color: rgba(43, 49, 51, 0.88);
+                        cursor: pointer;
+                    }
+                    .active-buy,.active-sell{                        
+                        color: rgba(255, 255, 255, 0.88);
+                    }
+                    .active-buy{
+                        background-color: #0C75C0;
+                    }
+                    .active-sell{
+                        background-color: #cc4514 !important;
+                    }
+                    .add-trade-element,.add-trade-market-depth{
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                }
+            }
+            
+        }
+        .arrow-div{
+            position: fixed;
+            // top: calc(100vh - 45%);
+            height: calc(100vh - 22.8rem);
+            // height: calc(100vh - 17rem); //20-02-2023
+            width: 6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 109; //17-11-2022 prajakta
+            background-color: #fff;
+
+            &-left{
+                left: 2.4rem;
+            }
+            &-right{
+                right: 2.4rem;
+            }
+        }
+       
+
+        .arrow-container {
+            width: 4rem;
+            height: 8rem;
+            background: #FFFFFF;
+            border: 1px solid rgba(43, 49, 51, 0.38);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: default;
+            
+        }
+        .gradient-div{
+            position: fixed;
+            height: calc(100vh - 22.8rem);
+            // height: calc(100vh - 17rem); //20-02-2023
+            width: 150px;
+            z-index: 109;
+            background: linear-gradient(93.07deg, rgba(255, 255, 255, 0) 1.93%, #FFFFFF 96.85%);
+
+            &-left{
+                left: 75px;
+                transform: matrix(-1, 0, 0, 1, 0, 0);
+
+            }
+            &-right{
+                right: 75px;
+            }
+        }
+
+        // .arrow-container-left {
+        //     left: 2.5rem;
+        // }
+
+        // .arrow-container-right {
+            
+        // }
+    }
+    //24-11-2022 prajakta
+    //add-trade-alert css
+    .add-trade-alert{
+        position: fixed;
+        bottom: 9rem;
+        background: #FFF5F5;
+        left: 50%;
+        width: 76rem;
+        z-index: 100;
+        display: flex;
+        padding: 14px;
+        gap: 10px;
+        transform: translateX(-50%);
+        color: rgba(43, 49, 51, 0.88);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        opacity: 0;
+        transition: 0.2s ease;
+        p{
+            width: 100%;
+        }
+    }
+    // 21-11-2022 prajakta
+    //trades-added-css
+    .option-chain{
+        #buy-sell-popup{
+            display: none;
+        }
+        //22-12-2022 prajakta
+        .add-trade__lots-row{
+            margin-top: 0;
+            span{
+                // margin-left: 17px;
+            }
+        }
+        .trades-added{
+            // &__btn--add{
+            //     display: initial !important;
+            // }
+
+            //22-12-2022 prajakta
+            &__entry{
+                display: flex;
+                padding: 26px 16px;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            &__lots-container{
+                display: flex;
+            }
+            &__row-radio{
+                // background-color: transparent;
+                // display: flex;
+                // gap: 11px;
+                margin: 0;
+            }
+            &__label{
+                span{
+                    // padding: 2px 9px;
+                    // border-radius: 0px;
+                    // font-size: 1.2rem;
+                    // font-weight: 500;
+                    // border: 1px solid rgba(0,0,0,.05);
+
+                }
+                img{
+                    height: 16px;
+                }
+            } 
+            &__ltp{
+                position: initial;
+                font-weight: 500;
+                font-size: 14px;
+            }
+            &__modal{
+                padding: 0px;
+                position: initial;
+            }
+            &--bar{
+                border: none;
+                width: 88rem;
+                display: initial;
+                padding: 0px;
+                height:6rem;
+                // bottom: -2.5rem;
+                box-shadow: 0px 0px 1px rgb(0 0 0 / 4%), 0px -3px 8px rgb(0 0 0 / 2%), 0px -4px 32px rgb(30 136 250 / 12%);
+                border-radius: 4px;
+            }
+            &__left 
+            {  
+                width: 100%;
+                justify-content: left;
+                padding:2rem;
+                border-bottom: 1px solid rgba(0,0,0,.05);
+                span{
+                    font-weight: 500;
+                    font-size: 15px;
+                    // line-height: 23px;
+                    color: #0D4582;
+                }
+                img{
+                    rotate: 180deg;
+                }
+            }
+
+            &__row-element{
+                display: grid;
+                grid-template-columns: 16% 16% 16% 16% 16% 20%;
+                padding:1.5rem;
+                border-bottom: 1px solid rgba(0,0,0,.05);
+                align-items: center;
+            }
+            &-footer{
+                display: flex;
+                justify-content: right;
+            }
+
+        }
+    }
+}
+
+.dark-theme.web{
+    .option-chain .oc-table__IV{
+        color: rgba(245, 250, 252, 0.96);
+    }
+    .table-filter-container,
+    .table-toggle-container,
+    .oc-fut-table thead {
+        background-color: #1d242a;
+    }
+    .oc-fut-table{
+        th{
+            color: #8B9194;
+        }
+        td{
+            color: rgba(245, 250, 252, 0.96);
+            border: 1px solid #343A3F;
+        }
+        .fut-oibar{
+            // background: rgba(37, 194, 146, 0.3);
+        }
+        //22-12-2022 prajakta
+        .add-trade-active{
+            // background-color: #101419;
+            background: #343A3F;
+        }
+        .oc-oi .oi-add-trade-wrapper{
+            .active-buy {
+                background: #029FED !important; 
+            }
+            .add-trade-element {
+                    background: transparent;
+                    color: rgba(245, 250, 252, 0.96);
+                    border: 1px solid #528AAD;
+                }
+        }
+
+    }
+    .oc-table td {
+        border-top: 1px solid #343a3f !important;
+    }
+    .row-header{
+        &--1{
+            th{
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            }
+        }
+    }
+    //22-12-2022 prajakta
+    .option-chain .oc-table .oc-oi .oi-add-trade-wrapper{
+        .active-buy {
+            background: #029FED !important; 
+        }
+        .add-trade-element {
+                background: transparent;
+                color: rgba(245, 250, 252, 0.96);
+                border: 1px solid #528AAD;
+            }
+    } 
+    
+}
+.dark-theme {
+    .option-chain {
+        .gradient-div{
+            background: linear-gradient(93.07deg, rgba(29, 36, 42, 0) 1.93%, #1D242A 96.85%);
+        }
+        .arrow-div{
+            background-color: #1d242a;
+        }
+        .arrow-container {
+            // background-color: #000000;
+            background: #2E353D;
+            color: #fff;
+        }
+        .rotate-180{
+            transform: rotate(180deg);
+        }
+        
+    }
+
+    .option-chain-nav-bar,
+    .option-chain-right-container {
+        background-color: #1d242a;
+        h2{
+            color: rgba(245, 250, 252, 0.96);
+        }
+    }
+
+    .label-element,
+    .profile {
+        span {
+            color: rgba(213, 217, 219, 0.6);
+        }
+    }
+
+    .option-global-search {
+        background: #1D242A;
+
+        .global-search {
+            border: 1px solid #656F75;
+            background: #14191f;
+        }
+        .global-search__title,
+        .global-search__ltp,
+        .global-search__change {
+            color: #FFFFFF;
+        }
+
+        #opt-fut-toggle-bar {
+            background: rgba(2, 159, 237, 0.15);
+
+            span {
+                color: #029FED;
+            }
+
+            .opt-fut-active {
+                background: #029FED;
+            }
+        }
+
+    }
+
+    .table-toggle-container {
+        #settings {
+            color: rgba(245, 250, 252, 0.96) !important;
+        }
+    }
+
+    .settings {
+        #settings-heading {
+            color: rgba(245, 250, 252, 0.96) !important;
+        }
+
+        .greek-option {
+            p {
+                color: rgba(245, 250, 252, 0.96) !important;
+            }
+        }
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        // background-color: #101419;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background-color: rgba(218, 219, 220, 0.25);
+    }
+
+    //table css
+    .option-chain {
+        .oc-table {
+            //17-11-2022 prajakta
+            .row-header{
+                &--1{
+                    th{
+                        // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                        border-bottom: 1px solid transparent;
+                    }
+                }
+            }
+            //18-11-2022 prajakta
+            .add-trade-active{
+                // background-color: rgb(16, 20, 25);
+                background: #343A3F;
+                .oc-table__strike-col,.oc-table__iv-col{
+                    background: #343A3F !important;
+                }
+            }
+
+            &__iv-col {
+                background-color: #101419;
+            }
+
+            .oc-row-mid td {
+                background-color: #193647 !important;
+            }
+            //23-09-Prajakta            
+            .oc-table__call{
+                border-left: 1px solid #343A3F;
+                border-right: none;
+            }
+            .oc-table__put{
+                border-right:  1px solid #343A3F;
+                border-left: none;
+            }
+            td{
+                // border-top: 1px solid #343A3F;
+            }
+            tr:last-child{
+                td{
+                    border-bottom: 1px solid #343A3F;
+                }
+            }
+            .oc-table__strike-col{               
+                border-left: 1px solid #343A3F;
+                border-right:  1px solid #343A3F;
+            }
+            .oc-table__iv-col{
+                border-right:  1px solid #343A3F;
+            }
+        }
+    }
+    
+}
+.dark-theme .option-chain .oc-table .oc-row-mid .oc-table__strike-col, .dark-theme .option-chain .oc-table .oc-row-mid .oc-table__iv-col{
+    background-color: #193647 !important;
+}
+
+//for mobile
+.opt-fut-toggle {
+    position: absolute;
+    right: 15%;
+    cursor: context-menu;
+    display: flex;
+    padding: 2px;
+    width: 97px;
+    height: 32px;
+    background: #E4F1FE;
+    border-radius: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    span {
+        padding: 6px 12px;
+        font-weight: 500;
+        font-size: 12px;
+        color: rgba(43, 49, 51, 0.6);
+    }
+
+    .opt-fut-active {
+        background: #0D4582;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 1px 1px 4px rgba(0, 0, 0, 0.16);
+        border-radius: 10px;
+        color: #FFFFFF;
+    }
+}
+
+// 28-11-2022 parth
+.oc-fut-table{
+    width: 100%;
+    position: relative;
+    // margin: 1rem 5rem 0rem;
+    border-collapse: collapse;
+    thead{
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #fff;
+        box-shadow: 0 0.2rem 0.3rem rgb(0 0 0 / 8%);
+    }
+    tr{
+        position: relative;
+    }
+    th{
+        padding: 1rem;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 16px;
+        align-items: center;
+        text-align: center;
+        color: rgba(43, 49, 51, 0.6);
+    }
+    tr > td:last-child > span {
+        // float: right;
+    }
+    td{
+        position: relative;
+        padding: 1.6rem 0.9rem;
+        // width: 20%;
+        // height: 63px;
+        h3{
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 14px;
+            text-align: center;
+            color: rgba(43, 49, 51, 0.88);
+            margin-bottom: 5px;
+        }
+        h4{
+            font-weight: 400;
+            font-size: 10px;
+            line-height: 12px;
+            color: rgba(43, 49, 51, 0.6);
+        }
+        font-weight: 400;
+        font-size: 12px;
+        text-align: center;
+        color: rgba(43, 49, 51, 0.88);
+        // border: 1px solid #DFE7EC;
+        border-right: 1px solid #DFE7EC;
+        border-left: 1px solid #DFE7EC;
+        // span{
+        //     margin-right: 5px;
+        // }
+    }
+    tr > td:first-child {
+        vertical-align: baseline;
+        border-right: 1px solid #DFE7EC;
+        border-left: none;
+    }
+    tr > td:last-child {
+        border-right: none;
+        border-left: 1px solid #DFE7EC;
+    }
+    .fut-oibar{
+        background: rgba(156, 243, 214, 0.4);
+        background: #FFF3D9;
+        opacity: 0.4;
+        border-radius: 8px 0px 0px 8px;
+        position: absolute;
+        top: 1rem;
+        right: 0rem;
+        height: 2.6rem;
+        width: 0%;
+        transition: 0.5s;
+    }
+
+}
+
+.buy-sell-overlay{
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,.3);
+    position: fixed;
+    left: 0;
+    bottom: 7.6rem;
+    z-index: 1004;
+    @media only screen and (min-width: 480px){
+        width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .buy-sell-model{
+        position: absolute;
+        bottom: 0;
+        gap: 8px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 16px 16px 0px 0px;
+        box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px -1px 2px rgba(30, 136, 250, 0.04), 0px -2px 4px rgba(30, 136, 250, 0.1);
+        &__header{
+            padding: 2.4rem 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            .hl1{
+                display: flex;
+                position: relative;
+                margin-bottom: 1rem;
+                span{
+                    margin-left: 8px;
+                }
+                img{
+                    position: absolute;
+                    right: 0;
+                }
+            }
+            .hl2{
+                display: flex;
+                justify-content: space-between;
+                div{
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    font-weight: 400;
+                    font-size: 14px;
+                    line-height: 20px;
+                    letter-spacing: 0.0025em;
+                    color: rgba(43, 49, 51, 0.6);
+                }
+            }
+            .buysell{
+                &-symbol{
+                    font-weight: 400;
+                    font-size: 14px;
+                    line-height: 20px;
+                    letter-spacing: 0.0025em;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                &-strike-option,
+                &-date{
+                    font-weight: 500;
+                    font-size: 11px;
+                    line-height: 12px;
+                    text-align: center;
+                    text-transform: uppercase;
+                    padding: 4px;
+                    border-radius: 4px;
+                }
+                &-ltp,
+                &-oi{
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 16px;
+                    text-align: center;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                &-perchg,
+                &-oichg{
+                    font-weight: 400;
+                    font-size: 12px;
+                    line-height: 14px;
+                    display: flex;
+                    align-items: center;
+                    text-align: center;
+                    color: #FA474D;
+                }
+            }
+        }
+        &-scroll-body{
+            // height: 39.5rem;
+            // overflow-y: scroll;
+        }
+        &__body{
+            padding: 1.6rem;
+        }
+        &__marketdepth{
+            border-width: 1px 0px;
+            border-style: solid;
+            border-color: #EEF3F6;
+            .marketdepth-toggle{
+                padding: 1.6rem;
+                display: flex;
+                justify-content: space-between;
+                align-content: center;
+                width: 100%;
+                height: 4.8rem;
+                h2{
+                    font-weight: 600;
+                    font-size: 14px;
+                    line-height: 120%;
+                    letter-spacing: 0.0225em;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                &__dropdown{
+                    width: 1.6rem;
+                    // transition: 1s;
+                }
+            }
+            .buysell-percentage {
+                height: 2rem;
+                padding: 0rem 1.6rem;
+                display: flex;
+                margin-bottom: 2rem;
+                &-buy{
+                    background: #EBF8FA;
+                    border-radius: 2px 0px 0px 2px;
+                    width: 78.55%;
+                    display: flex;
+                    align-items: center;
+                    padding-left: 5px;
+                    font-weight: 700;
+                    font-size: 10px;
+                    line-height: 12px;
+                    text-transform: uppercase;
+                    color: #0D4582;
+                }
+                &-sell{
+                    background: #FFF4F0;
+                    border-radius: 0px 2px 2px 0px;
+                    width: 21.45%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: right;
+                    padding-right: 5px;
+                    font-weight: 700;
+                    font-size: 10px;
+                    line-height: 12px;
+                    text-transform: uppercase;
+                    color: #F25922;
+                }
+            }
+        }
+    }
+    #buy-sell-popup{
+        width: 100%;
+    }
+}
+.web{
+    .option-chain .oc-fut-table{
+        border-spacing: 0px;
+        border-collapse: initial;
+        tbody{
+            tr:first-child{
+                td{
+                    border-top: 1px solid #dfe7ec;
+                    border-bottom: 1px solid #dfe7ec;
+                }
+            }
+            tr>td:first-child{
+                border-right: 1px solid #dfe7ec;
+                border-left: 1px solid #dfe7ec;
+            }
+            td{
+                border-bottom: 1px solid #dfe7ec;
+                border-right: 1px solid #dfe7ec;
+                border-left: none;
+                border-top: none;
+            }
+        }
+    }
+}
+.dark-theme.web{
+    .option-chain .oc-fut-table{
+        tbody{
+            tr:first-child{
+                td{
+                    border-top: 1px solid #343a3f;
+                    border-bottom: 1px solid #343a3f;
+                }
+            }
+            tr>td:first-child{
+                border-right: 1px solid #343a3f;
+                border-left: 1px solid #343a3f;
+            }
+            td{
+                border-bottom: 1px solid #343a3f;
+                border-right: 1px solid #343a3f;
+                border-left: none;
+                border-top: none;
+            }
+        }
+    }
+}
+.dark-theme{
+    .opt-fut-toggle {
+        background: rgba(2, 159, 237, 0.3);
+
+        span {
+            color: rgba(213, 217, 219, 0.6);
+        }
+
+        .opt-fut-active {
+            // color: rgba(245, 250, 252, 0.96);
+            color: #101419;
+            background: #029FED;
+            box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 1px 1px 4px rgba(0, 0, 0, 0.16);
+        }
+    }
+    .oc-fut-table{
+        thead{
+            background-color: #101419;
+        }
+        th{
+            color: #8B9194;
+        }
+        td{
+            color: rgba(245, 250, 252, 0.96);
+            h3{
+                color: rgba(245, 250, 252, 0.96);
+                text-wrap: nowrap;
+            }
+            h4{
+                color: rgba(213, 217, 219, 0.6);
+            }
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        tr > td:first-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            // border-left: none;
+        }
+        tr > td:last-child {
+            // border-right: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+    }
+    .fut-oibar{
+        background: rgba(37, 194, 146, 0.3);
+        background: rgba(255, 200, 71, 0.3);
+    }
+    .buy-sell-model{
+        background: #1D242A;
+        box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px -1px 2px rgba(30, 136, 250, 0.04), 0px -2px 4px rgba(30, 136, 250, 0.1);
+        &__header{
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            .hl1{
+                img{
+                    content: url('/img/dark-mode/modal-close.svg');
+                }
+            }
+            .hl2{
+                div{
+                    color: rgba(213, 217, 219, 0.6);
+                }
+            }
+            .buysell{
+                &-symbol{
+                    color: rgba(181, 196, 204, 0.75);
+                }
+                &-strike-option,
+                &-date{
+                    // background: rgba(250, 71, 77, 0.15);
+                }
+                &-ltp,
+                &-oi{
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 16px;
+                    text-align: center;
+                    color: rgba(255, 255, 255, 0.72);
+                }
+            }
+        }
+        &__marketdepth{
+            border-color: rgba(255, 255, 255, 0.16);
+            .marketdepth-toggle{
+                h2{
+                    color: rgba(245, 250, 252, 0.96);
+                }
+                &__dropdown{
+                    content: url('/img/dark-mode/md-dropdown.svg');
+                }
+            }
+            .buysell-percentage {
+                &-buy{
+                    background: rgba(2, 159, 237, 0.15);
+                    color: #029FED;
+                }
+                &-sell{
+                    background: rgba(250, 71, 77, 0.15);
+                    color: #F25921;
+                }
+            }
+        }
+    }
+    //24-11-2022 prajakta
+    //add-trade-alert css
+    .add-trade-alert{
+        color: rgba(245, 250, 252, 0.96);
+        background: rgba(250, 71, 77, 0.75);
+    }
+}
+.oc-loader.fut-active, .fut-loader.opt-active { //main purpose: to hide the loader of other tab , to maintain individual loader of both opt and fut tab
+    display: none !important;
+}

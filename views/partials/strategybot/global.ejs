@@ -1,0 +1,1488 @@
+<div class="mobileFooter hidden-d">
+    <div class="mobileFooter_container" onclick="navigatePage(event)">
+        <div id="oc-logo-cont" class="optionLabel logo-label">
+            <img src="img/option-chain-logo.svg" alt="">
+            <div class="oc-label">Option chain</div>
+        </div>
+        <div id="pos-logo-cont" class="positionLabel logo-label active">
+            <img src="img/position-navbar-icon.svg" alt="">
+            <div class="po-label">Positions</div>
+        </div>
+        <div id="readymade-logo-cont" class="readymadeLabel logo-label" >
+            <img src="img/Component 34.svg" alt="">
+            <div class="readymade-label">Readymade</div>
+        </div>
+    </div>
+</div>
+
+<div class="execute-btn-container hidden-d flex-sb" style="z-index: 2; display: flex; flex-direction: column;">
+    <div id="se-mcx-auto-squareoff-banner" class="imp-information mcx-auto-squareoff-banner hidden-d">
+        <div>
+            <h1>Important information</h1>
+        </div>
+        <p>On <span class="underlying-name"></span> expiry day, you can place new orders only till <%= new Date('1970-01-01T' + initialParams.mcxAutoSquareoffTime + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'UTC' }) %>. Open <span class="underlying-name"></span> positions will be auto closed at <%= new Date('1970-01-01T' + initialParams.mcxAutoSquareoffTime + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'UTC' }) %></p>
+    
+    </div>
+    <div class="lots-multiplier-right flex" id="lots-multiplier-right-1-PayoffAnalyzer">
+        <span>Strategy LTP:  <span class="strat-LTP">0.00</span></span>
+        <span> 
+            <% if (initialParams.theme== 'dark' ) { %> 
+                <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" src="/img/dark-mode/info-blue-transparent.svg" alt="inc" >
+                <%} else { %>
+                <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" src="/img/info-skyblue.svg" alt="inc">
+                <%} %> 
+
+        <!-- <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" ${(initialParams.theme === 'dark') ? "src='/img/dark-mode/info-blue-transparent.svg'"  :  "src='/img/info-blue-transparent.svg'" }    alt="inc"> -->
+        </span>                        
+    </div>
+    <div class="insuff-error-con hidden-d" id="se-insuff-error">
+        <div style="display: flex;align-items: center;gap: 8px;">
+            <% if (initialParams.theme === 'dark') { %>
+                <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg" style="width: 16px; height: 16px;">
+                <% } else { %>
+                <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg" style="width: 16px; height: 16px;">
+                <% } %>
+                <span class="insufficientBalance_label">Insufficient balance. Add <span class="insufficient-error-value">₹0</span> more</span>
+        </div>
+    </div>
+    
+    <div class="requireMargin-container" style="">
+        <div class="requireMargin-container-dropdown flex-sb" onclick="dropdownRequiredMargin(this, 'requiredMargin')">
+            <div class="flex">
+                <span class="requireMargin-label">Reqd./</span>
+                <span class="availableMargin-label"> Available margin</span>
+            </div>
+            <div class="requireMargin_value_container">
+                <span class="option-value"><span class="requiredMarginValue strat-req-margin">0</span>/<span class="availableMarginValue avail-funds-f2">0</span></span>
+                &nbsp;
+                <% if (initialParams.theme==='dark' ) { %>
+                <img style="width: 12px;" src="<%= initialParams.CDN %>/img/dark-mode/chart-filter-icon.svg"
+                class="dropdown-arrow" alt="" />
+                <% } else { %>
+                <img style="width: 12px;" src="<%= initialParams.CDN %>/img/chart-filter-icon.svg"
+                    class="dropdown-arrow" alt="" />
+                <% } %>
+            </div>
+        </div>
+        <div class="requireMargin-container-collapse strategyExecute animate__modal-fall hidden-d  " >
+          <div class="finalMarginHedgeBenefit-container">
+            <div class="finalMargin-container">
+                <span class="label">Final margin</span>
+                <span class="value strat-final-margin">0</span>
+            </div>
+            <div class="hedgeBenefit-container hidden-d" >
+                <% if (initialParams.prod_env == 'prod' && initialParams.newMarginOldFormula) { %>
+                    <span class="label">Net premium</span>
+                <% } else { %>
+                    <span class="label">Hedge benefit</span>
+                <% } %>
+                <span class="value hedge-benefit">0</span>
+            </div>
+          </div>        
+        </div>     
+    </div>
+    <div class="section-iepcheck">                    
+        <label class="iepcontainer__checkbox">
+            <input onclick="marginCal(true, undefined, undefined, this)" class="iepcheckbox" type="checkbox">
+            <span></span>
+        </label>
+        <span class="section--5__ieplabel">Include existing positions</span> 
+    </div>
+    <div class="continue-btn-cont w-100" style="padding: 8px 16px;">
+        <button style="width: 100%;" class="" id="proceed-to-execute">
+            <span id="execute-text-Continue">Set entry & exit</span>
+        </button>
+    </div>
+    <div class="execute-btn-footer" style="display: flex;justify-content: space-between;width: 100%; padding: 8px 16px 8px 16px;">
+        <span class="brokerage-charges-word hidden-v" onclick="OpenBrokerageChargesOverlay()">
+            Est. </br> Charges
+        </span>
+        <span class="execute-buttons flex" style="align-items: self-start;">
+            <!-- <button class="save-strat-btn hidden-v" onclick="saveStrategy()" style="opacity: 0.3; background: gray;color: white; cursor: not-allowed;" disabled>Save</button> -->
+            <div>
+                <button class="save-strat-btn hidden-v feedback-btn-animation" id="execute-to-save" onclick="feedbackAnimation(event);saveStrategy()">
+                <span style="display: flex;justify-content: center;align-items: center;height: 100%;"> Save </span>
+                <span id="save-load-btn" class="loading-btn hidden-d"></span>
+                </button>
+            </div>
+            <div>
+                <button class="hidden-d feedback-btn-animation" id="execute-to-start" onclick="feedbackAnimation(event)">
+                    <span id="execute-text" style="display: flex;justify-content: center;align-items: center;height: 100%;">Start Strategy</span>
+                    <span id="continue-load-btn" class="loading-btn hidden-d"></span>
+                </button>
+            </div>
+        </span>
+    </div>
+</div>
+<% if (initialParams.mode != 'web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey == 'OPTIONCHAIN') { %> 
+    <div class="trades-added--modal-overlay">
+<% } else { %> 
+    <div class="trades-added--modal-overlay hidden-d" >
+<% } %> 
+    <div class="trades-added__modal" style="top: 0;">
+        <div  class="trades-added__dragClose flex hidden-d" style="height: 20px;cursor: ns-resize;">
+            <img  style="cursor: pointer;" src="/img/drag-icon.svg" alt="">
+        </div>
+        <!--<div class="trades-added__close flex-r">
+             <span><img src="${theme === 'dark' ? 'img/dark-mode/cancel.svg' : 'img/cancel.svg'}" class="clickable" alt="Close" onclick="closeTradesAdded()" ></span><span>Strategy Bot</span>
+        </div>-->
+        <div class="trades-added__header flex-sb">
+            <div class="trades-added-symbol" style="">
+                <div class="trade-added-header 555">
+            <div id="optionChainBack" class="trades-added__header_legs" style="display:flex; gap:12px">
+                <span id="added-panel-back" class="disabled-cta" style="width: 20px;height: 20px;display: flex;justify-content: center;align-items: center;" onclick="addLegOnExecution('back')">
+                    <% if (initialParams.theme === 'dark') { %>
+                        <img style="width: 15px;height: 13.33px;" class="clickable"  src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="closeTradesAdded()">
+                        <%} else { %>    
+                            <img style="width: 15px;height: 13.33px;"  class="clickable" src="<%= initialParams.CDN %>/img/arrow-back-black.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="closeTradesAdded()" >
+                        <%} %> 
+                        
+                </span>
+                <% if (initialParams.mode != 'web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey == 'OPTIONCHAIN') { %> 
+                    <span class="legCount"><span class="added-legs">0</span><span>/<%= legsAddedLimit %> Legs</span></span>
+                <% } else { %> 
+                    <span class="legCount hidden-d"><span class="added-legs">0</span><span>/<%= legsAddedLimit %> Legs</span></span>
+
+                <% } %> 
+                <div class="open-strategy-name hidden-d " >
+                    <div style="display: flex;gap: 6px;align-items: center;">
+                        <p class="strategy-name">Strategy <span class="leg_number"></span></p><span></span>
+                        <span class="strategy-status">ACTIVE</span>
+                    </div>
+                    <!-- <button class="trades-added__btn trades-added__btn--analyze flex feedback-btn-animation"
+                        onclick="feedbackAnimation(event);analyzeButtonClick();"
+                        style="opacity: 1;margin-left: auto;height: auto;background-color: transparent;">
+                        <% if (initialParams.theme==='dark' ) { %>
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+                                <% } %>
+                                    <% if (initialParams.theme==='dark' ) { %>
+                                        <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-blue-arrow-analyze.svg"
+                                            class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+                                        <% } else { %>
+                                            <img src="<%= initialParams.CDN %>/img/step-up-blue-arrow.svg"
+                                                class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+                                            <% } %>
+                                                Analyze
+                    </button> -->
+                </div>
+            </div>     
+            <div id="rdmOptionChainBack" class="trades-added__header_legs hidden-d" style="display:flex; gap:12px ;width:max-content;" >
+                <span style="width: 20px;height: 20px;display: flex;justify-content: center;align-items: center;" onclick="closeRdmAddLegPage()">
+                        <% if (initialParams.theme==='dark' ) { %>
+                            <img style="width: 15px;height: 13.33px;" src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" class="clickable">
+                            <% } else { %>
+                                <img style="width: 15px;height: 13.33px;" src="<%= initialParams.CDN %>/img/arrow-back-black.svg" alt="Close" class="clickable">
+                                <% } %>
+                </span>
+                <span class="rdm-strat-name" style="font-family: Roboto;font-weight: 500;font-size: 16px;color: rgba(43, 49, 51, 0.88);">Bull Call Spread</span>
+                <span class="" style="margin-left: -7px;margin-top: 1px;">
+                <span class="redymade-rename" onclick="openReadyMadeRenameStrategy()">
+                    <!-- <img  src="<%= initialParams.CDN %>/img/pencil-icon.svg" alt="edit" class=""> -->
+                     <% if (initialParams.theme === 'dark') { %>
+                    <img src="/img/dark-mode/black-pencil-icon.svg" style="">
+                    <% } else {%>
+                    <img src="/img/pencil-icon.svg" style="">
+                    <% } %>
+                </span>
+            </div>       
+            <!-- <button class="trades-added__btn trades-added__btn--analyze flex feedback-btn-animation" onclick="feedbackAnimation(event)" style="opacity: 1;margin-left: auto;height: auto;background-color: transparent;">                        
+            <% if (initialParams.theme==='dark' ) { %>
+            <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+            <% } else { %>
+            <img src="<%= initialParams.CDN %>/img/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+            <% } %>
+            <% if (initialParams.theme==='dark' ) { %>
+            <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-blue-arrow-analyze.svg"  class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+            <% } else { %>
+            <img src="<%= initialParams.CDN %>/img/step-up-blue-arrow.svg" class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+            <% } %>
+                Analyze
+            </button> -->
+            </div>
+            <div class="symbol-div-1">
+            <div class="readymade-symbol-market-data" id="">
+            <% if (initialParams.mode !='web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey=='OPTIONCHAIN' ) { %>
+                <span class="readymade-symbol-title-1" style="text-align: left;font-weight: 400 !important;"><%= initialParams.cache.basketValues.Symbol %></span>
+                <span class="symbol_tag readymade-ocPage-symbolTag" style="display: none !important;"></span>
+                <span id="" class="readymade-SpotPrice-1"><%= Number(initialParams.cache.basketValues.SpotPrice).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })  %></span>
+                <% let spotPointChange = Number(initialParams.cache.basketValues.SpotPointChange); %>
+                <% let SpotPercChange = Number(initialParams.cache.basketValues.SpotPercChange); 
+                    let percentChangeVal = (+SpotPercChange).toFixed(2);
+                    if(percentChangeVal === '-0.00') percentChangeVal = '0.00';
+                %>
+                <span id="" class="readymade-pointchg-1 <%= spotPointChange >= 0 ? 'c-green' : 'c-red' %>"><%= spotPointChange > 0 ? '+' : '-' %><%= Math.abs(spotPointChange).toFixed(2) %></span>
+                <span id="" class="readymade-perchg-1 <%= spotPointChange >= 0 ? 'c-green' : 'c-red' %>">(<%= SpotPercChange > 0 ? '+' : '' %><%= percentChangeVal %>%)</span>
+            <% } else { %>
+                <span class="readymade-symbol-title-1" style="text-align: left;font-weight: 400 !important;"></span>
+                <span class="symbol_tag readymade-ocPage-symbolTag" style="display: none !important;"></span>
+                <span id="" class="readymade-SpotPrice-1">0</span>
+                <span id="" class="readymade-pointchg-1 c-green">0</span>
+                <span id="" class="readymade-perchg-1 c-green">(0.00%)</span>
+            <% } %>
+            
+            </div>
+        </div>
+        </div> 
+       
+        </div>
+        <div class="trades-added__container no-scrollbar">
+             <div class="strategy-overview-values" style="">
+     <div class="strattext-btn" style="">
+         <span class="overview-text">Strategy overview</span>
+         <!-- <span>Analyse</span> -->
+           <button class="trades-added__btn trades-added__btn--analyze flex feedback-btn-animation" onclick="feedbackAnimation(event);analyzeButtonClick();" style="opacity: 1;margin-left: auto;height: auto;background-color: transparent;">                        
+         <% if (initialParams.theme==='dark' ) { %>
+             <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+             <% } else { %>
+             <img src="<%= initialParams.CDN %>/img/step-up-grey-arrow.svg" class="step-up-grey-arrow-mob" alt="inc" />
+             <% } %>
+             <% if (initialParams.theme==='dark' ) { %>
+             <img src="<%= initialParams.CDN %>/img/dark-mode/step-up-blue-arrow-analyze.svg"  class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+             <% } else { %>
+             <img src="<%= initialParams.CDN %>/img/step-up-blue-arrow.svg" class="step-up-blue-arrow-mob hidden-d" alt="inc" />
+             <% } %>
+                 Analyze
+             </button>
+     </div>
+        <% if (initialParams.mode !='web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey=='OPTIONCHAIN' ) { %>
+            <div class="section--2__upper" style="">
+                <div class="section--2__block">
+                    <span>Max. profit</span>
+                    <% 
+                        let MaxProfit = initialParams.cache.basketValues.MaxProfit
+                        let maxProfit = Number(initialParams.cache.basketValues.MaxProfit); 
+                        let maxProfitText = '-';
+                        if (isNaN(maxProfit)) {
+                            if (MaxProfit === 'UNLIMITED') {
+                                maxProfitText = 'Unlimited';
+                            } else {
+                                maxProfitText = MaxProfit;
+                            }
+                        } else if (maxProfit > 0) {
+                            if (maxProfit > 99999) {
+                                maxProfitText = '+' + (maxProfit / 100000).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'L';
+                            } else {
+                                maxProfitText = '+' + maxProfit.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                            }
+                        } else {
+                            if (Math.abs(maxProfit) > 99999) {
+                                maxProfitText = (maxProfit / 100000).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'L';
+                            } else {
+                                maxProfitText = maxProfit.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                            }
+                        }
+                    %>
+                    <span class="main-var-maxprofit-oc c-green"><%= maxProfitText %></span>
+                </div>
+                <div class="section--2__block">
+                    <span>Max. loss</span>
+                    <%
+                        let MaxLoss = initialParams.cache.basketValues.MaxLoss
+                        let maxLoss = Number(MaxLoss);
+                        let maxLossText = '-';
+                        if (isNaN(maxLoss) || maxLoss === 0) {
+                            if (MaxLoss === 'UNLIMITED') {
+                            maxLossText = 'Unlimited';
+                            } else {
+                            maxLossText = MaxLoss;
+                            }
+                        } else if (Math.abs(maxLoss) > 99999) {
+                            maxLossText = (maxLoss / 100000).toLocaleString('en-IN', { minimumFractionDigits: 2,maximumFractionDigits: 2 }) + 'L';
+                        } else {
+                            maxLossText = maxLoss.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                        }
+                    %>
+                    <span class="main-var-maxloss-oc c-red"><%= maxLossText %></span>
+                </div>
+                <div class="section--2__block section--2__block--breakevens">
+                    <span>Breakevens</span>
+                    <%
+                        let breakevens = initialParams.cache.basketValues.Breakeven.split(',');
+                        let breakevenText1 = '-'
+                        let breakevenText2 = '-'
+                        let breakevenText3 = ''
+
+                        if (breakevens.length == 2) {
+                            breakevenText1 = isNaN(breakevens[0]) ? breakevens[0] : (+breakevens[0]).toLocaleString('en-IN', { minimumFractionDigits: breakevens[0].split('.')[1]?.length || 0, maximumFractionDigits: breakevens[0].split('.')[1]?.length || 0 });
+                            breakevenText2 = isNaN(breakevens[1]) ? breakevens[1] : (+breakevens[1]).toLocaleString('en-IN', { minimumFractionDigits: breakevens[1].split('.')[1]?.length || 0, maximumFractionDigits: breakevens[1].split('.')[1]?.length || 0 });
+                        } else if (breakevens.length > 2) {
+                            breakevenText1 = isNaN(breakevens[0]) ? breakevens[0] : (+breakevens[0]).toLocaleString('en-IN', { minimumFractionDigits: breakevens[0].split('.')[1]?.length || 0, maximumFractionDigits: breakevens[0].split('.')[1]?.length || 0 });
+                            breakevenText2 = '';
+                            breakevenText3 = `+${breakevens.length - 1} more`;
+                        } else {
+                            breakevenText1 = isNaN(breakevens[0]) ? breakevens[0] : (+breakevens[0]).toLocaleString('en-IN', { minimumFractionDigits: breakevens[0].split('.')[1]?.length || 0, maximumFractionDigits: breakevens[0].split('.')[1]?.length || 0 });
+                            breakevenText2 = '';
+                        }
+                        %>
+                    <span class="main-var-breakevens1-oc"><%= breakevenText1 %></span>
+                    <span class="main-var-breakevens2-oc"><%= breakevenText2 %></span>
+                    <span class="section--2__breakeven-more-oc"><%= breakevenText3 %></span>
+                </div>
+                <div class="section--2__block">
+                    <span>POP</span>
+                    <span class="main-var-pop-oc"><%= initialParams.cache.basketValues.POP %></span>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="section--2__upper" style="">
+                <div class="section--2__block">
+                    <span>Max. profit</span>
+                    <span class="main-var-maxprofit-oc c-green">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>Max. loss</span>
+                    <span class="main-var-maxloss-oc c-red">-</span>
+                </div>
+                <div class="section--2__block section--2__block--breakevens">
+                    <span>Breakevens</span>
+                    <span class="main-var-breakevens1-oc">-</span>
+                    <span class="main-var-breakevens2-oc">-</span>
+                    <span class="section--2__breakeven-more-oc"></span>
+                </div>
+                <div class="section--2__block">
+                    <span>POP</span>
+                    <span class="main-var-pop-oc">-</span>
+                </div>
+            </div>
+        <% } %>
+             <div style="height: 8px;background-color: rgba(246, 248, 249, 1);" class="margin-div"></div>
+             </div>
+            <div  class="trade-added-header" style="padding:16px 16px 10px !important;">
+            <button id="added-panel-add" class="trade-positions__add led-add-leg-mob disabled-cta" style="opacity: 1;text-align: justify;display: flex;gap:4px;align-items: center;color: #0d4582;font-weight: 500;"onclick="addLegOnExecution()">   <% if (initialParams.theme==='dark' ) { %>
+                <img style="width: 20px;height: 20px" class="" src="/img/dark-mode/plus-circle-white-bg.svg" alt="plus-circle">   
+                <% } else { %>  
+                    <img style="width: 20px;height: 20px" class="" src="/img/plus-circle-white-bg.svg" alt="plus-circle">
+                <% } %>          
+                <p> Add/Edit leg </p>
+            </button>
+           <!-- <button class="trade-positions__add" style="opacity: 1;text-align: justify;display: flex;gap:5px;align-items: center;color: #0d4582;font-weight: 500;"onclick="closeTradesAdded()">                 
+                <img style="width: 20px;height: 20px" class="" src="/img/plus-circle-white-bg.svg" alt="plus-circle">
+                <p> Add leg </p>
+            </button> -->
+            <div class="trades-added__header_lots" >
+                <span class="label_setForAllLegs" style="font-size: 12px;padding:10px 12px 8px 0px;line-height: 16px;font-weight: 400;display: flex;align-items: center;width: max-content;">Lot multiplier</span>
+                <div class="trades-added__header_lots_details" >
+                    <button id="lots-multiplier-minus" onclick="decLotMultiplier('modal')">
+                        <% if (initialParams.theme === 'dark') { %>
+                        <img style="width: 14px; height: 14px;" src="<%= initialParams.CDN %>/img/dark-mode/minus.svg" alt="dec">
+                        <%} else { %>    
+                        <img style="width: 14px; height: 14px;" src="<%= initialParams.CDN %>/img/minus.svg" alt="dec" >
+                        <%} %>  
+                    </button>
+                    <div class="inputValue"style="">
+                        <input class="add-trade__lots" min="1" max="99999" type="number" 
+                            onfocus="inputScrollCenter(this); main.style.marginBottom = `77%`;inputFocusiOS()"
+                            onkeydown="if(event.key==='.'){event.preventDefault();}"
+                            oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');onChangeLotMultiplier('modal'); if(this.value.length > 5) this.value = this.value.slice(0,5);  if (this.value.startsWith('0')) this.value = this.value.slice(1);"
+                            onchange="onChangeLotMultiplier('modal')" id="lots-multiplier-input" type="number"
+                            onblur ="validateLotsMultiplier(this); main.style.marginBottom = ``;"
+                            value="1" inputmode="decimal" pattern="\d*" style="text-align: center;">
+                    </div>
+                    <button style="width: 23px; height: 16px;" id="lots-multiplier-plus" onclick="incLotMultiplier('modal')">
+                        <% if (initialParams.theme === 'dark') { %>
+                        <img style="width: 14px; height: 14px;" src="<%= initialParams.CDN %>/img/dark-mode/plus.svg" alt="inc">
+                        <%} else { %>    
+                        <img style="width: 14px; height: 14px;" src="<%= initialParams.CDN %>/img/plus.svg" alt="inc" >
+                        <%} %> 
+                    </button>
+                </div>
+            </div>
+            </div>
+        <div id="scrollable-legs-overlay" class="leg_row_mob"></div>
+        <div id="scrollable-legs-overlay-active" class="leg_row_mob-active added-legs-container"></div>
+        
+        </div>
+       
+        <div class="trades-added__bottom hidden-d" >
+            <div class="flex-l trades-added__bottom-first">
+                <div class=" flex-sb mobile-add-legs-con  mobile-add-legs-overlaybtn" onclick="mobileAddlegsButton(this,event)">
+                    <% if (initialParams.theme== 'dark' ) { %> 
+                          <img class="" src="/img/dark-mode/plus-circle-white-bg.svg" alt="plus-circle">
+                          <%} else { %>
+                      <img class="" src="/img/plus-circle-white-bg.svg" alt="plus-circle">
+                      <%} %> 
+                      <!-- <% if (initialParams.theme === 'dark') { %>
+                        <img class="clickable"  src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="closeTradesAdded()">
+                        <%} else { %>    
+                            <img  class="clickable" src="<%= initialParams.CDN %>/img/arrow.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="closeTradesAdded()" >
+                        <%} %>  -->
+                     <span>Add leg</span>
+                </div>
+            </div>
+            <div class="flex-sb trades-added__bottom-second">
+              <div class="lotMultiplierContent hidden-d">
+                 <div style="margin-bottom: 4px;" class="lotMultiplier">
+                     <span >Lot<br>multiplier</span>
+                 </div>
+
+                 <div class="lot-multiplier-dropdown add-trade__lots-row flex-sb">
+                  <label style="cursor: text; display: flex; width: 100%; align-items: center;">
+                      <input style="width:100%; text-align:center" class="add-trade__lots" min="1" max="99999"
+                          onfocus="inputScrollCenter(this)" 
+                          onkeydown="if(event.key==='.'){event.preventDefault();}"
+                          oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');onChangeLotMultiplier('modal')"
+                          onchange="onChangeLotMultiplier('modal')" id="lots-multiplier-input" type="number"
+                          onblur ="validateLotsMultiplier(this)"
+                          value="1">
+                  </label>
+                  <span style="display: flex; flex-direction: column;">
+                      <button onclick="incLotMultiplier('modal')" style="transform: rotate(180deg);" id="lots-multiplier-plus">
+                        <% if (initialParams.theme== 'dark' ) { %> 
+                        <img class="" src="/img/dark-mode/arrow-down.svg" alt="plus" style="width: 8px;height: 5px;">
+                        <%} else { %>
+                        <img class="" src="/img/chevron-down-blue.svg" alt="plus">
+                        <%} %> 
+
+                      </button>
+                      <button onclick="decLotMultiplier('modal')" style="transform: rotate(360deg);" id="lots-multiplier-minus">
+                        <% if (initialParams.theme== 'dark' ) { %> 
+                        <img class="" src="/img/dark-mode/arrow-down.svg" alt="plus" style="width: 8px;height: 5px;">
+                        <%} else { %>
+                        <img class="" src="/img/chevron-down-blue.svg" alt="plus">
+                        <%} %> 
+                      </button>
+                  </span>
+              </div>
+              </div>   
+
+                <!-- <div class="lots-multiplier-right flex" id="lots-multiplier-right-1">
+                   <span>Strategy LTP:  <span class="strat-LTP">0.00</span></span>
+                   <span> 
+                      <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" ${(initialParams.theme === 'dark') ? "src='/img/dark-mode/info-blue-transparent.svg'"  :  "src='/img/info-blue-transparent.svg'" }    alt="inc">
+                   </span>                        
+                 </div> -->
+          </div>
+        </div>
+        <div class="trades-added__confirm flex" style="display: flex;flex-direction: column; position: fixed;bottom: 0;width: 100%;transition: 0.4s ease all;">   
+                <div class="lots-multiplier-right flex" id="lots-multiplier-right-1">
+                    <span>Strategy LTP:  <span class="strat-LTP">0.00</span></span>
+                    <span> 
+                        <% if (initialParams.theme== 'dark' ) { %> 
+                            <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" src="/img/dark-mode/info-blue-transparent.svg" alt="inc" >
+                            <%} else { %>
+                            <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" src="/img/info-skyblue.svg" alt="inc">
+                            <%} %> 
+
+                    <!-- <img class="stratltp-info-icon trade-added-info-icon" onclick="stratLTPInfoRender()" ${(initialParams.theme === 'dark') ? "src='/img/dark-mode/info-blue-transparent.svg'"  :  "src='/img/info-blue-transparent.svg'" }    alt="inc"> -->
+                    </span>                        
+                </div>
+                <div class="insuff-error-con hidden-d" >
+                    <div style="display: flex;align-items: center;gap: 8px;">
+                        <% if (initialParams.theme== 'dark' ) { %> 
+                        <img class="error-circle" src="img/dark-mode/error-circle.svg" style="width: 16px; height: 16px;">
+                        <%} else { %>
+                        <img class="error-circle" src="img/error-circle.svg" style="width: 16px; height: 16px;">
+                        <%} %> 
+
+                        <span class="insufficientBalance_label">Insufficient balance. Add <span class="insufficient-error-value">₹0.00</span> more</span>
+                    </div>
+                </div>
+                
+                <div class="requireMargin-container" style="">
+                    <div class="requireMargin-container-dropdown flex-sb" onclick="dropdownRequiredMargin(this, 'requiredMarginAnalyze')">
+                        <div class="flex">
+                            <span class="requireMargin-label">Reqd./</span>
+                            <span class="availableMargin-label"> Available margin</span>
+                        </div>
+                        <div class="requireMargin_value_container">
+                            <span class="option-value"><span id="added-panel-req-margin" class="requiredMarginValue strat-req-margin">0</span>/<span class="availableMarginValue avail-funds-f2"><span class="loading-bar"></span></span></span>
+                            &nbsp;
+                            <% if (initialParams.theme== 'dark' ) { %>  
+                            <img style="width: 12px;" src="img/dark-mode/chart-filter-icon.svg" class="dropdown-arrow" alt="" />
+                            <%} else { %>
+                            <img style="width: 12px;" src="img/chart-filter-icon.svg" class="dropdown-arrow" alt="" />
+                            <%} %> 
+                        </div>
+                    </div>
+                    <div class="requireMargin-container-collapse analyze animate__modal-fall hidden-d  " >
+                    <div class="finalMarginHedgeBenefit-container">
+                        <div class="finalMargin-container">
+                            <span class="label">Final margin</span>
+                            <span id="added-panel-final-margin" class="value strat-final-margin">0</span>
+                        </div>
+                        <div class="hedgeBenefit-container hidden-d" >
+                            <% if (initialParams.prod_env == 'prod' && initialParams.newMarginOldFormula) { %>
+                                <span class="label">Net premium</span>
+                            <% } else { %>
+                                <span class="label">Hedge benefit</span>
+                            <% } %>
+                            <span class="value hedge-benefit">0</span>
+                        </div>
+                    </div>        
+                    </div>     
+                </div>
+                <div class="section-iepcheck">
+                    <label class="iepcontainer__checkbox">
+                        <input onclick="marginCal(true, undefined, undefined, this)" class="iepcheckbox" type="checkbox">
+                        <span></span>
+                    </label>
+                    <span class="section--5__ieplabel">Include existing positions</span> 
+                </div>
+                <button class="trades-added__confirmBtn hidden-d" onclick="closeTradesAdded();openOverlay(resetEntryParameterOverlay);">Confirm</button>
+                <div class="trades-added__right trades-added_btns">
+                    <button class="trades-added__btn trades-added__btn--analyze flex feedback-btn-animation hidden-d" onclick="feedbackAnimation(event);analyzeButtonClick();" style="opacity: 1;margin-left: auto;height: auto;background-color: transparent;">
+                        <% if (initialParams.theme==='dark' ) { %>
+                            <img src="/img/dark-mode/step-up-blue-arrow-analyze.svg" alt="inc">
+                            <% } else { %>
+                                <img src="/img/step-up-blue-arrow.svg" alt="inc">
+                                <% }%>
+                                    Analyze
+                    </button>
+                    <button disabled class="place-market-order-cta tertiary-cta feedback-btn-animation" onclick="feedbackAnimation(event);handlePlaceMarketOrder(event)" style="padding: 10px 0;">
+                        <span>Place market order</span>
+                        <span id="rdm-place-market-loading-btn" class="loading-btn hidden-d" style="position: relative;top: 11px;background-size: 720px 104px;"></span>
+                    </button>
+                    <button id="tpsl-continue-btn" class="tpsl-continue-cta primary-cta feedback-btn-animation hidden-d" style="width: 100%;" onclick="feedbackAnimation(event);openOverlay(resetEntryParameterOverlay);editLegJourney='ADD_LEG'">
+                        <span>
+                            Continue
+                        </span>
+                        <span id="tpsl-continue-loading-btn" class="hidden-d loading-btn"></span>
+                    </button>
+                    <button disabled class="trades-added__btn trades-added__btn--trade feedback-btn-animation" onclick="feedbackAnimation(event)">Set entry & exit</button>
+                </div>
+        </div>
+        <!-- <div class="trades-added__header">
+            <span>Strategy legs (0)</span>
+            <span>Qty</span>
+        </div> -->
+    </div>
+</div>
+ <!-- 042026 -->
+    <div class="breakeven-overlay overlay hidden-d" id="breakeven-overlay_oc">
+        <div class="breakeven-modal">
+            <div class="breakeven-modal__header">
+                <h1 class="breakeven-modal__title">Breakevens</h1>
+                <img class="breakeven-modal__close" src="<%= initialParams.CDN %>/img/breakeven-close.svg" alt="Close">
+            </div>
+            <% if (initialParams.mode != 'web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey == 'OPTIONCHAIN') { %>
+                <div class="breakeven-modal__body-oc">
+                <% const breakevens = initialParams.cache.basketValues.Breakeven.split(',');
+                    for (let i = 0; i < breakevens.length; i++) { 
+                        const breakeven = breakevens[i];
+                        if (isNaN(breakeven)) { %>
+                            <span><%= breakeven %></span>
+                        <% } else { %>
+                            <span><%= (+breakeven).toLocaleString('en-IN', { minimumFractionDigits: breakeven.split('.')[1]?.length || 0, maximumFractionDigits: breakeven.split('.')[1]?.length || 0 }) %></span>
+                        <% } %>
+                <% } %>
+                </div>
+            <% } else { %> 
+                <div class="breakeven-modal__body-oc">
+                </div>
+            <% } %> 
+        </div>
+    </div>
+    <div class="breakeven-overlay-sm overlay hidden-d" id="breakeven-overlay_sm">
+        <div class="breakeven-modal">
+            <div class="breakeven-modal__header">
+            <h1 class="breakeven-modal__title">Breakevens</h1>
+            <img class="breakeven-modal__close" src="/img/breakeven-close.svg" alt="Close">
+            </div>
+            <div class="breakeven-modal__body"><span>24,184</span><span>24,185</span><span>24,186</span></div>
+        </div>
+    </div>
+<div class="global-search__autocomplete-dropdown searchbox_conatiner_overlay hidden-d">
+    <div class="global-search__autocomplete searchbox_conatiner">
+        <div class="indexSearchbox flex">
+            <div class="search-input-container">
+                <% if (initialParams.theme === 'dark') { %>
+                        <img style="width: 10%;height: 13.33px;" class="clickable searchBarBack"  src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" style=" transform: rotate(360deg); transition: all 0.5s ease 0s;" >
+                        <%} else { %>    
+                            <img style="width: 10%;height: 13.33px;"  class="clickable searchBarBack" src="<%= initialParams.CDN %>/img/arrow.svg" alt="Close" style=" transform: rotate(360deg); transition: all 0.5s ease 0s;"  >
+                        <%} %> 
+                <!-- <input type="text" class="search-input" placeholder="Search for indices or stocks" oninput="searchBoxOnInput(this)" onfocus="searchBoxOnFocus()" onblur="searchBoxOnBlur()"> -->
+                <input type="text" id="symbol-search-input" class="search-input" placeholder="Search for indices or stocks" oninput="autoCompleteSearch(this)" onfocus="searchBoxOnFocus(this)" onblur="searchBoxOnBlur()" autocomplete="off">
+                <% if (initialParams.theme === 'dark') { %>
+                    <img style="width: 10%;height: 16.67px;" class="clickable searchBarClr"  src="<%= initialParams.CDN %>/img/dark-mode/cross-circle-black.svg" alt="Close" style=" transform: rotate(360deg); transition: all 0.5s ease 0s;" >
+                    <%} else { %>    
+                        <img style="width: 10%;height: 16.67px;"  class="clickable searchBarClr" src="<%= initialParams.CDN %>/img/cross-circle-black.svg" alt="Close" style=" transform: rotate(360deg); transition: all 0.5s ease 0s;"  >
+                    <%} %> 
+            </div>        
+        </div>
+        <div class="indexSearchResults_container">
+            <div class="indexSearchTop hidden-d">
+                <div class="topIndexs">Top Indices</div>
+                <div class="indexSearchTopResults"></div>
+            </div>
+            <div class="indexSearchRecent hidden-d">
+                <div class="recentIndexs">Recently viewed</div>
+                <div class="indexSearchAllRecentResults"></div>
+            </div>
+            <div class="indexSearchNotFound flex hidden-d">
+                <div  style="text-align: center; margin: 40% 0 55% 0; max-width: 80%;">
+                <% if (initialParams.theme==='dark' ) { %>
+                    <img  src="/img/dark-mode/strat-no-results.svg" alt="" />
+                <% } 
+                else { %>
+                        <img  src="/img/strat-no-results.svg" alt="" />
+                <% } %>
+                <div class="indexSearchNotFoundTxt">
+                    <div>No results found</div>
+                    <div style="word-wrap: break-word;">Couldn’t find “BJKN”. Try searching for a <br> different index or stock.</div>
+                </div>
+               </div>
+            </div>
+            <div class="indexSearchResults hidden-d">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="add-trade-alert hidden-d" style="opacity: 0;">
+    <% if (initialParams.theme==='dark' ) { %>
+        <img id="add-trade-alert-icon" src="" alt="" />
+    <% } 
+    else { %>
+            <img id="add-trade-alert-icon" src="" alt="" />
+    <% } %>
+        <p class="add-trade-alert-text-message"></p>
+        <span id="add-trade-alert-button" style="color: #029FED;" class="flex"></span>
+</div>
+
+
+<div class="overlay hidden-d" id="strategy-ltp-calculation-overlay">
+    <div class="overlay-model">
+    <div class="strategy-ltp-calculation">
+        <div class="strategy-ltp-calculation-img-section flex flex-r">
+           <% if (initialParams.theme === 'dark') { %>
+            <img class="strategy-ltp-calc-close-icon clickable" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="Close" style="padding: 0px 0px 0px 20px;">
+            <%} else { %>    
+                <img class="strategy-ltp-calc-close-icon clickable" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close" style="padding: 0px 0px 0px 20px;">
+            <%} %>
+        </div>
+
+        <div class="strategy-ltp-calculation-heading">
+            <h1 class="strategy-ltp-calculation-heading-name">Strategy LTP calculation</h1>
+        </div>
+
+        <div class="strategy-ltp-calculation-heading-symbol-details flex-l">
+            <div class="strategy-ltp-calculation-heading-symbol-details-script-name-container">
+                <h1 class="strategy-ltp-calculation-heading-symbol-details-script-name"></h1>
+                <span class="strategy-ltp-calculation-exchange" style="display: none !important;" id="strategy-ltp-calculation-exchange"></span>
+            </div>
+
+            <div class="strategy-ltp-calculation-heading-symbol-details-ltp-percentage-container flex">
+                <span class="ltp-info-text2">0.00</span>
+                <span class="ltp-info-text4">0.00</span>
+                <span class="ltp-info-text3">(0.00)</span>
+            </div>
+        </div>
+
+
+        <div class="strategy-ltp-info_table-container flex-co" style="max-height: 400px;overflow-y: auto;">
+            <table class="strategy-ltp-info_table" >
+                <thead style="position: sticky;top: 0;">
+                  <tr>
+                    <th>B/S</th>
+                    <th>Strike</th>
+                    <th>Type</th>
+                    <th>Expiry</th>
+                    <th>Lots</th>
+                    <th>LTP</th>
+                    <th>Premium</th>
+                  </tr>
+                </thead>
+                <tbody>
+             <!-- <tr>
+                <td class="flex">
+                  <div class="strategy-ltp-info_buy background-sell" >S</div>
+                </td>
+                <td>433000</td>
+                <td>CE</td>
+                <td>01 Dec</td>
+                <td>30</td>
+                <td class="strategy-ltp-info-row c-green">10,000</td>
+                <td class="strategy-premium-info-row c-green">10,000</td>
+            </tr>
+
+            <tr>
+                <td class="flex">
+                  <div class="strategy-ltp-info_buy background-sell" >S</div>
+                </td>
+                <td>433000</td>
+                <td>CE</td>
+                <td>01 Dec</td>
+                <td>30</td>
+                <td class="strategy-ltp-info-row c-green">10,000</td>
+                <td class="strategy-premium-info-row c-green">10,000</td>
+            </tr>
+
+            <tr>
+                <td class="flex">
+                  <div class="strategy-ltp-info_buy c-blue background-buy" >B</div>
+                </td>
+                <td>433000</td>
+                <td>CE</td>
+                <td>01 Dec</td>
+                <td>30</td>
+                <td class="strategy-ltp-info-row c-red">-1000</td>
+                <td class="strategy-premium-info-row c-green">10,000</td>
+            </tr>
+
+            <tr>
+                <td class="flex">
+                  <div class="strategy-ltp-info_buy c-blue background-buy" >B</div>
+                </td>
+                <td>433000</td>
+                <td>CE</td>
+                <td>01 Dec</td>
+                <td>30</td>
+                <td class="strategy-ltp-info-row c-red">-1000</td>
+                <td class="strategy-premium-info-row c-green">10,000</td>
+            </tr> -->
+                </tbody>
+              </table>
+
+
+        </div>
+
+
+        <div class="strategy-info-net-container ltp-info_net flex-sb">
+            <div class="strategy-info-net-container-title">Net premium</div>
+            <div class="total-net-premium strategy-info-net-container-price">0.00</div>
+        </div>
+
+
+        <div class="strategy-ltp-premium-container flex-sb">
+            <div class="strategy-ltp-sub-container-header-title flex-co">
+                <h1 class="strategy-ltp-sub-container-topbar">Strategy LTP</h1>
+                <h1 class="strategy-ltp-sub-container-footer">(Ratio of legs added × LTP of each leg. LTP is (-) for buy and (+) for sell positions.)</h1>
+            </div>
+
+            <div class="strategy-ltp-sub-container-price-container">
+                <h1 class="strat-LTP strategy-ltp-sub-container-price-value">0.00</h1>
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+</div>
+</div>
+
+
+<!-- added time picker in global, use scope strategy execute and strategy manage  -->
+<div class="global-time-picker-overlay hidden-d">
+    <div class="global-tp-container hidden-d">
+        <div class="tp-header" style="border-top-left-radius:11px; border-top-right-radius: 11px;">
+            <div>
+            <h1 style="margin-bottom: 5px;">Select Date & time</h1>
+            <h1 class="SelectDateTime"></h1>
+        </div>
+            <% if (initialParams.theme === 'dark') { %>
+            <button id="close-timepicker" onclick="closeTimepicker()"><img src="img/dark-mode/cancel-grey.svg" alt=""></button>
+            <% } else {  %>
+            <button id="close-timepicker" onclick="closeTimepicker()"><img src="img/cancel.svg" alt=""></button>
+            <% } %>
+        </div>
+        <div class="date_wrapper outside" style="position: relative;display: flex;flex-direction: column;justify-content: center;">
+            <div class="bar-strap"></div>
+            <form name="date">
+            <!-- <div class="lines">
+            <div>:</div>
+            </div> -->
+            <!-- <select class="date" id="hours" name="hours"> -->
+            <select class="date" id="hr" name="hr">
+            <!-- <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option> -->
+
+            <option value="0">01</option>
+            <option value="1">02</option>
+            <option value="2">03</option>
+            <option value="3">04</option>
+            <option value="4">05</option>
+            <option value="5">06</option>
+            <option value="6">07</option>
+            <option value="7">08</option>
+            <option value="8">09</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            </select>
+            <select class="date" id="minutes" name="minutes">
+            <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+            <option value="32">32</option>
+            <option value="33">33</option>
+            <option value="34">34</option>
+            <option value="35">35</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+            <option value="46">46</option>
+            <option value="47">47</option>
+            <option value="48">48</option>
+            <option value="49">49</option>
+            <option value="50">50</option>
+            <option value="51">51</option>
+            <option value="52">52</option>
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57</option>
+            <option value="58">58</option>
+            <option value="59">59</option>
+            </select>
+            <select class="date" id="seconds" name="seconds">
+            <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+            <option value="32">32</option>
+            <option value="33">33</option>
+            <option value="34">34</option>
+            <option value="35">35</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+            <option value="46">46</option>
+            <option value="47">47</option>
+            <option value="48">48</option>
+            <option value="49">49</option>
+            <option value="50">50</option>
+            <option value="51">51</option>
+            <option value="52">52</option>
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57</option>
+            <option value="58">58</option>
+            <option value="59">59</option>
+            </select>
+            <select class="date" id="ampm" name="ampm">
+                <option value="0">AM</option>
+                <option value="1">PM</option>
+            </select>
+            </form>
+
+        <!-- <div class="date_header"> <span class="selection"></span> </div> -->
+        </div>
+        <div class="tp-footer">
+            <button id="dpbtn" style="border-bottom: unset;" onclick="showDatepicker()">
+                <span id="date-label">Date</span>   <span class="flex" style="background: rgba(118,118,128,.12);border-radius: 8px;"> <span id="date-value">Mon, 12 Sep 2022 </span>
+                  <% if (initialParams.theme === 'dark') { %>
+                    <img src="/img/dark-mode/black-pencil-icon.svg" style="margin-right: 8px;">
+                    <% } else {%>
+                    <img src="/img/black-pencil-icon.svg" style="margin-right: 8px;">
+                    <% } %>
+                </span> 
+            </button>
+            <div class="flex" style="width: 100%;padding: 0px 20px; gap: 16px;">
+                <button id="mc-btn-cancel" >Cancel</button>
+                <button id="apply-time" onclick="applyTime()">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- made rename overlay global -->
+<div class="rename-strategy-overlay hidden-d">
+    <div class="rename-strategy">
+        <div class="rename-strategy__header">
+            <h3>Rename the strategy</h3>
+            <% if (initialParams.theme === 'dark') { %> 
+                <img id="close-rename" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="Close">
+            <% } else { %> 
+                <img id="close-rename" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close">
+            <% } %>
+        </div>
+        <div class="rename-strategy__body">
+            <!-- <input class="rename-strategy__input" type="text"> -->
+            <div class="price-ltp-container ltp-container rename-input-cont" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values">
+                  <input onfocus="inputScrollCenter(this);"   class="w-100 input rename-strategy__input" type="text">
+                  <span class="c-blue flex mpp-percent">
+                    <span></span>
+                    <span class="rename-strategy-limit">0/24</span>
+                  </span>
+                  <% if (initialParams.theme === 'dark') { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                  <% } else { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                  <% } %>
+                </label>
+                <p class="mpp-alert">A strategy with this name already exists. Try a different name.</p>
+              </div>
+        </div>
+        <div class="rename-strategy__footer">
+            <button class="rename-strategy__save feedback-btn-animation" onclick="feedbackAnimation(event);">
+                <span>Save</span>
+                <span class="rename-save-load loading-btn hidden-d"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="execution-info animate__modal-fall hidden-d order-slices" onclick="closeOverlay(orderSlicesInfoOverlay)">
+    <div class="execution-info-overlay overlay-model">
+        <div class="execution-info-header flex-r">
+            <!-- <img  onclick="closeOverlay(orderSlicesInfoOverlay)" class="close-filter" src="/img/cross-darkBlue.svg" alt="Close"> -->
+            <% if (initialParams.theme === 'dark') { %>
+                <img onclick="closeOverlay(orderSlicesInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg">
+                <% } else { %>
+                <img onclick="closeOverlay(orderSlicesInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/cancel.svg">
+                <% } %>
+        </div>
+        <div class="execution-info-header">
+            <div class="error-overlay-top-section-indicator">
+                <!-- <img class="info-icon" src="/img/info-blue.svg" alt="info-icon"> -->
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/dark-mode/info-blue-transparent.svg" alt="strategies">
+                <% } else { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/info-blue.svg" alt="strategies">
+                <% } %> 
+            </div>
+            <h4>Order slicing </h4>
+        </div>
+        <div class="execution-info-description">
+          <!-- <ul style="list-style-type:disc">
+            <li>Order Slicing simplifies trading by removing manual steps, enabling quick market actions.</li>
+            <li>It helps overcome quantity limits smoohly and executes large orders effortlessly.</li>
+            <li>Orders are automatically split based on limits, improving trading efficiency.</li>
+            <li>Embrace Order Slicing to enhance your strategy, adjust to market, and explore new trading opportunities effortlessly.</li>
+          </ul> -->
+            <!-- <p style="margin-bottom:10px">  Order slicing divides a large quantity into multiple orders.
+            </p>
+            
+            <p style="margin-bottom:10px">  Usually, this is used for quantities larger than the freeze quantity specified by the exchange. For such a quantity, multiple orders with freeze quantity are created.
+            </p>
+            <p style="margin-bottom:10px">This facility is also used by traders to navigate sudden price movements, reduce slippage, and improve execution efficiency.
+            </p>
+            <span style="font-weight: 900;">Example:</span>
+            <p style="margin-bottom:10px">If you want to buy 50 lots of Nifty, you can set the order slices with below options and the respective lots in an order will be placed.
+            </p>
+            <span>1 slice: 1 order of 50 lots</span></br>
+            <span>2 slices: 2 Orders of 25 lots each </span></br> 
+            <span>And so on</span> -->
+            <p>Order slicing helps execute large orders by dividing them into smaller orders. This way, you can avoid price fluctuations, reduce slippage, and improve trade efficiency.</p>
+        </div>
+        <br>
+        <!-- <div class="button-container">
+            <button onclick="closeOverlay(orderSlicesInfoOverlay)"  class="continue confirm-popup-btn" style="width:130px; height: 44px; padding: 15px 0;">
+                <span>Okay</span>
+            </button>
+        </div> -->
+    </div>    
+</div>
+<div class="execution-info animate__modal-fall hidden-d mpp-info" onclick="closeOverlay(mppInfoAllOverlay)">
+    <div class="execution-info-overlay overlay-model">
+        <div class="execution-info-header flex-r">
+            <!-- <img  onclick="closeOverlay(mppInfoAllOverlay)" class="close-filter" src="/img/cross-darkBlue.svg" alt="Close"> -->
+            <% if (initialParams.theme === 'dark') { %>
+                <img onclick="closeOverlay(mppInfoAllOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg">
+                <% } else { %>
+                <img onclick="closeOverlay(mppInfoAllOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/cancel.svg">
+                <% } %>
+        </div>
+        <div class="execution-info-header">
+            <div class="error-overlay-top-section-indicator">
+                <!-- <img class="info-icon" src="/img/info-blue.svg" alt="info-icon"> -->
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/dark-mode/info-blue-transparent.svg" alt="strategies">
+                <% } else { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/info-blue.svg" alt="strategies">
+                <% } %> 
+            </div>
+            <h4>Market Price Protection (MPP)</h4>
+        </div>
+        <div class="execution-info-description">
+            <div class="mpp-info-div">
+                <!-- Market Price Protection is a features that protects market orders from filing at a bad price due to parice slippage in an illiquid or volatile marktet. iT iwll cancel any market order as sonn as the bid/ ask spread gets unusually wide (when the spread is 2.5-20% of market price, depending on the currency pair). -->
+                <!-- <p style="margin-bottom:10px">Market Price Protection ensures your order is executed only within a specified price range relative to the order price. This minimises the risk from unfavorable price changes during market volatility or low liquidity.
+                </p>
+                <p style="margin-bottom:10px">By default, the MPP is set to 5%, but you can adjust it within a range of 0-20% based on your preferences.
+                </p>
+                <span style="font-weight: 900;">Example:</span>
+                </br>
+                <p style="margin-bottom:10px">Say the current price of an options contract is ₹110, and you place an order to buy it at ₹100. As the price drops to ₹100, your buy order is sent to the exchange. However, the price could quickly jump to ₹120, and your order might execute at 120 due to high volatility or illiquid contracts.
+                </p> 
+                <p style="margin-bottom:10px">With MPP set to 5%, your order will execute only if the price remains between ₹100 and ₹105. If the price rises above ₹105 before execution, the order won't be filled, protecting you from a poor fill price.
+                </p> -->
+                <p>MPP safeguards your order from market volatility. It ensures your order executes only within a set price range relative to your order price. The default MPP is set to 5% or ₹0.50 (whichever is higher), you can configure it between 0% and 20%. If set to 0%, the minimum protection defaults to ₹0.50.</p>
+                </br>
+                <span style="font-weight: 900;">Here's how MPP works:</span>
+                <p>If you place a buy order at ₹100 with MPP set to 5%, your order will only execute if the price stays between ₹100 and ₹105. If the price rises above ₹105 before execution, the order won't be filled— protecting you from a poor fill price.</p>
+                </div>
+              <br>
+            </div>
+        </div>
+        <br>
+        <!-- <div class="button-container">
+            <button onclick="closeOverlay(mppInfoAllOverlay)"  class="continue confirm-popup-btn" style="width:130px; height: 44px; padding: 15px 0;">
+                <span>Okay</span>
+            </button>
+        </div> -->
+    </div>    
+</div> 
+    
+
+
+<!-- OVerlay for calendar -->
+  <div class="global-mc-dp-overlay hidden-d"></div>
+
+  <div class="start-strategy-info animate__modal-fall hidden-d start-strategy" onclick="closeOverlay(startStrategyInfoOverlay)">
+    <div class="start-strategy-info-overlay overlay-model">
+        <div class="start-strategy-info-header flex-r">
+            <% if (initialParams.theme === 'dark') { %>
+                <img onclick="closeOverlay(startStrategyInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg">
+                <% } else { %>
+                <img onclick="closeOverlay(startStrategyInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/cancel.svg">
+                <% } %>
+        </div>
+        <div class="start-strategy-info-header">
+            <div class="error-overlay-top-section-indicator">
+                <!-- <img class="info-icon" src="/img/info-blue.svg" alt="info-icon"> -->
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/Filled-red.svg" alt="strategies">
+                <% } else { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/Filled-red.svg" alt="strategies">
+                <% } %> 
+            </div>
+            <h4>Maximum limit reached </h4>
+        </div>
+        <div class="start-strategy-info-description">
+            You have reached the maximum limit of <span id="ml-open-count"></span> open strategies.
+        </div>
+        <br>
+        <div class="button-container">
+            <button onclick="feedbackAnimation(event);manageStrategyNavigation('open');closeOverlay(startStrategyInfoOverlay);"  id="start_manage_strategies" class="continue confirm-popup-btn feedback-btn-animation" style="width:154px; height: 44px; padding: 15px 0;">
+                <span>Manage strategies</span>
+            </button>
+        </div>
+    </div>    
+  </div>
+  <div class="start-strategy-info animate__modal-fall hidden-d save-strategy" onclick="closeOverlay(saveStrategyInfoOverlay)">
+    <div class="start-strategy-info-overlay overlay-model">
+        <div class="start-strategy-info-header flex-r">
+            <!-- <img  onclick="closeOverlay(mppInfoAllOverlay)" class="close-filter" src="/img/cross-darkBlue.svg" alt="Close"> -->
+            <% if (initialParams.theme === 'dark') { %>
+                <img onclick="closeOverlay(saveStrategyInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg">
+                <% } else { %>
+                <img onclick="closeOverlay(saveStrategyInfoOverlay)" class="close-filter clickable" alt="Close" src="<%= initialParams.CDN %>/img/cancel.svg">
+                <% } %>
+        </div>
+        <div class="start-strategy-info-header">
+            <div class="error-overlay-top-section-indicator">
+                <!-- <img class="info-icon" src="/img/info-blue.svg" alt="info-icon"> -->
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/Filled-red.svg" alt="strategies">
+                <% } else { %> 
+                    <img class="info-icon" src="<%= initialParams.CDN %>/img/Filled-red.svg" alt="strategies">
+                <% } %> 
+            </div>
+            <h4>Maximum limit reached </h4>
+        </div>
+        <div class="start-strategy-info-description">
+            You cannot save more than <span id="ml-saved-count"></span> strategies at once.
+        </div>
+        <br>
+        <div class="button-container">
+            <button onclick="manageStrategyNavigation('saved');closeOverlay(saveStrategyInfoOverlay)" id="save_manage_strategies" class="continue confirm-popup-btn" style="width:154px; height: 44px; padding: 15px 0;">
+                <span>Manage strategies</span>
+            </button>
+        </div>
+    </div>    
+  </div>
+
+    <!-- ENTRY INFO POUP 05/03/2024 : MOB -->
+    <div class="strategy-info-modal-overlay hidden-d" >        
+        <div class="strategy-info-model overlay-model">
+          <div class="top-box">
+            <div class="flex" style="align-items:flex-start;">
+              <button class="entry-info-close">
+                <% if (initialParams.theme === 'dark') { %> 
+                  <img style="width: 20px;height: 20px;" class="" id="" src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Search">
+                  <% } else { %> 
+                    <img style="width: 20px;height: 20px;" class="" id="" src="<%= initialParams.CDN %>/img/arrow-back-black.svg" alt="Search">
+                    <% } %> 
+              </button>
+              <div class="step-proggress-bar">
+                <span class="steps active"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+                <span class="steps"></span>
+              </div>
+            </div>   
+            <div class="heading-info">
+              <!-- <div class="info-count-step"> <span id="step">1</span>/<span id="all-steps-count"></span></div>               -->
+            </div>
+            <div class="main-content" style="margin-bottom: 70px;">
+              <div class="content-box" >      
+                <span class="info-title">Setting entry parameters</span>                              
+                <div class="info-content-box">
+                    <div class="info-content">
+                        You can set a price or time-based trigger to automatically execute your strategy.
+                    </div> 
+                    <div class="info-img-box">
+                        <p class="info-subtitle">Price-based entry</p>
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/price-based-entry.png" alt="price based entry" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/price-based-entry.png" alt="price based entry" />
+                            <% } %>
+                        </div>
+                        <p class="italic-text">You can either enter at market or set the entry price. </p>
+                        <p class="info-content">Suppose you set the entry price to ₹250. Your order will be automatically sent to exchange for execution when the combined price (Strategy LTP) hits ₹250.</p>
+                    </div>
+                    <hr>
+                    <div class="info-img-box">
+                        <p class="info-subtitle">Time-based entry</p>
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/time-based-entry.png" alt="price based entry" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/time-based-entry.png" alt="price based entry" />
+                            <% } %>
+                        </div>
+                        <p class="info-content">Suppose you set the entry time to 09:20:00 am on March 27. Your order will then be automatically sent to exchange for execution at the prevailing market price at that exact date and time.</p>
+                    </div>  
+                    <div class="video-box hidden-d">
+                      <iframe width="100" height="272" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                    </div>
+                </div>  
+              </div> 
+              <div class="content-box" > 
+                <div class="entry-exit-img flex">
+                    <% if (initialParams.theme==='dark' ) { %>
+                        <img class="arrow" src="/img/profit-up-arrow.svg">
+                    <% } else { %>
+                        <img class="arrow" src="/img/profit-up-arrow.svg">
+                    <% } %>
+                    <span class="info-title">Take Profit (TP)</span> 
+                </div>     
+                <div class="info-content-box">
+                    <p class="info-content">You can set a trigger (in amount or points) to automatically exit your strategy once your profit target is reached.</p>
+                    <div class="info-img-box" style="padding-block: 0.8rem;">
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/book-profit-img.png" alt="book profit" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/book-profit-img.png" alt="book profit" />
+                            <% } %>
+                        </div>
+                        <p class="italic-text">When you enter points or amount, the system automatically calculates the other.</p>                        
+                    </div>
+                    <p class="info-subtitle">How this works?</p>
+                    <p class="info-content" style="padding-top: 0;">Suppose you set your profit target at ₹5,000 or 100 points. Your strategy will exit automatically once the profit reaches that level.</p>
+                </div>
+              </div>
+              <div class="content-box" > 
+                <div class="entry-exit-img flex">
+                    <% if (initialParams.theme==='dark' ) { %>
+                        <img class="arrow" src="/img/loss-down-arrow.svg">
+                    <% } else { %>
+                        <img class="arrow" src="/img/loss-down-arrow.svg">
+                    <% } %>
+                    <span class="info-title">Stop Loss (SL)</span> 
+                </div>     
+                <div class="info-content-box">
+                    <p class="info-content">You can set a trigger (in amount or points) to automatically exit the strategy and reduce potential losses.</p>
+                    <div class="info-img-box" style="padding-block: 0.8rem;">
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/stop-loss-img.png" alt="book profit" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/stop-loss-img.png" alt="book profit" />
+                            <% } %>
+                        </div>
+                        <p class="italic-text">When you enter points or amount, the system automatically calculates the other.</p>                        
+                    </div>
+                    <p class="info-subtitle">How this works?</p>
+                    <p class="info-content" style="padding-top: 0;">Suppose you set your stop loss at ₹2,000 or 50 points. Your strategy exits automatically once the loss from it reaches that level.</p>
+                </div>
+              </div>
+              <div class="content-box" >      
+                <span class="info-title">Auto-trailing stoploss (TSL)</span>
+                <div class="info-content-box">
+                  <p class="info-content">Auto-trailing stoploss automatically follows your strategy’s price as it moves in your favour. But if the price reverses, stoploss gets fixed. Your strategy exits if it hits that level.</p>                 
+                </div>
+                <div class="info-content-box">
+                  <p class="info-subtitle">How it works</p>
+                  <ul class="info-content">
+                    <!-- <li>You set a buy order at a price of ₹8100.</li> -->
+                    <!-- <li>The MPP is set to 5%, establishing a limit on how far the execution price can deviate from the desired price.</li> -->
+                    <!-- <li>Your order will only execute if the market price remains between ₹100 and ₹105.</li> -->
+                    <!-- <li>If the market price rises above ₹7105 before your order is executed, the order will not be filled</li> -->
+                    <!-- <li>This mechanism protects you from receiving a fill price that is significantly worse than your intended price, ensuring better price execution.</li> -->
+                    <li>Suppose you enter in a strategy at 300 points.</li>
+                    <li>You set the initial stop loss to 250 points and enable trailing stop loss.</li>
+                    <li>Now, say price goes up to 325 → Stop loss will trail by 25 points → New stop loss becomes: 275</li>
+                    <li>Price goes up further to 350 → Stop loss trails another 25 points → New stop loss becomes: 300 </li>
+                    <li>Now, if the price rebounds to 275 → Strategy exits automatically at 300.</li>
+                  </ul>
+                  <div class="entry-exit-img">
+                      <% if (initialParams.theme==='dark' ) { %>
+                          <img class="arrow" src="/img/dark-mode/trailing-sl-chart.svg">
+                      <% } else { %>
+                          <img class="arrow" src="/img/trailing-sl-chart.png">
+                      <% } %> 
+                  </div> 
+                  <div style="margin-top: 2.2rem;">
+                    <p class="italic-text" style="font-weight: 700;margin-bottom: 8px;">Trailing stoploss in action</p>
+                    <p class="italic-text">Follows gains and freezes when the price dips</p>
+                  </div>
+                </div> 
+              </div>
+              <div class="content-box" > 
+                <div class="entry-exit-img flex">
+                    <% if (initialParams.theme==='dark' ) { %>
+                        <img class="arrow" src="/img/clock-gray.svg">
+                    <% } else { %>
+                        <img class="arrow" src="/img/clock-gray.svg">
+                    <% } %>
+                    <span class="info-title">Setting exit date & time</span> 
+                </div>     
+                <div class="info-content-box">
+                    <p class="info-content">You can set a time-based trigger to automatically exit the strategy.</p>
+                    <div class="info-img-box" style="padding-block: 0.8rem;">
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/exit-date-time.png" alt="book profit" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/exit-date-time.png" alt="book profit" />
+                            <% } %>
+                        </div>
+                        <p class="italic-text">When you enter points or amount, the system automatically calculates the other.</p>                        
+                    </div>
+                    <p class="info-subtitle">How this works?</p>
+                    <p class="info-content" style="padding-top: 0;">Suppose you set the exit date and time to 03:20:00 pm on March 27 to exit the strategy. Your strategy will then automatically exit at the scheduled time.</p>
+                </div>
+              </div>
+              <div class="content-box" >                   
+                    <span class="info-title">Order slicing</span>     
+                <div class="info-content-box">
+                    <p class="info-content">You can set a time-based trigger to automatically exit the strategy.</p>
+                    <div class="info-img-box" style="padding-block: 0.8rem;">
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/order-slicing-img.png" alt="book profit" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/order-slicing-img.png" alt="book profit" />
+                            <% } %>
+                        </div>                        
+                    </div>
+                    <p class="info-subtitle">How this works?</p>
+                    <p class="info-content" style="padding-top: 0;">Order slicing helps execute large orders by dividing them into smaller orders. This way, you can avoid price fluctuations, reduce slippage, and improve trade efficiency.</p>
+                </div>
+              </div>
+              <div class="content-box" > 
+                <span class="info-title">Market Price Protection (MPP)</span>    
+                <div class="info-content-box">
+                <p class="info-content"><strong>MPP limits how far from the current market price each leg of your strategy can be filled.</strong></p>
+                <div class="info-img-box" style="padding-block: 0.8rem;">
+                    <div class="entry-exit-img">
+                        <% if (initialParams.theme==='dark' ) { %>
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/mpp-img.png" alt="book profit" />
+                        <% } else { %>
+                            <img src="<%= initialParams.CDN %>/img/mpp-img.png" alt="book profit" />
+                        <% } %>
+                    </div>
+                </div>
+                <p class="info-subtitle">How your limit price is set</p>
+                <ul class="info-content">
+                    <li><strong>Buy:</strong> best ask + MPP buffer</li>
+                    <li><strong>Sell:</strong> best bid - MPP buffer</li>
+                    <li><strong>MPP buffer:</strong> MPP % of the price or ₹0.50, whichever is higher</li>
+                </ul>
+                <p class="info-content"><strong>Default is 5%. You can set it from 0% to 20%. At 0%, the ₹0.50 minimum still applies.</strong></p>
+                <p class="info-subtitle">How this works?</p>
+                <p class="info-content" style="padding-top: 0;"><strong>Buy at a best ask of ₹100 with 5% MPP:</strong> your limit is ₹105. Your order fills at ₹105 or better.</p>
+                <p class="info-content" style="padding-top: 0;"><strong>Low-priced options:</strong> buy at a best ask of ₹1.40 with 5% MPP. 5% is only ₹0.07, so ₹0.50 applies and your limit is ₹1.90.</p>
+                <p>Strategy entry and exit conditions are checked on LTP. Your fill price can differ from LTP. <a class="help-item" id="faq" target="_blank" href="https://www.kotakneo.com/support/why-is-my-buffer-larger-than-the-mpp-percent-i-selected/" style="text-decoration: underline;" data-mixpanelitemname="faq">Learn more</a></p>
+                </div>
+              </div> 
+              <div class="content-box" >      
+                  <span class="info-title">Include booked P&L</span>
+                  <div class="info-content-box">
+                      <p class="info-content">Adds the realised P&L from closed legs to the Max Profit, Max Loss and Payoff analysis.</p>
+                      <p class="info-content" style="padding-top: 0;">All strategy metrics continue to be calculated using only the active legs.</p>
+                  </div>
+                  <div class="info-content-box">
+                    <div class="info-img-box" style="padding-block: 0.8rem;">
+                        <div class="entry-exit-img">
+                            <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/incExc-popup.png" alt="Include booked P&L" />
+                            <% } else { %>
+                                <img src="<%= initialParams.CDN %>/img/incExc-popup.png" alt="Include booked P&L" />
+                            <% } %>
+                        </div>                        
+                    </div>
+                  </div>
+              </div>
+            </div>
+            </div>
+            <div class="info-btn-box">
+              <button id="info-prev" class="secondary-cta">Previous</button>
+              <button id="info-next" class="primary-cta">Next</button>
+            </div>
+        </div> 
+    </div> 
+<div class="strategy-brokerage-modal-overlay animate__modal-fall hidden-d" id="brokerage-Section">
+    <div class="brokerage-charges-container animate__modal-fall" >
+        <div class="est-header">
+            <% if (initialParams.theme==='dark' ) { %>
+                <img class="clickable" src="/img/dark-mode/arrow.svg" alt="Search" id="" style="width: 24px;height: 24px; " onclick="CloseBrokerageChargesOverlay(event)">
+                <% } else { %>
+                <img class="clickable" src="/img/back-arrow-grey-new.svg" alt="Search" id="" style="width: 24px;height: 24px; " onclick="CloseBrokerageChargesOverlay(event)">
+            <% } %>
+            <span class="est-header-label" style="">Estimated charges</span>
+        </div>
+        <div class="est-description">
+            <div class="est-body">
+                <div>
+                    <div class="amt-body">
+                        <div class="est-brokarage">
+                            <p>Brokerage </p>
+                            <p><span id="brokerage_Value">0.00</span></p>
+                        </div>
+                        <div class="est-ext-charges">
+                            <p>External charges/taxes</p>
+                            <p><span id="ext_charges_taxes_Value">0.00</span></p>
+                        </div>
+                        <div class="sab-charges">
+                            <p>Transaction charges</p>
+                            <p><span id="transactionCharges_Value">0.00</span></p>
+                        </div>
+                        <div class="sab-charges">
+                            <p>STT/CTT </p>
+                            <p><span id="stt_ctt_Value">0.00</span></p>
+                        </div>
+                        <div class="sab-charges">
+                            <p>SEBI tax </p>
+                            <p><span id="sebiTax_Value">0.00</span></p>
+                        </div>
+                        <div class="sab-charges">
+                            <p>Stamp duty </p>
+                            <p><span id="stampDuty_Value">0.00</span></p>
+                        </div>
+                        <div class="sab-charges">
+                            <p>GST</p>
+                            <p><span id="gst_Value">0.00</span></p>
+                        </div>
+                        <div class="est-brokarage" style="margin-top: 0px;">
+                            <p>Total charges</p>
+                            <p><span id="total_Brokerage_Value">0.00</span></p>
+                        </div>
+                    </div>  
+                    <p class="terms-condition">The above are only the estimated charges. Please refer to the contract note for actual charges. <a href="https://www.kotaksecurities.com/disclaimer/">Terms & conditions</a></p>
+                </div>
+            </div>
+            <div class="scripwise_Charges_Contanier" style="">
+                <div class="scripwise_Charges_section" style="">Scrip-wise Charges</div>
+                <div id="legWise_Estimated_Charges">
+                </div>    
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="underlying-chart-overlay-mob" class="underlying-chart-overlay mobile-underlying-chart-overlay overlay hidden-d animate__modal-fall" onclick="closeUnderlyingChartOverlay(event)">
+    <div class="underlying-chart-body mobile-underlying-chart-modal overlay-model" onclick="event.stopPropagation()">
+        <div class="underlying-chart-header">
+            <% if (initialParams.theme==='dark' ) { %>
+                <img class="underlying-chart-close clickable" onclick="closeUnderlyingChartOverlay(event)" src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" />
+            <% } else { %>
+                <img class="underlying-chart-close clickable" onclick="closeUnderlyingChartOverlay(event)" src="<%= initialParams.CDN %>/img/arrow.svg" alt="Close" />
+            <% } %>
+        </div>
+        <div class="tradingView">
+            <div class="underlying-loader" role="status" aria-label="Loading underlying chart">
+                <span class="loader underlying-chart-spinner" aria-hidden="true"></span>
+            </div>
+            <iframe id="underlyingSymbolChartIframe_overlay_mob" src="https://neo.kotaksecurities.com/static/trading-view-v2/index.html"></iframe>
+        </div>
+    </div>
+</div>

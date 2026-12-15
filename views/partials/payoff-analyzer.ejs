@@ -1,0 +1,688 @@
+<div class="payoff-analyzer hidden-dd">
+    <section class="section section--2 <%= view === 'payoff-chart' ? 'hidden-d' : '' %>">
+        <div class="section--2__vars">
+            <div class="section--2__upper">
+                <div class="section--2__block">
+                    <span>Max. profit</span>
+                    <span id="main-var-maxprofit" class="c-green">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>Max. loss</span>
+                    <span id="main-var-maxloss" class="c-red">-</span>
+                </div>
+                <div class="section--2__block section--2__block--breakevens">
+                    <span>Breakevens</span>
+                    <span id="main-var-breakevens1">-</span>
+                    <span id="main-var-breakevens2"></span>
+                    <span class="section--2__breakeven-more"></span> 
+                </div>
+                <div class="section--2__block">
+                    <span>POP</span>
+                    <span id="main-var-pop">-</span>
+                </div>
+            </div>
+
+            <div class="section--2__lower1">
+                <div class="section--2__block">
+                    <span>DELTA</span>
+                    <span id="main-var-delta">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>THETA</span>
+                    <span id="main-var-theta">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>VEGA</span>
+                    <span id="main-var-vega">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>GAMMA</span>
+                    <span id="main-var-gamma">-</span>
+                </div>
+            </div>
+
+            <div class="section--2__lower2">
+                <div class="section--2__block">
+                    <span>Risk / Reward</span>
+                    <span id="main-var-rr">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>Time value</span>
+                    <span id="main-var-tv">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>Decay</span>
+                    <span id="main-var-decay">-</span>
+                </div>
+                <div class="section--2__block">
+                    <span>IVP</span>
+                    <span id="main-var-ivp">-</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="margin-hedge-container <%= view === 'payoff-chart' ? 'hidden-d' : '' %>">
+        <section class="section section--5 hidden-d">
+            <div class="section--5__data">
+                <div class="section--5__margin">Required/Final margin</div>
+                <div class="section--5__price">
+                <!-- 19-10-2022 -->
+                <span><span id="margin-req">₹0</span>
+                / <span id="margin-final">₹0</span></span>
+                </div>            
+                <!-- &#8377; for ₹ -->
+            </div>
+            <div class="section--5__iepcheck">
+                <span>
+                    <label class="iepcontainer__checkbox">
+                        <input onclick="marginCal()" class="iepcheckbox" type="checkbox">
+                        <span></span>
+                    </label>
+                    <span class="section--5__ieplabel">Include existing positions</span>
+                </span>
+                <button  onclick='rotateRefresh(this)'>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="section--5__icon" src="<%= initialParams.CDN %>/img/dark-mode/reload.svg" alt="Reload">
+                    <% } else { %> 
+                        <img class="section--5__icon" src="<%= initialParams.CDN %>/img/reload.svg" alt="Reload">
+                    <% } %> 
+                </button> 
+            </div>
+            
+        </section>
+        <div id="hedge-alert" class="hidden-d">
+            <div>
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img src="<%= initialParams.CDN %>/img/dark-mode/bulb-yellow.svg" alt="">
+                <% } else { %> 
+                    <img src="<%= initialParams.CDN %>/img/bulb-yellow.svg" alt="">
+                <% } %> 
+                <p>Hedge to lower risk and reduce margin</p>
+            </div>       
+        </div>
+    </div>
+    
+    <section class="section section--3">
+        <div class="toggle-area--chart_types no-scrollbar" onclick="navigateChartType(event)">
+            <!-- <div class="types-btns active" id="payoffBtn">Payoff</div>
+            <div class="types-btns" id="greeksBtn">Greeks</div>
+            <div class="types-btns" id="stratChartBtn">Strategy Chart</div>
+            <div class="types-btns" id="multiStkOIBtn">Multi strike OI</div> -->
+            <% if (initialParams.cache.exchange == 'MCX') { %>
+             <div class="types-btns active" id="payoffBtn">Payoff</div>
+            <div class="types-btns" id="greeksBtn">Greeks</div>
+            
+            <% } else { %> 
+                <div class="types-btns active" id="payoffBtn">Payoff</div>
+                <div class="types-btns" id="greeksBtn">Greeks</div>
+                <div class="types-btns" id="stratChartBtn">Strategy Chart</div>
+                <div class="types-btns" id="multiStkOIBtn">Multi strike OI</div>
+            <% } %> 
+        </div>
+        <div id="payoffChart_charttableOIbar" style="display: flex; justify-content: space-between;align-items: center;margin-top: 24px;padding-left: 16px;padding-right: 16px;">
+             <div class="toggle-container" id="toggler-container-id" style="width: 10.4rem; border-radius: 8px;">
+                <div class="toggle-selector">Chart</div>
+                <div class="toggle toggle--1">Chart</div>
+                <div class="toggle-vertical-divider toggle-vertical-divider--left hidden-d"></div>
+                <div class="toggle toggle--2">Table</div>
+            </div>
+            <div class="oiBarsCheckboxDiv">
+                <span class="oitext">OI Bar </span>
+                <div class="trade-position__checkbox-container">
+                    <label class="trade-container__checkbox">
+                    <input id="mob-oi-checkbox" onclick="toggleOIBarsDisplay(this, payoffChart)" class="" type="checkbox" checked="">
+                        <span></span>
+                    </label>
+                  </div>
+            </div>
+        </div>
+       
+         <!-- payoff chart -->
+        <div class="toggle-area toggle-area--chart" id="payoff-chart-mobOC">
+            <div class="toggle-area--chart__data">
+                <div class="toggle-area--chart__legend graph-elem">
+                    <span class="chart__legend_span"><img src="<%= initialParams.CDN %>/img/chartlinemulticolor.svg" alt=""> On expiry</span>
+                    <span class="chart__legend_span">
+                        <% if (initialParams.theme === 'dark') { %>
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/chartlineblue.svg" alt=""> 
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/chartlineblue.svg" alt=""> 
+                        <% } %> 
+                        On target date
+                    </span>
+                </div>
+                <div class="chart-head-data-rotate hidden-d">
+                    <!-- <h1 class="toggle-area--chart__chart-legend">Projected <span id="chart-projected-label">profit</span> on target date <span id="chart-projected-profit">0</span></h1>
+                    <h2 class="toggle-area--chart__chart-ndq">Net Deliverable quantity <span class="chat-ndq-val">0</span></h2> -->
+                </div> 
+                <div class="toggle-area--chart__options hidden-d">
+                    <span>Payoff v/s Price</span>
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown-white.svg" id="toggle-chart-dropdown" class="dropdown-arrow" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" id="toggle-chart-dropdown" class="dropdown-arrow" alt="">
+                    <% } %> 
+                </div>
+                <div class="toggle-area--chart__dropdown hidden-d">
+                    <span class="chart-dropdown-option" id="payoff-price">Payoff v/s Price</span>
+                    <span class="chart-dropdown-option" id="payoff-time">Payoff v/s Time</span>
+                    <span class="chart-dropdown-option" id="payoff-iv">Payoff v/s IV</span>
+                </div>
+            </div>
+            <div class="payoff-OI-data">
+                <span>
+                  <h2 class="toggle-area--chart__chart-oi-title">OI Data at</h2>
+                  <h2 class="toggle-area--chart__chart-oi-strike" id="payoff-chart-oi-strike">0</h2>
+                </span>
+                <span>
+                    <% if (initialParams.theme === 'dark') { %>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/call-oi-icon.svg" alt="">
+                    <% } else { %>  
+                        <img src="<%= initialParams.CDN %>/img/call-oi-icon.svg" alt="">
+                    <% } %>
+                  <h2 class="toggle-area--chart__chart-oi-call">Call OI</h2>
+                  <h2 class="toggle-area--chart__chart-oi-call" id="payoff-chart-oi-call">0.00</h2>
+                </span>
+                <span>
+                    <% if (initialParams.theme === 'dark') { %>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/put-oi-icon.svg" alt="">
+                    <% } else { %>  
+                        <img src="<%= initialParams.CDN %>/img/put-oi-icon.svg" alt="">
+                    <% } %>
+                  <h2 class="toggle-area--chart__chart-oi-put">Put OI</h2>
+                  <h2 class="toggle-area--chart__chart-oi-put" id="payoff-chart-oi-put">0.00</h2>
+                </span>
+            </div>
+            <div class="toggle-area--chart__chart graph-elem">
+                <section class="loader-container" id="payoff-chart-load">
+                    <span class="loader payoff-chart-load manage-page" style="top: 35%; left: 47%; width: 60px; height: 60px;position: absolute; opacity: 1 !important;"></span>
+                </section>
+                <span class="chart-head-data hidden-d">
+                    <h1 class="toggle-area--chart__chart-legend">Projected <span id="chart-projected-label">profit</span> on target date <span id="chart-projected-profit" style="margin-left: 6px;">0</span></h1>
+                    <h2 class="toggle-area--chart__chart-ndq hidden-d">Net Deliverable quantity <span class="chat-ndq-val" id="net-quantity">0</span></h2> <!-- 21-10-2022 -->
+                </span>
+                <canvas id="page1-chart"></canvas>
+                <h1 class="empty-list-range hidden-d">Data not available for selected range</h1>
+                <button style="cursor: pointer;" class="resizebtn" onclick="resizechart()"><img id="resizechart-img" src="<%= initialParams.CDN %>/img/zoomin.svg" alt=""></button>
+            </div>
+        </div>
+         <!-- PnL table -->
+        <div class="toggle-area toggle-area--table hidden-d" id="pnlTable-mobOC">
+            <div class="toggle-area--table__header">
+                <div class="toggle-area--table__interval" style="padding-right: 1.6rem;">
+                    <span class="toggle-area--table__interval-title">Interval</span>
+                    <div class="toggle-area--table__options">
+                        <span>100</span>
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown-white.svg" id="interval-dropdown" class="dropdown-arrow" alt="">
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" id="interval-dropdown" class="dropdown-arrow" alt="">
+                        <% } %> 
+                    </div>
+                    <div class="toggle-area--table__dropdown hidden-d">
+                        <!-- <span class="table-dropdown-option" data-value="20">20</span>
+                        <span class="table-dropdown-option" data-value="50">50</span>
+                        <span class="table-dropdown-option" data-value="100">100</span>
+                        <span class="table-dropdown-option" data-value="200">200</span>
+                        <span class="table-dropdown-option" data-value="500">500</span> -->
+                    </div>
+                </div>                         
+            </div>
+
+            <div class="toggle-area--table__table-wrapper">
+                <table class="toggle-area--table__table">
+                    <tr>
+                        <th>Price</th>
+                        <th>On target date</th>
+                        <th>On expiry</th>
+                    </tr>
+                </table>
+                <h1 class="empty-list-range-table hidden-d" style="position: unset; transform: unset;">Data not available for selected range</h1>
+            </div>
+        </div>
+         <!-- greeks -->
+        <div class="toggle-area toggle-area--greeks hidden-d" id="greeks-mobOC" style="padding: 0 1.6rem; padding-bottom: 1.6rem;">
+
+            <div class="toggle-area--greeks__total">
+                <h1 class="toggle-area--greeks__total-title">Total</h1>
+            
+                <div class="toggle-area--greeks__total-data">
+                    <div>
+                        <span>Delta</span>
+                        <span id="greeks-total-delta">0</span>
+                    </div>
+                    <div>
+                        <span>Theta</span>
+                        <span id="greeks-total-theta">0</span>
+                    </div>
+                    <div>
+                        <span>Time Decay</span>
+                        <span id="greeks-total-decay">0</span>
+                    </div>
+                    <div>
+                        <span>Vega</span>
+                        <span id="greeks-total-vega">0</span>
+                    </div>
+                    <div>
+                        <span>Gamma</span>
+                        <span id="greeks-total-gamma">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="toggle-area--greeks__trade-wrapper">
+                <div class="greek-positions">Position(0)</div>
+                <div class="toggle-area--greeks__position-trade-wrapper">
+                    
+                </div>
+                <div class="greek-added-trades hidden-d">Added leg(s)(0)</div>
+                <div class="toggle-area--greeks__added-trade-wrapper">
+                    
+                </div>
+            </div>
+        </div>
+         <!-- strategy chart -->
+        <div class="toggle-area toggle-area--chart hidden-d" id="strategy-chart-mobOC">
+            <div class="toggle-area--chart__data strategychart-data">
+                <div class="toggle-area--chart__legend graph-elem">
+                    <span class="chart__legend_span"><img src="/img/chartlineyellow.svg" alt="">Strategy LTP</span>
+                    <span class="chart__legend_span">
+                        <% if (initialParams.theme === 'dark') { %>
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/chartlineblue.svg" alt=""> 
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/chartlineblue.svg" alt=""> 
+                        <% } %> 
+                       <span id="strategychart_label">NIFTY</span>
+                    </span>
+                </div>
+                <div class="chart-head-data-rotate hidden-d">
+                    <!-- <h1 class="toggle-area--chart__chart-legend">Projected <span id="chart-projected-label">profit</span> on target date <span id="chart-projected-profit">0</span></h1>
+                    <h2 class="toggle-area--chart__chart-ndq">Net Deliverable quantity <span class="chat-ndq-val">0</span></h2> -->
+                </div> 
+            </div>
+            <div class="toggle-area--chart__chart graph-elem">
+                <section class="loader-container" id="strategy-chart-load">
+                    <span class="loader strategy-chart-load manage-page" style="top: 35%; left: 47%; width: 60px; height: 60px;position: absolute; opacity: 1 !important;"></span>
+                </section>
+                <span class="chart-head-data hidden-d">
+                    <h1 class="toggle-area--chart__chart-legend">Projected <span id="chart-projected-label">profit</span> on target date <span id="chart-projected-profit" style="margin-left: 6px;">0</span></h1>
+                    <h2 class="toggle-area--chart__chart-ndq hidden-d">Net Deliverable quantity <span class="chat-ndq-val" id="net-quantity">0</span></h2> <!-- 21-10-2022 -->
+                </span>
+                <canvas id="oc-strategy-chart"></canvas>
+                <h1 class="empty-list-range strategychart hidden-d">Data not available for selected range</h1>
+                <button style="cursor: pointer;" class="resizebtn" onclick="resizechart()"><img id="resizechart-img-strategychart" src="/img/zoomin.svg" alt=""></button>
+            </div>
+        </div>
+        <!-- multistrike OI chart -->
+        <div class="toggle-area toggle-area--chart hidden-d" id="multistrike-chart-mobOC" style="display: flex; flex-direction: column;">
+            <div class="toggle-area--chart__data">
+                <div class="multistrikeOI-data">
+                </div>
+            </div>
+            <div class="toggle-area--chart__chart graph-elem">
+                <section class="loader-container" id="multistrikeoi-chart-load">
+                    <span class="loader multistrikeoi-chart-load manage-page" style="top: 35%; left: 47%; width: 60px; height: 60px;position: absolute; opacity: 1 !important;"></span>
+                </section>
+                <canvas id="page1-multistrikeOI-chart"></canvas>
+                <h1 class="empty-list-range multistrikechart hidden-d">Data not available for selected range</h1>
+                <button style="cursor: pointer;" id="multistikechart_resizeBtn" class="resizebtn" onclick="resizechart()"><img id="resizechart-img-multistrike" src="/img/zoomin.svg" alt=""></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--4">
+        <div class="section--4__field section--4__field--single section--4__field--symbol-target">
+            <div class="section--4__field-label">
+                <label id="symbol-target-label">- target</label>
+                <button id="symbol-target-reset" class="section--4__field-reset">RESET</button>
+            </div>
+            <div class="section--4__field-input section--4__field-input--slider">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img hspace="10" vspace="10" class="input-minus" src="<%= initialParams.CDN %>/img/dark-mode/btn-minus.svg" alt="minus">
+                <% } else { %> 
+                    <img hspace="10" vspace="10" class="input-minus" src="<%= initialParams.CDN %>/img/btn-minus.svg" alt="minus">
+                <% } %> 
+                <input class="field-input" type="text" value="0" step="any" inputmode="decimal" pattern="\d*">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img hspace="10" vspace="10" class="input-plus" src="<%= initialParams.CDN %>/img/dark-mode/plus.svg" alt="plus">
+                <% } else { %> 
+                    <img hspace="10" vspace="10" class="input-plus" src="<%= initialParams.CDN %>/img/plus.svg" alt="plus">
+                <% } %> 
+                <input type="range" min="0" max="10" value="5" step="1" class="section--4__slider" id="">
+            </div>
+        </div>
+
+        <div class="section--4__field section--4__field--single section--4__field--target-date">
+            <div class="section--4__field-label">
+                <label>Target date & time <span id="target-date-expires-in">0D to expiry</span></label>
+                <button id="target-date-reset" class="section--4__field-reset">RESET</button>
+            </div>
+            <div class="section--4__field-input section--4__field-input--date">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" style="transform: rotate(-180deg); transform-origin: center" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="minus">
+                <% } else { %> 
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" src="<%= initialParams.CDN %>/img/chevron-left.svg" alt="minus">
+                <% } %> 
+                <div class="section--4__field-input--date__store" >
+                    <div onclick="openMCDatePicker()">
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/calendar.svg" alt="Calendar">
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/calender.svg" alt="Calendar">
+                        <% } %> 
+                        <span id="target-date-field-day" >Today</span>
+                    </div>
+                    <span id="target-date-field-time" onclick="showTimepicker()"></span>
+                    <!-- <span class="" id="target-date-field-timestamp">-</span> -->
+                </div>
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-plus" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="plus">
+                <% } else { %> 
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-plus" src="<%= initialParams.CDN %>/img/chevron-right.svg" alt="plus">
+                <% } %> 
+                <input id="target-date-field" type="date" value="" onclick="" >
+            </div>
+        </div>
+
+        <div class="section--4__field section--4__field--single section--4__field--implied-volatility">
+            <div class="section--4__field-label">
+                <label>Implied volatility <span>offset</span></label>
+                <button id="implied-volatility-reset" class="section--4__field-reset">RESET</button>
+            </div>
+            <div class="section--4__field-input" >
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img hspace="10" vspace="10" class="input-minus" src="<%= initialParams.CDN %>/img/dark-mode/btn-minus.svg" alt="minus">
+                <% } else { %> 
+                    <img hspace="10" vspace="10" class="input-minus" src="<%= initialParams.CDN %>/img/btn-minus.svg" alt="minus">
+                <% } %> 
+                <input class="field-input" type="number" value="" placeholder="0.0" id="iv-offset-input" step="any" inputmode="decimal" pattern="\d*">
+
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img hspace="10" vspace="10" class="input-plus" src="<%= initialParams.CDN %>/img/dark-mode/plus.svg" alt="plus">
+                <% } else { %> 
+                    <img hspace="10" vspace="10" class="input-plus" src="<%= initialParams.CDN %>/img/plus.svg" alt="plus">
+                <% } %> 
+            </div>
+        </div>
+
+        <div class="section--4__field--double-wrapper"></div>
+    </section>
+
+    
+
+    <div class="imp-information">
+        <div>
+            <h1>Important information</h1>
+            <!-- <% if (initialParams.theme === 'dark') { %> 
+                <img class="imp-information__dropdown" src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="Expand">
+            <% } else { %> 
+                <img class="imp-information__dropdown" src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" alt="Expand">
+            <% } %>  -->
+        </div>
+        <p>Analysis numbers are projections based on best effort, and are subject to certain assumptions and information available at the time. P&L and other numbers may vary.</p>
+    </div>
+
+    <button class="cta cta--insights hidden-d">Insights
+         <!-- <img src="<%= initialParams.CDN %>/img/bulb.svg" alt="Icon"> -->
+        </button>
+
+    <div class="insights-container hidden-v">
+        <div class="insights">
+            <img class="insights__close" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Cancel">
+
+            <h1 class="insights__title">Insights 
+                <!-- <img src="<%= initialParams.CDN %>/img/bulb.svg" alt="Icon"> -->
+            </h1>
+
+            <div class="insights__info">
+                <span>
+                    Premium of a similar trade last week was  602. Implied Volatility has gone down by 2.5
+                </span>
+                <button>View IV Chart</button>
+            </div>
+
+            <div class="insights__info">
+                <span>
+                    Possible event affecting trade:
+                    HDFC Bank results due on Saturday, 19th Feb
+                </span>
+                <button>View events Calender</button>
+            </div>
+
+        </div>
+    </div>
+    <div class="mc-dp-overlay hidden-d"></div>
+   
+
+    <div class="trade-edit-overlay overlay hidden-d">
+        <div class="trade-edit overlay-model">
+            <div class="trade-edit__header">
+                <span>Edit Leg</span>
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="trade-edit__close" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                <% } else { %> 
+                    <img class="trade-edit__close" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+                <% } %> 
+            </div>
+
+            <div class="trade-edit_details" style="padding:2rem">
+                <div class="direction-switch" id="trade-edit__radio">
+                    <label class="direction-switch__label">
+                        <input id="tradeEditRadioBuy" type="radio" name="tradeEditDirectionSwitch" value="buy">
+                        <span class="direction-switch__buy">Buy</span>
+                    </label>
+                    <label class="direction-switch__label">
+                        <input id="tradeEditRadioSell" type="radio" name="tradeEditDirectionSwitch" value="sell" checked="">
+                        <span class="direction-switch__sell">Sell</span>
+                    </label>
+                </div>
+    
+                <div class="flex-sb">
+
+                    <div class="trade-edit__row-details">
+                        <h2 id="payoff-trade-edit-symbol">BANKNIFTY</h2>
+                        <span  id="payoff-trade-edit-strike">3600 CALL</span>
+                        <span  id="payoff-trade-edit-expiry">03 MAR</span>
+                        
+                    </div>
+                    <div class="">
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/search-close.svg" alt="" id="delete-trade-icon">
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/close.svg" alt="" id="delete-trade-icon">
+                        <% } %> 
+                    </div>
+                </div>
+                <div class="ltp-details">
+                    <span class="trade-edit__row-fields-right-ltp" id="token-payoff-analyzer-edit-ltp"> 0.00</span>
+                    <span class="trade-edit_perchange" style="font-size: 12px; font-weight: 500;">(0.00%)</span>
+                </div>
+                <div class="trade-edit__row-fields hidden-d">
+                    <!-- <div class="trade-edit__row-fields-left">
+                        <label>QTY</label>
+                        <input class="add-trade__lots" id="payoff-trade-edit-lots"  min="1" max="999" onkeydown="if(event.key==='.'){event.preventDefault();}" oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');" type="number">
+                        <span id="payoff-trade-edit-multiplier">x25</span>
+                    </div> -->
+                    <div class="trade-edit__row-fields-right">
+                        <div>
+                            <label>Price</label>
+                            <span class="trade-edit__row-fields-right-ltp" id="token-payoff-analyzer-edit-ltp" >LTP 0.00</span>
+                        </div>
+                        <input type="number" value="306.10" min="0.01" max="999999.99" id="payoff-trade-edit-price">
+                    </div>
+                </div>
+                <div class="add-trade-lots-container">
+                    <div class="add-trade__lots-row trade-edit__row-fields">
+                        <div class="popup-normal-lots" style="width: 172px;">
+                            <button id="trade-edit-minus"style="padding-left: 14px;" >
+                                <% if (initialParams.theme === 'dark') { %> 
+                                    <img src="<%= initialParams.CDN %>/img/dark-mode/minus.svg" alt="dec">
+                                <% } else { %> 
+                                    <img src="<%= initialParams.CDN %>/img/minus.svg" alt="dec">
+                                <% } %>
+                            </button>
+                            <label style="cursor: text; display: flex; width: 100%; align-items: center;">
+                                <input class="add-trade__lots" id="payoff-trade-edit-lots"  min="0" max="999" onkeydown="if(event.key==='.'){event.preventDefault();}" oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');" type="number">
+                                <span>LOTS</span>
+                            </label>
+                            <button id="trade-edit-plus" style="padding-right: 14px;">
+                                <% if (initialParams.theme === 'dark') { %> 
+                                    <img src="<%= initialParams.CDN %>/img/dark-mode/plus.svg" alt="inc">
+                                <% } else { %> 
+                                    <img src="<%= initialParams.CDN %>/img/plus.svg" alt="inc">
+                                <% } %>
+                            </button>
+                        </div>
+                        <span id="trade-edit-equal-img"></span>
+                        <span class="lots-total">
+                            <h3 class="edit-total-qty">${cacheLotSize}</h3>QTY
+                        </span>
+                    </div>
+                    <span id="payoff-trade-edit-multiplier">1LOT = 25 QTY</span>
+                    <div class="error-freeze-limit">
+                        Lots above exchange freeze limit, i.e. <p class="max-lots-limit">72 lots</p> 
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="trade-edit__btn-container">
+                <button class="trade-edit__done" data-index="">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="breakeven-overlay overlay hidden-d">
+        <div class="breakeven-modal">
+            <div class="breakeven-modal__header"></div>
+            <div class="breakeven-modal__body">
+                <span>34692</span>
+                <span>34694</span>
+                <span>34689</span>
+                <span>34623</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback hidden-d">
+        <img src="<%= initialParams.CDN %>/img/feedback.svg" alt="">
+        <p>Share your feedbacks and product related queries at <a style="text-decoration: underline; color: inherit; " href="">options.feedback@kotak.com</a></p>
+    </div>
+</div>
+<div class="time-picker-overlay hidden-d">
+    <div class="tp-container hidden-d">
+        <div class="tp-header">
+            <h1>Select date and time</h1>
+            <button id="close-timepicker" onclick="closeTimepicker()"><img src="img/cancel.svg" alt=""></button>
+        </div>
+        <div class="date_wrapper outside">
+            <form name="date">
+            <!-- <div class="lines">
+            <div>:</div>
+            </div> -->
+            <!-- <select class="date" id="hours" name="hours"> -->
+            <select class="date" id="hr" name="hr">
+            <!-- <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option> -->
+
+            <option value="0">01</option>
+            <option value="1">02</option>
+            <option value="2">03</option>
+            <option value="3">04</option>
+            <option value="4">05</option>
+            <option value="5">06</option>
+            <option value="6">07</option>
+            <option value="7">08</option>
+            <option value="8">09</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            </select>
+            <select class="date" id="minutes" name="minutes">
+            <option value="0">00</option>
+            <option value="1">01</option>
+            <option value="2">02</option>
+            <option value="3">03</option>
+            <option value="4">04</option>
+            <option value="5">05</option>
+            <option value="6">06</option>
+            <option value="7">07</option>
+            <option value="8">08</option>
+            <option value="9">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+            <option value="31">31</option>
+            <option value="32">32</option>
+            <option value="33">33</option>
+            <option value="34">34</option>
+            <option value="35">35</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+            <option value="46">46</option>
+            <option value="47">47</option>
+            <option value="48">48</option>
+            <option value="49">49</option>
+            <option value="50">50</option>
+            <option value="51">51</option>
+            <option value="52">52</option>
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57</option>
+            <option value="58">58</option>
+            <option value="59">59</option>
+            </select>
+            <select class="date" id="ampm" name="ampm">
+                <option value="0">AM</option>
+                <option value="1">PM</option>
+            </select>
+            </form>
+
+        <!-- <div class="date_header"> <span class="selection"></span> </div> -->
+        </div>
+        <div class="tp-footer">
+            <button id="dpbtn" onclick="showDatepicker()"><span id="date-label">Date</span><span id="date-value">Mon, 12 Sep 2022</span></button>
+            <button id="apply-time" onclick="applyTime()">Confirm</button>
+        </div>
+    </div>
+</div>

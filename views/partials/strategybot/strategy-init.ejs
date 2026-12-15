@@ -1,0 +1,54 @@
+<% if (initialParams.mode != 'web' && initialParams.cache.basketIDFlag && initialParams.cache.basketValues.Journey == 'OPTIONCHAIN') { %> 
+    <div class="strategy strategy-init hidden-d">
+<% } else { %> 
+    <div class="strategy strategy-init">
+<% } %> 
+    <div class="load" onclick="hideLoadingTemp()" id="socket-load" style="position: unset; width: 60px; height: 60px; margin: 0 auto;"></div>
+
+    <div class="strategy-added hidden-d">
+        <img src="/img/no-strategy-added.svg" alt="no-strategy-added">
+    </div>
+
+    <span>
+        <div class="strategy-guide-container no-scrollbar flex">
+            <div class="strategy-guide strategy-guide-1">
+                <div class="strategy-guide-left">
+                    <h2>One click spread level execution</h2>
+                    <p>Optimize your risk adjusted returns as per your trade view</p>
+                </div>
+                <div class="strategy-guide-right">
+                    <img src="/img/guide-icon-1.svg" alt="guide-icon-1">
+                </div>
+            </div>
+            <div class="strategy-guide strategy-guide-2">
+                <div class="strategy-guide-left">
+                    <h2>Option Strategy Bot</h2>
+                    <p>The option strategy bot allows you to construct different option and future products.</p>
+                </div>
+                <div class="strategy-guide-right">
+                    <img src="/img/guide-icon-2.svg" alt="guide-icon-2">
+                </div>
+            </div>
+            <div class="strategy-guide strategy-guide-3">
+                <div class="strategy-guide-left">
+                    <h2>Custom Strategy Bot</h2>
+                    <p>Create customised strategies with any combination of your choice. Create a combination of strategies with futures and options.</p>
+                </div>
+                <div class="strategy-guide-right">
+                    <img src="/img/guide-icon-3.svg" alt="guide-icon-3">
+                </div>
+            </div>
+        </div>
+        
+        <form class="guide-toggle" action="" onclick="handleRadioToggle()">
+            <input type="radio" id="guide-1" name="guide-toggle" value="guide-1" checked>
+            <input type="radio" id="guide-2" name="guide-toggle" value="guide-2">
+            <input type="radio" id="guide-3" name="guide-toggle" value="guide-3">
+        </form>
+    </span>
+    
+    <div class="strategy-bottom hidden-d">
+        <button class="strategy-add-new"><img src="/img/plus-circle.svg" alt=""> Add a new Strategy</button>
+        <a href="" class="strategy-how-to-use">How to use Strategy Bot?</a>
+    </div>
+</div>

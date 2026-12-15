@@ -1,0 +1,135 @@
+.toggle-container {
+    width: 13rem;
+    height: 3.2rem;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 1.2rem;
+    // padding: 1.2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .toggle-selector {
+        position: absolute;
+        // top: 50%;
+        // left: calc((100% / 3) * 0 + 0.4rem);
+        transform: translateX(-109%);
+        // left: 4px;
+        width: calc((100% / 3) - 0.8rem);
+        height: 80%;
+        background-color: $color-white;
+        border-radius: 1rem;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(43, 49, 51, 0.88);
+        transition: transform 0.2s linear;
+        transition: 0.4s ease all;
+        font-weight: 500;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 1px 1px 4px rgba(0, 0, 0, 0.16);
+        padding: 4px 8px 4px 8px;
+    }
+    .pos-toggle-selector{
+        width: calc(54.3333333333% - 0.8rem);
+         transform: translateX(-50%);
+    }
+    .oc-analyzer--toggleselector{
+        transform: translateX(-50%);
+        width: calc(53.33% - 0.8rem);
+    }
+
+    .toggle {
+        width: calc(100% / 3);
+        height: 100%;
+        text-align: center;
+        font-size: 1.2rem;
+        color: rgba(43, 49, 51, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+    }
+
+    .toggle-vertical-divider {
+        height: 50%;
+        border-right: 0.1rem solid rgba(0, 0, 0, 0.2);
+    }
+}
+.posConstainer{
+    width: 10.4rem;
+}
+#toggler-container-id{
+    width: 10.4rem;
+    border-radius: 8px;
+    .toggle-selector{
+        border-radius: 6px;
+    }
+}
+.OI-container{
+    border: none;
+    // width: 71px;
+    gap: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .oitext{
+        font-size: 14px;
+        font-weight: 400;
+        color: #2B3133E0;
+        white-space: nowrap;
+    }
+    .trade-container__checkbox {
+        height: 1.8rem;
+        width: 1.8rem;
+        input:checked ~ span {
+            background-color: #1EB386;
+            border: 0.1rem solid transparent;
+            cursor: pointer;
+        }
+        span:after {
+            left: 21%;
+            top: 44%;
+            width: 0.45rem;
+            height: 1.2rem;
+        }
+   }
+}
+
+.web{
+    .toggle-container{
+        // width: 45%;
+        width: 67.5%;
+        height: 3.2rem;
+        cursor: pointer;
+    }
+}
+
+.dark-theme {
+    .toggle-container {
+        background-color: $dark-color-black-2;        
+        .toggle-selector {
+            background-color: #2E353D;
+            color: $dark-color-white-1;
+            border-radius: 8px;
+        }
+
+        .toggle {
+            color: $dark-color-grey;
+        }
+
+        .toggle-vertical-divider {
+            border-right: 0.1rem solid rgba(255, 255, 255, 0.1);
+        }
+    }
+    .OI-container{
+        .oitext{
+            color: rgba(213, 217, 219, 0.6);
+        }
+    }
+}
+.dark-theme.web{
+    .toggle-container{
+        background: rgba(255, 255, 255, 0.04);
+    }
+}

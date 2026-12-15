@@ -1,0 +1,1833 @@
+<div class="backtest backtest-web hidden-d">
+  <div class="backtest-body" id="backtestBodySy">
+    <div class="backtes-strategy-container">
+      <div class="strategy-header">
+        <div class="left">
+          <p class="nameBacktest">Backtest</p>
+          <div class="center_searchBacktest" onclick="focusSearch()">
+            <div class="searchIconDiv">
+              <% if(initialParams.theme === 'dark') { %>
+              <img
+                id="searchIconID_BT"
+                src="/img/dark-mode/search.svg"
+                onclick="resetSearch(event)"
+              />
+              <% } else { %>
+              <img
+                id="searchIconID_BT"
+                src="/img/search.svg"
+                onclick="resetSearch(event)"
+              />
+              <%}%>
+            </div>
+            <div class="InputDiv">
+              <input
+                id="BT_headerSearchInp"
+                class="BT_headerSearchInpClass"
+                style="width: 295px; cursor: pointer; background: none"
+                placeholder="Search back tested Strategies"
+                autocomplete="off"
+                oninput="inputTextSearch(this)"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="right" style="display: inline-flex;">
+          <div
+            id="howtoUseDiv_allstratList"
+            class="hidden-d"
+            style="
+              margin-right: 15px;
+              display: flex;
+              white-space: nowrap;
+              justify-content: center;
+              align-items: center;
+              gap: 8px;
+            "
+            onclick="howtouseclickFun()"
+          >
+            <% if (initialParams.theme === 'dark') { %>
+            <img
+              src="<%= initialParams.CDN %>img/dark-mode/learn-more-icon.svg"
+              alt=""
+            />
+            <a
+              class="darkThemeColr"
+              style="
+                font-size: 14px;
+                font-weight: 500;
+                color: rgba(213, 217, 219, 0.8);
+                white-space: nowrap;
+              "
+              target="_blank"
+              href="<%=initialParams.backtestapi.BTHowtoUseLink %>"
+              >How to use?</a
+            >
+            <% } else { %>
+            <img src="<%= initialParams.CDN %>/img/questionmark.svg" alt="" />
+            <a
+              class="darkThemeColr"
+              style="
+                font-size: 14px;
+                font-weight: 500;
+                color: #2b3133b2;
+                white-space: nowrap;
+              "
+              target="_blank"
+              href="https://www.kotaksecurities.com/bulletins/automate-your-option-strategies-with-strategy-bot/"
+              >How to use?</a
+            >
+            <% } %>
+          </div>
+          <!-- onclick="CreateNewStrategy('backtest new strategy')" -->
+          <button
+            id="BacktestNewStratClickCTA"
+            class="Backtesting-new-strategyBtn"
+            onclick="CreateNewStrategy('backtest new strategy')"
+          >
+            Backtest new strategy
+            <img src="/img/plus-circle.svg" alt="" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="load" id="BT-load"></div> -->
+    
+    <div class="loading-state" id="BT-load">
+            <% for(let i=0;i<4;i++) { %>
+
+            <div class="active-alert-header home-alert-grid" style="padding: 0px 36px; margin-top: 0px;">
+
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar65"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar196"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar122"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar115"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar115"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar115"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar115"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar115"></div>
+                    </span>
+                </div>
+            </div>
+           
+            </div>
+
+            <% } %>
+
+        </div>
+
+    <div class="empty-backtest hidden-d">
+      <!-- <div class="header"></div> -->
+      <hr />
+      <div class="strat-empty-state backtest-empty-state flex-co">
+        <% if (initialParams.theme==='dark' ) { %>
+        <img src="/img/dark-mode/emptystate.svg" alt="Close" />
+        <% } else { %>
+        <img src="/img/strat-empty-state.svg" alt="Close" />
+        <% } %>
+        <p
+          style="
+            font-size: 18px;
+            font-family: Roboto;
+            font-weight: 700;
+            line-height: 21.09px;
+          "
+        >
+          <span>No open Backtest strategies yet</span>
+        </p>
+        <p>
+          Once you create a strategy, you can track, edit and square it off from
+          here.
+        </p>
+        <div class="flex">
+          <div
+            class="empty-strat-cta flex"
+            onclick="CreateNewStrategy('backtest new strategy')"
+          >
+            <span>Create new Backtest strategy</span>
+            <% if (initialParams.theme === 'dark') { %>
+            <img src="/img/dark-mode/plus-circle.svg"/>
+          <% } else { %>
+            <img src="/img/plusiconUnfilled_BT.svg"/>
+          <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- alert error box -->
+      <div class="BT_alertboxclasslimit hidden-d" id="BT_alertboxId">
+        <img id="BT_alerticon" src="/img/add-trade-alert.svg" />
+        <p class="BT_textmessage" id="alertmessageIDlimit">
+          Something went wrong! Please try again
+        </p>
+        <span id="BT_alertmessageBtn">
+          <img id="BT_alertmessage_cuticon" src="/img/close-blue.svg" />
+        </span>
+      </div>
+    <div class="noResultFound-backtest hidden-d" style="margin-top: 130px">
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <% if (initialParams.theme === 'dark') { %>
+        <img
+          src="<%= initialParams.CDN %>/img/dark-mode/strat-no-results.svg"
+          alt="No result found"
+        />
+        <% } else { %>
+        <img
+          src="<%= initialParams.CDN %>/img/strat-no-results.svg"
+          alt="No result found"
+        />
+        <% } %>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+          "
+          class="noResultFound-textParent"
+        >
+          <p class="noResultFoundtextBT">No results found</p>
+          <p class="typedStrategyBT noResultFoundtextBT">Couldn’t find</p>
+        </div>
+      </div>
+    </div>
+    <table class="backtest-table" id="backtest_allstratTable">
+      <thead>
+        <tr>
+          <th class="strat-name">
+            <div>
+              <label style="display: none" class="trade-container__check"
+                ><input
+                  type="checkbox"
+                  id="backtest-main-inp"
+                  onclick="selectAllChk()" /><span></span
+              ></label>
+              <p>Strategy Name</p>
+            </div>
+          </th>
+          <th class="th">
+            <div onclick="UnderlyingSorting()" style="cursor: pointer; padding-left: 39px;">
+              Underlying
+              <img
+                src="/img/Sort_light.svg"
+              />
+            </div>
+          </th>
+          <th class="th" onclick="sortByDate()" style="cursor: pointer; width: 11%">
+            <div style="padding-right: 17px;">
+              Backtesting Range
+              <img
+                src="/img/Sort_light.svg"
+              />
+            </div>
+          </th>
+          <th class="th" style="display: none">
+            <div>
+              Estimated Margin
+              <img style="cursor: pointer" src="/img/Sort_light.svg" />
+            </div>
+          </th>
+          <th class="th" style="display: none">
+            <div>
+              RIO <img style="cursor: pointer" src="/img/Sort_light.svg" />
+            </div>
+          </th>
+          <th class="th" style="display: none">
+            <div>
+              Success Rate
+              <img style="cursor: pointer" src="/img/Sort_light.svg" />
+            </div>
+          </th>
+          <th class="th">
+            <div onclick="sortMaxDDFun()"  style="cursor: pointer">
+              MaxDD
+              <img
+                src="/img/Sort_light.svg"
+              />
+            </div>
+          </th>
+          <th class="th">
+            <div onclick="sortReturnMaxDDFun()" style="cursor: pointer">
+              Return/MaxDD
+              <img
+                src="/img/Sort_light.svg"
+              />
+            </div>
+          </th>
+          <th class="th pnl">
+            <div onclick="sortPnLFun()"  style="cursor: pointer">
+              P&L
+              <img
+                src="/img/Sort_light.svg"
+              />
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody class="backtest-table-body">
+        <!-- <td class="td1">
+              <div><input type="checkbox" class="backtest-sub-inp" onclick="updatecheckbox()">
+                <p>Jay</p>
+              </div>
+            </td>
+            <td>Nifty</td>
+            <td>03 Jan 24 - 03 Jan 24</td>
+            <td>200000</td>
+            <td>5%</td>
+            <td>45%</td>
+            <td class="td2">20000</td>
+          </tr> -->
+      </tbody>
+    </table>
+    <div
+      class="backtestStraDelete hidden-d"
+      onclick="openOverlay(deleteBacktestAllOverlay)"
+    >
+      <button>Delete (<span class="deleteCont">0</span>)</button>
+    </div>
+  </div>
+
+  <div class="backTest-form hidden-d" id="backtest-formId">
+    <div class="backTest-strategy" id="backtest_form_stratDetailDiv" style="display: flex; padding-left: 16px;">
+      <div style="gap: 16px; display: flex; align-items: center">
+        <% if (initialParams.theme === 'dark') { %>
+        <img
+          id="backArrow_BT"
+          class="backArrow_BT__class hidden-d"
+          src="<%= initialParams.CDN %>/img/dark-mode/backArrowDarkBacktesting.svg"
+          style="color: black; cursor: pointer"
+          alt=""
+          onclick="handleBackArrow()"
+        />
+        <% } else { %>
+        <img
+          id="backArrow_BT"
+          class="backArrow_BT__class hidden-d"
+          src="<%= initialParams.CDN %>/img/Left-arrow-backtest.svg"
+          style="color: black; cursor: pointer"
+          alt=""
+          onclick="handleBackArrow()"
+        />
+        <% } %>
+        <div class="bt_stratNamedivparent">
+          <p
+            id="backtestName"
+            style="
+              white-space: pre;
+              height: 21px;
+              width: max-content;
+              font-size: 18px;
+              font-weight: 700;
+              margin-top: 3px;
+            "
+          >Strategy 1</p>
+          <!-- <input id="backtestName" style="height: 21px; width: max-content; font-size: 18px; font-weight: 700; margin-top: 3px;" readonly></input> -->
+          <% if (initialParams.theme === 'dark') { %>
+          <img
+            style="height: 24px; width: 24px; cursor: pointer"
+            src="<%= initialParams.CDN %>/img/dark-mode/editDarkBacktesting.svg"
+            alt=""
+            onclick="enableEditMode_name('backtestName', event)"
+          />
+          <% } else { %>
+          <img
+            style="cursor: pointer"
+            src="<%= initialParams.CDN %>/img/ouline_BT.svg"
+            alt=""
+            onclick="enableEditMode_name('backtestName', event)"
+          />
+          <% } %>
+        </div>
+        <div
+          id="wrapper-viewStratBtn"
+          class="wrapper-viewStratBtnClass hidden-d"
+          style="gap: 16px"
+        >
+          <span class="grey-dot">
+          <div></div>
+          </span>
+          <% if(initialParams.theme === 'dark') { %>
+          <p
+            id="resultPageUnderLyingNameBT"
+            class="resultPageUnderLyingNameClassBT"
+            style="color: #029fed; font-size: 18px; font-weight: 700"
+          >
+            NIFTY
+          </p>
+          <% } else { %>
+            <p
+            id="resultPageUnderLyingNameBT"
+            class="resultPageUnderLyingNameClassBT"
+            style="color: #0d4582; font-size: 18px; font-weight: 700"
+          >
+            NIFTY
+          </p>
+          <% } %>
+          
+          <span class="grey-dot">
+          <div></div>
+          </span>
+          <div>
+            <button
+              id="viewDetailResultPage"
+              class="viewDetailResultPageBtnClass"
+              onclick="copyBtnFunResultPage()"
+            >
+              View strategy detail
+            </button>
+          </div>
+        </div>
+        <div
+          id="instrumentWrapperID"
+          class="instrumentDropdown-wrapper hidden-d"
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 16px;
+            "
+          >
+             <span class="grey-dot">
+              <div></div>
+             </span>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+              "
+              onclick="toggleDropDownInstrument()"
+            >
+              <span class="instrumentDropdown-title" id="instrumentValTitle"
+                >NIFTY</span
+              >
+              <% if (initialParams.theme === 'dark') { %>
+                <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+              <% } else { %>
+                <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+              <% } %>
+            </div>
+          </div>
+          <div
+            id="intrumentDropdownMenu"
+            class="dropdown-menuInstu hidden-d"
+            style="margin-right: 50px"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        id="howtoUseDiv"
+        class="hidden-d
+        style="
+          padding-right: 16px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+        "
+      >
+        <% if (initialParams.theme === 'dark') { %>
+        <img src="<%= initialParams.CDN %>img/dark-mode/learn-more-icon.svg" alt="" />
+        <a
+          class="darkThemeColr"
+          style="
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(213, 217, 219, 0.8);
+            white-space: nowrap;
+          "
+          target="_blank"
+          href="<%=initialParams.backtestapi.BTHowtoUseLink %>"
+          >How to use?</a
+        >
+        <% } else { %>
+        <img src="<%= initialParams.CDN %>/img/questionmarkBlueBT.svg" alt="" />
+        <a
+          class="darkThemeColr"
+          style="
+            font-size: 14px;
+            font-weight: 500;
+            color: #0d4582;
+            white-space: nowrap;
+          "
+          target="_blank"
+          href="https://www.kotaksecurities.com/bulletins/automate-your-option-strategies-with-strategy-bot/"
+          >How to use?</a
+        >
+        <% } %>
+      </div>
+      <!-- view strategy detail div -->
+      <div id="viewStrategyDetailDiv" style="display: none">
+        <div class="mainrow5" id="mainrowID">
+          <% if(initialParams.theme === 'dark') { %>
+          <div
+            id="howtoUseDiv_viewStratDetail"
+            class="hidden-d"
+            style="gap: 8px; justify-content: center; align-items: center"
+          >
+            <img
+              src="<%= initialParams.CDN %>/img/dark-mode/learn-more-icon.svg"
+              alt=""
+            />
+            <a
+              class="darkThemeColr"
+              style="
+                font-size: 14px;
+                font-weight: 500;
+                color: rgba(213, 217, 219, 0.8);
+                white-space: nowrap;
+              "
+              target="_blank"
+              href="<%=initialParams.backtestapi.BTHowtoUseLink %>"
+              >How it works</a
+            >
+          </div>
+          <% }else { %>
+          <div
+            id="howtoUseDiv_viewStratDetail"
+            class="hidden-d
+            style="gap: 8px; justify-content: center; align-items: center"
+          >
+            <img src="<%= initialParams.CDN %>/img/questionmarkBlueBT.svg" alt="" />
+            <a
+              class="darkThemeColr"
+              style="
+                font-size: 14px;
+                font-weight: 500;
+                color: #0d4582;
+                white-space: nowrap;
+              "
+              target="_blank"
+              href="<%=initialParams.backtestapi.BTHowtoUseLink %>"
+              >How it works</a
+            >
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div id="bt-settLegOverBtn_ParentDiv" style="height: calc(-207px + 100vh); overflow: scroll; scrollbar-width: none; font-family: 'Roboto';">
+      <!-- backtesting settings -->
+      <div class="strategy-details" id="strategyDetail_backtestform">
+        <div class="strat-name-div" style="height: 64px">
+          <div
+            class="upperdiv_stratsettings_parent"
+            style="padding: 10px 0px 10px 16px"
+          >
+            <div class="upperdiv_stratsettings_parent-firstchild">
+              <% if (initialParams.backtestapi.BT_addon_featureEnabled == 'false') { %>
+                <div class="firstchild-subdiv hidden-d">
+              <% } else { %>
+                <div class="firstchild-subdiv">
+              <% } %>
+                <span class="BT__backtestingSettingsTitle">ATM based on</span>
+                <div class="btsettingsDropdown-wrapper atmBasedOnDDWrapper">
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 16px;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        width: 55px;
+                        gap: 8px;
+                      "
+                      onclick="toggleDropDownAtmBsedOn()"
+                    >
+                      <span
+                        class="instrumentDropdown-title"
+                        id="atmBasedonValTitle"
+                        >Fut</span
+                      >
+                      <% if (initialParams.theme === 'dark') { %>
+                        <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+                      <% } else { %>
+                        <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+                      <% } %>
+                    </div>
+                  </div>
+                  <div
+                    id="AtmBasedOnDropdownMenu"
+                    class="dropdown-menuInstu hidden-d"
+                    style="min-width: 185px; margin-right: -8px"
+                  >
+                    <div
+                      class="dropdown-itemsInstru atmBasedOn_DDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <span class="ddoptNames">Spot</span>
+                      <label class="trade-container__check_instumentBT">
+                        <input
+                          type="checkbox"
+                          class="BT__instumentCheckbox_input atmBasedOn_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                    <div
+                      class="dropdown-itemsInstru atmBasedOn_DDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        border: none;
+                      "
+                    >
+                      <span class="ddoptNames">Futures (Fut)</span>
+                      <label class="trade-container__check_instumentBT">
+                        <input
+                          type="checkbox"
+                          class="BT__instumentCheckbox_input atmBasedOn_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="grey-dot hidden-d">
+              <div></div>
+              </span>
+              <div class="firstchild-subdiv">
+                <span class="BT__backtestingSettingsTitle">Trade type</span>
+                <div class="btsettingsDropdown-wrapper tradeTypeOnDDWrapper">
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 16px;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                      "
+                      onclick="toggleDropDownTradeType()"
+                    >
+                      <span
+                        class="instrumentDropdown-title"
+                        id="tradeTypeValTitle"
+                        >Positional</span
+                      >
+                     <% if (initialParams.theme === 'dark') { %>
+                        <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+                      <% } else { %>
+                        <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+                      <% } %>
+                    </div>
+                  </div>
+                  <div
+                    id="TradeTypeDropdownMenu"
+                    class="dropdown-menuInstu hidden-d"
+                    style="min-width: 155px; margin-right: -13px"
+                  >
+                    <div
+                      class="dropdown-itemsInstru tradeTypeDDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        
+                      "
+                    >
+                      <span class="ddoptNames" data-type="2" id="Positional-bt-trade-type">Positional</span>
+                      <label class="trade-container__check_instumentBT">
+                        <input
+                          type="checkbox"
+                          class="tradeType_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                    <!-- //As of now we dont have BTST  -->
+                    <!-- <div
+                      class="dropdown-itemsInstru tradeTypeDDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <span class="ddoptNames" data-type="1" id="BTST-bt-trade-type">BTST</span>
+                      <label class="trade-container__check_instumentBT">
+                        <input
+                          type="checkbox"
+                          class="tradeType_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div> -->
+                    <div
+                      class="dropdown-itemsInstru tradeTypeDDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        border: none;
+                      "
+                    >
+                      <span class="ddoptNames" data-type="0" id="Intraday-bt-trade-type">Intraday</span>
+                      <label class="trade-container__check_instumentBT">
+                        <input
+                          type="checkbox"
+                          class="tradeType_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span id="ExBsSetting_dot" class="grey-dot">
+              <div></div>
+              </span>
+              <!-- <img
+                id="ExBsSetting_dot"
+                class="ExBsDotClass"
+                src="<%= initialParams.CDN %>/img/dotBT.svg"
+              /> -->
+              <div class="firstchild-subdiv" id="Expiry_BS_bt">
+                <span class="BT__backtestingSettingsTitle"
+                  >Expiry based on</span
+                >
+                <div class="btsettingsDropdown-wrapper ExpBasedOnDDWrapper">
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 16px;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        width: 90px;
+                        gap: 8px;
+                      "
+                      onclick="toggleDropDownExpBasedOn()"
+                    >
+                      <span
+                        class="instrumentDropdown-title"
+                        id="ExBasedOnValTitle"
+                        >Weekly</span
+                      >
+                      <% if (initialParams.theme === 'dark') { %>
+                        <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+                      <% } else { %>
+                        <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+                      <% } %>
+                    </div>
+                  </div>
+                  <div
+                    id="ExpBasedOnDropdownMenu"
+                    class="dropdown-menuInstu hidden-d"
+                    style="min-width: 155px; right: 2px"
+                  >
+                    <div
+                      class="dropdown-itemsInstru ExBasedOnDDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                      "
+                    >
+                      <span class="ddoptNames expbasedOnDDTexts">Weekly</span>
+                      <label class="trade-container__check_instumentBT expbasedOnDDcheckLable">
+                        <input
+                          type="checkbox"
+                          class="ExBasedOn_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                    <!-- <div class="dropdown-itemsInstru ExBasedOnDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D; ">
+                  <span class="ddoptNames">Next weekly</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="ExBasedOn_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div> -->
+                    <div
+                      class="dropdown-itemsInstru ExBasedOnDDOpt"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        border-bottom: none;
+                      "
+                    >
+                      <span class="ddoptNames expbasedOnDDTexts">Monthly</span>
+                      <label class="trade-container__check_instumentBT expbasedOnDDcheckLable">
+                        <input
+                          type="checkbox"
+                          class="ExBasedOn_DDOpt__chkbox"
+                        />
+                        <span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="upperdiv_stratsettings_parent-secondchild">
+              <div class="enExitParent">
+                <div
+                  class="entrydiv enextimeDivs"
+                  style="border-right: 1px solid #00000014; padding-right: 12px"
+                >
+                  <span class="enexTitle">Entry</span>
+                  <div
+                    class="timePickerdiv"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      gap: 4px;
+                    "
+                  >
+                  <% if (initialParams.theme === 'dark') { %>
+                    <img class="watchIconBT watchIconBTEn" src="/img/dark-mode/time-icon-small.svg" />
+                  <% } else { %>
+                    <img class="watchIconBT watchIconBTEn" src="/img/watchiconBT.svg" />
+                  <% } %>
+                    
+                    <input class="enexValueClassEntry timeInpFieldBT" id="BS_entryTimeHr" maxlength="2" min="0" max="12" type="number" data-prev="09" value="09" onclick="inputValidationOnClick_time(this)" oninput="handlingOninput_time(this, undefined, 'hour', 'entryHour')" onblur="handleOnBlurOnTime(this,'hour',undefined, 'ifEntry')"/>
+                    <span class="enexValueClassEntry" style="width: 5px;">:</span>
+                    <input class="enexValueClassEntry timeInpFieldBT" id="BS_entryTimeMin" maxlength="2" min="0" max="59" type="number" data-prev="59" value="59" onclick="inputValidationOnClick_time(this)" oninput="handlingOninput_time(this, undefined, 'minute','entryMin')" onblur="handleOnBlurOnTime(this, 'minute',undefined, 'ifEntry')"/>
+                    <span style="cursor: pointer;" class="enexValueClassEntry" id="ampmEnt" onclick="handleOnAMPMclick('ampmEnt', undefined ,'isEntryTime')">AM</span>
+                  </div>
+                  <img id="enTimeDotBT" class="exTimeDotBTClass" src="/img/dotBT.svg" />
+                  <div class="btsettingsDropdown-wrapper EntimeDDWrapper">
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 16px;
+                      "
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          gap: 4px;
+                        "
+                        class="tooltip"
+                        onclick="toggleDropDownEntryTime()"
+                      >
+                        <span
+                          class="instrumentDropdown-title"
+                          id="EnTimeValTitle"
+                          >1 DTE</span
+                        >
+                        <% if (initialParams.theme === 'dark') { %>
+                        <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+                        <% } else { %>
+                          <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+                        <% } %>
+                        <span class="tooltiptext" id="EnTimeTooltip"
+                          >1 day to expiry</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      id="EntimeDropdownMenu"
+                      class="dropdown-menuInstu hidden-d"
+                      style="
+                        min-width: 238px;
+                        margin-right: -15px;
+                        overflow: scroll;
+                        margin-top: 14px;
+                      "
+                    >
+                      <!-- <div class="dropdown-itemsInstru EntimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D; ">
+                  <span class="ddoptNames">Expiry day (0 DTE)</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="EnTime_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div> -->
+                      <!-- <div class="dropdown-itemsInstru EntimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                  <span class="ddoptNames">1 Day to expiry (1 DTE)</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="EnTime_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div>
+                <div class="dropdown-itemsInstru EntimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                  <span class="ddoptNames">2 Day to expiry (2 DTE)</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="EnTime_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div>
+                <div class="dropdown-itemsInstru EntimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                  <span class="ddoptNames">3 Day to expiry (3 DTE)</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="EnTime_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div>
+                <div class="dropdown-itemsInstru EntimeDDOpt" style="display: flex; align-items: center; justify-content: space-between;">
+                  <span class="ddoptNames">4 Day to expiry (4 DTE)</span>
+                  <label class="trade-container__check_instumentBT">
+                    <input type="checkbox" class="EnTime_DDOpt__chkbox"/>
+                    <span></span>
+                  </label>
+                </div> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="exitdiv enextimeDivs">
+                  <span class="enexTitle">Exit</span>
+                  <div
+                    class="timePickerdiv"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      gap: 4px;
+                    "
+                  >
+                  <% if (initialParams.theme === 'dark') { %>
+                    <img class="watchIconBT watchIconBTEx" src="/img/dark-mode/time-icon-small.svg" />
+                  <% } else { %>
+                    <img class="watchIconBT watchIconBTEx" src="/img/watchiconBT.svg" />
+                  <% } %>
+                    <input class="enexValueClassExit timeInpFieldBT" id="BS_exitTimeHr" type="number" min="0" max="12" maxlength="2" data-prev="09" value="09" onclick="inputValidationOnClick_time(this, '', 'hour')" oninput="handlingOninput_time(this, undefined, 'hour')" onblur="handleOnBlurOnTime(this, 'hour', undefined)"/>
+                    <span class="enexValueClassExit" style="width: 5px;">:</span>
+                    <input class="enexValueClassExit timeInpFieldBT" id="BS_exitTimeMin" type="number" min="0" max="59" maxlength="2" data-prev="59" value="59" onclick="inputValidationOnClick_time(this)" oninput="handlingOninput_time(this, undefined, 'minute')" onblur="handleOnBlurOnTime(this, 'minute', undefined)"/>
+                    <span style="cursor: pointer;" class="enexValueClassExit" id="ampmExt" onclick="handleOnAMPMclick('ampmExt', undefined)">AM</span>
+                  </div>
+                  <img id="exTimeDotBT" class="exTimeDotBTClass" src="/img/dotBT.svg" />
+                  <div class="btsettingsDropdown-wrapper ExtimeDDWrapper">
+                    <div
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 16px;
+                      "
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          gap: 4px;
+                        "
+                        class="tooltip"
+                        onclick="toggleDropDownExitTime()"
+                      >
+                        <span
+                          class="instrumentDropdown-title"
+                          id="ExTimeValTitle"
+                          >1 DTE</span
+                        >
+                          <% if (initialParams.theme === 'dark') { %>
+                          <img class="dropdownIcon" src="/img/dark-mode/arrow-down.svg" />
+                          <% } else { %>
+                            <img class="dropdownIcon" src="/img/downarrowBlueBT.svg" />
+                          <% } %>
+                        <span class="tooltiptext" id="ExTimeTooltip"
+                          >1 day to expiry</span
+                        >
+                      </div>
+                    </div>
+                    <div
+                      id="ExtimeDropdownMenu"
+                      class="dropdown-menuInstu hidden-d"
+                      style="
+                        min-width: 238px;
+                        margin-right: -15px;
+                        overflow: scroll;
+                      "
+                    >
+                      <!-- <div class="dropdown-itemsInstru ExtimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D; ">
+                    <span class="ddoptNames">Expiry day (0 DTE)</span>
+                    <label class="trade-container__check_instumentBT">
+                      <input type="checkbox" class="ExTime_DDOpt__chkbox"/>
+                      <span></span>
+                    </label>
+                  </div> -->
+                      <!-- <div class="dropdown-itemsInstru ExtimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                    <span class="ddoptNames">1 Day to expiry (1 DTE)</span>
+                    <label class="trade-container__check_instumentBT">
+                      <input type="checkbox" class="ExTime_DDOpt__chkbox"/>
+                      <span></span>
+                    </label>
+                  </div>
+                  <div class="dropdown-itemsInstru ExtimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                    <span class="ddoptNames">2 Day to expiry (2 DTE)</span>
+                    <label class="trade-container__check_instumentBT">
+                      <input type="checkbox" class="ExTime_DDOpt__chkbox"/>
+                      <span></span>
+                    </label>
+                  </div>
+                  <div class="dropdown-itemsInstru ExtimeDDOpt" style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #0000000D;">
+                    <span class="ddoptNames">3 Day to expiry (3 DTE)</span>
+                    <label class="trade-container__check_instumentBT">
+                      <input type="checkbox" class="ExTime_DDOpt__chkbox"/>
+                      <span></span>
+                    </label>
+                  </div>
+                  <div class="dropdown-itemsInstru ExtimeDDOpt" style="display: flex; align-items: center; justify-content: space-between;">
+                    <span class="ddoptNames" >4 Day to expiry (4 DTE)</span>
+                    <label class="trade-container__check_instumentBT">
+                      <input type="checkbox" class="ExTime_DDOpt__chkbox"/>
+                      <span></span>
+                    </label>
+                  </div> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="BS_noReEnParent" id="BS_noReEnParentID">
+                <div
+                  class="BS_noreEn_unexpended"
+                  id="BS_noreEn_unexpendedID"
+                  onclick="toggleNoReEntry('plus', 'BS_noreEn_unexpendedID', 'BS_noreEn_expendedID')"
+                >
+                  <% if (initialParams.theme === 'dark') { %>
+                    <img style="cursor: pointer;" src="/img/dark-mode/plus-circle.svg"/>
+                  <% } else { %>
+                    <img style="cursor: pointer;" src="/img/plusiconUnfilled_BT.svg"/>
+                  <% } %>
+
+                  <p class="BS_noReEn__unExpended__title">No Re-entry after</p>
+                </div>
+                <div
+                  class="BS_noreEn_expended hidden-d"
+                  id="BS_noreEn_expendedID"
+                >
+                   <% if (initialParams.theme === 'dark') { %>
+                    <img
+                    src="/img/dark-mode/cutIconBT.svg"
+                    style="cursor: pointer;"
+                    onclick="toggleNoReEntry('cut', 'BS_noreEn_unexpendedID', 'BS_noreEn_expendedID')"
+                  />
+                    <% } else { %>
+                      <img
+                    src="/img/cutIconBT.svg"
+                    style="cursor: pointer;"
+                    onclick="toggleNoReEntry('cut', 'BS_noreEn_unexpendedID', 'BS_noreEn_expendedID')"
+                  />
+                    <% } %>
+                  
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: center;
+                      align-items: center;
+                      gap: 6px;
+                    "
+                  >
+                    <p class="BS_noReEn__unExpended__title">No Re-entry after</p>
+                    <div class="timePickerdiv" 
+                    style="display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                          gap: 4px;
+                         "
+                    >
+                      <% if (initialParams.theme==='dark' ) { %>
+                            <img src="/img/dark-mode/time-icon-small.svg" />
+                      <% } else { %>
+                            <img src="/img/watchiconBT.svg" />
+                      <% } %>
+                      <input class="enexValueClass timeInpFieldBT" id="BS_noReEnTimeHr" type="number" min="0" max="12" data-prev="09" value="09" onclick="inputValidationOnClick_time(this)" oninput="handlingOninput_time(this, undefined, 'minute')" onblur="handleOnBlurOnTime(this,'hour', undefined)"/>
+                      <span class="enexValueClass" style="width: 5px;">:</span>
+                      <input class="enexValueClass timeInpFieldBT" id="BS_noReEnTimeMin" type="number" min="0" max="59" data-prev="59" value="59" onclick="inputValidationOnClick_time(this)" oninput="handlingOninput_time(this, undefined, 'minute')" onblur="handleOnBlurOnTime(this,'minute', undefined)"/>
+                      <span style="cursor: pointer;" class="enexValueClass" id="ampmNoReEnt" onclick="handleOnAMPMclick('ampmNoReEnt', undefined)">AM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="parent_strategy-col" style="margin-top: 20px; display: none">
+          <div class="strategy-col strategy-col-upper">
+            <div class="col" id="instrument_divID">
+              <p>Instrument</p>
+              <!-- <select name="" id="BS_InstrumentSelectOptID" class="BS_row1_selectOptions BS_row1_darkOptions" onclick="handleSelection('backtestingSettings', 'Instrument', this.value, null)">
+            </select> -->
+              <div
+                style="width: 160px"
+                id="BS_InstrumentSelectOptID"
+                style="position: relative"
+                class="BS_row1_selectOptions BS_row1_darkOptions custom-dropdown ifDropdown_BS"
+                onclick="handleDropdownVisibility('instrument_divID', 'BS_backtestingSetting')"
+              >
+                <span id="instrument_divIDtitlespan"></span>
+                <% if (initialParams.theme === 'dark') { %>
+                <img
+                  src="/img/dark-mode/arrow-down-blue-sb.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } else { %>
+                <img
+                  src="img/Downbacktesting.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } %>
+              </div>
+            </div>
+
+            <div class="col" id="underlying_divID">
+              <p>Underlying</p>
+              <!-- <select name="" id="BS_UnderlyingSelectOptID" class="BS_row1_selectOptions BS_row1_darkOptions" onchange="handleSelection('backtestingSettings', 'Underlying', this.value, null)">
+            </select> -->
+              <div
+                style="width: 127px"
+                id="BS_underlyingSelectOptID"
+                class="BS_row1_selectOptions BS_row1_darkOptions custom-dropdown ifDropdown_BS"
+                onclick="handleDropdownVisibility('underlying_divID', 'BS_backtestingSetting')"
+              >
+                <span id="underlying_divIDtitlespan"></span>
+                <% if (initialParams.theme === 'dark') { %>
+                <img
+                  src="/img/dark-mode/arrow-down-blue-sb.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } else { %>
+                <img
+                  src="img/Downbacktesting.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } %>
+              </div>
+            </div>
+
+            <div class="col">
+              <p>Start Date</p>
+              <input
+                readonly
+                type="text"
+                id="BS_StartDatee"
+                class="legStartDate"
+                onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'Start Date')"
+              />
+            </div>
+
+            <div class="col">
+              <p>End Date</p>
+              <input
+                readonly
+                type="text"
+                id="BS_EndDatee"
+                class="legEndDate"
+                onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'End Date')"
+              />
+            </div>
+          </div>
+          <div class="strategy-col" id="strategy-col-intraday">
+            <div class="col2" id="tradetype_divID">
+              <p>Trade Type</p>
+              <!-- <select name="" id="BS_TradeTypeSelectOptID" class="BS_row1_selectOptions BS_row1_darkOptions" onchange="handleSelection('backtestingSettings', 'Trade Type', this.value, null)">
+            </select> -->
+              <div
+                style="width: 160px"
+                id="BS_tradetypeSelectOptID"
+                class="BS_row1_selectOptions BS_row1_darkOptions custom-dropdown ifDropdown_BS"
+                onclick="handleDropdownVisibility('tradetype_divID', 'BS_backtestingSetting')"
+              >
+                <span id="tradetype_divIDtitlespan"></span>
+                <% if (initialParams.theme === 'dark') { %>
+                <img
+                  src="/img/dark-mode/arrow-down-blue-sb.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } else { %>
+                <img
+                  src="img/Downbacktesting.svg"
+                  style="margin-left: 20px"
+                  alt=""
+                />
+                <% } %>
+              </div>
+            </div>
+            <div class="col2" id="POSExpBasOn_divID" style="display: none">
+              <p>Positional Expiry based on</p>
+              <!-- <select name="" id="BS_PosExpSelectOptID" class="BS_row1_selectOptions BS_row1_darkOptions" onchange="handleSelection('backtestingSettings', 'Positional Expiry based on', this.value, null)">
+            </select> -->
+              <div
+                style="width: 127px"
+                id="BS_POSExpBasOnSelectOptID"
+                class="BS_row1_selectOptions BS_row1_darkOptions custom-dropdown"
+                onclick="handleDropdownVisibility('POSExpBasOn_divID', 'BS_backtestingSetting')"
+              >
+                <span id="POSExpBasOn_divIDtitlespan"></span>
+                <% if (initialParams.theme === 'dark') { %>
+                <img
+                  src="/img/dark-mode/arrow-down-blue-sb.svg"
+                  style="margin-left: 12px"
+                  alt=""
+                />
+                <% } else { %>
+                <img
+                  src="img/Downbacktesting.svg"
+                  style="margin-left: 12px"
+                  alt=""
+                />
+                <% } %>
+              </div>
+            </div>
+            <div class="col2" id="entDay2Exp_parentdiv">
+              <div class="columns">
+                <div class="col-1">
+                  <p>Entry Time</p>
+                  <input
+                    readonly
+                    type="text"
+                    style="width: 123px"
+                    id="BS_entryTimee"
+                    value="9:15:00 AM"
+                    class="entryTime"
+                    onclick="openCustomTimePicker('Entry Time', this)"
+                  />
+                </div>
+                <div class="col-1" id="Entrytime_col1" style="display: none">
+                  <p class="days2Ex">Days to Expiry</p>
+                  <input
+                    readonly
+                    type="text"
+                    style="height: 48px; width: 48px; margin-left: 20px"
+                    id="BS_daysToExry1"
+                    value="0"
+                    min="0"
+                    max="4"
+                    class="daysExpiry"
+                    oninput="handleinput('backtestingSettings', 'Days to Expiry entry', this.value, null)"
+                    onfocus="this.select()"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col2" id="exitDay2Exp_parentdiv">
+              <div class="columns">
+                <div class="col-1">
+                  <p>Exit Time</p>
+                  <input
+                    type="text"
+                    style="width: 123px"
+                    id="BS_exitTimee"
+                    value="<%= new Date(new Date(`1970-01-01T${initialParams.marketCloseFO}+05:30`).getTime() - 5*60000).toLocaleTimeString('en-GB', { hour12: false }) %>"
+                    class="exitTime"
+                    onclick="openCustomTimePicker('Exit Time', this)"
+                  />
+                </div>
+                <div class="col-1" id="exittime_col1" style="display: none">
+                  <p class="days2Ex">Days to Expiry</p>
+                  <input
+                    type="text"
+                    style="height: 48px; width: 48px; margin-left: 20px"
+                    id="BS_daysToExry2"
+                    value="0"
+                    min="0"
+                    max="4"
+                    class="daysExpiry"
+                    oninput="handleinput('backtestingSettings', 'Days to Expiry exit', this.value, null)"
+                    onfocus="this.select()"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="col2"
+              id="noReEntryAfter_parentdiv"
+              style="display: block"
+            >
+              <div class="columns">
+                <div class="col-1">
+                  <div
+                    style="
+                      width: 134px;
+                      justify-content: space-between;
+                      display: flex;
+                    "
+                  >
+                    <label class="trade-container__check"
+                      ><input
+                        type="checkbox"
+                        id="noReEnafterInp_check" /><span></span
+                    ></label>
+                    <p>No re-entry after</p>
+                  </div>
+                  <input
+                    readonly
+                    type="text"
+                    style="width: 123px"
+                    id="BS_noReEnafterInp"
+                    value="<%= initialParams.marketCloseFO12hr %>"
+                    class="exitTime"
+                    onclick="openCustomTimePicker('noReEntryAfter Time', this)"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- legwise settings -->
+      <div class="row3" id="row3_backtestform">
+        <div class="sub-row1">
+          <div class="sub-row1sub row1__subleft" style="padding: 20px 16px 20px 16px;gap:24px">
+            <div class="subleft_topics">
+              <p>Leg Settings</p>
+              <% if (initialParams.theme === 'dark') { %>
+                 <img
+                style="width: 16px; cursor: pointer"
+                id="comSqrOfInfoIcon"
+                src="/img/info-skyblue.svg"
+                alt=""
+                onclick="openStrategyInfoPopupBT(1,'legwise', event)"
+              />
+              <% } else { %>
+                <img
+                style="width: 16px; cursor: pointer"
+                id="comSqrOfInfoIcon"
+                src="/img/infoIconBlue_BT.svg"
+                alt=""
+                onclick="openStrategyInfoPopupBT(1,'legwise', event)"
+              />
+              <% } %>
+              <div
+                id="completeSquareOffDiv"
+                class="completeSquareOffDiv_cls infoDiv hidden-d"
+              >
+                <div id="strCriteriaInfoDiv_subdiv" style="display: grid">
+                  <div id="strCriteriaInfoDiv_topdiv">
+                    <div id="topdiv_subdivleft">
+                      <p>Strike Criteria</p>
+                    </div>
+                    <div id="topdiv_subdivright">
+                      <% if (initialParams.theme === 'dark') { %>
+                      <img
+                        style="width: 16px; cursor: pointer"
+                        src="/img/dark-mode/cancel.svg"
+                        alt=""
+                        onclick="cutPopup(event,'completeSquareOffDiv')"
+                      />
+                      <% } else { %>
+                      <img
+                        src="img/cutcolor.svg"
+                        alt=""
+                        style="cursor: pointer"
+                        onclick="cutPopup(event,'completeSquareOffDiv')"
+                      />
+                      <% } %>
+                    </div>
+                  </div>
+                  <div id="strCriteriaInfoDiv_centerdiv">
+                    <p>
+                      Choose the right strike price for your options
+                      strategy.Understand the many different methods for
+                      selecting your desired strike price.
+                    </p>
+                  </div>
+                  <div id="strCriteriaInfoDiv_bottomdiv" class="mainrow5">
+                    <button onclick="redirectBtn(event, 'completeSquareOffDiv', 'leg')">
+                      Know More
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="subleft_topics">
+              <label class="trade-container__check">
+                <input
+                  type="checkbox"
+                  class="row3_checkboxlegwise"
+                  id="legwiseCompSqOffCheckBox"
+                />
+                <span></span> </label
+              >Complete Square off
+            </div>
+            <div class="subleft_topics tooltip" id="simMomCheck">
+              <span class="tooltiptext hidden-d"
+                >Deselect Simple momentum to select Range breakout</span
+              >
+              <label class="trade-container__check">
+                <input
+                  type="checkbox"
+                  class="row3_checkboxlegwise"
+                  id="simMomCheckBoxLegwise"
+                  onclick="handleClickLegWiseCheckOption(event,'Simple Momentum')"
+                />
+                <span></span> </label
+              >Simple Momentum (SM)
+            </div>
+            <% if (initialParams.backtestapi.BT_addon_featureEnabled == 'false') { %>
+                <div class="subleft_topics tooltip hidden-d" id="rangeBrekoutCheck">
+            <% } else { %>
+              <div class="subleft_topics tooltip" id="rangeBrekoutCheck">
+            <% } %>
+              <label class="trade-container__check">
+                <input
+                  type="checkbox"
+                  class="row3_checkboxlegwise"
+                  id="rbCheckboxLegwise"
+                  onclick="handleClickLegWiseCheckOption(event,'Range Breakout')"
+                />
+                <span></span>
+              </label>
+              Range Breakout
+              <span class="tooltiptext"
+                >Deselect Range breakout to select Simple momentum</span
+              >
+            </div>
+          </div>
+          <div class="sub-row1sub row1__subright" style="padding: 12px 16px 12px 16px;">
+            <div class="lotMultiplier">
+              <p class="title">Lot multiplier</p>
+              <div
+                class="lotMultiplier__input"
+                id="lotMultiplier_ID"
+                style="display: flex; font-family: roboto;"
+                onclick="lotMutliplierOnDivClick('lotMultiplier_ID', 'totalLotMultiplier')"
+              >
+                <% if (initialParams.theme === 'dark') { %>
+                 <img
+                  id="lotMultiplier__minus"
+                  src="/img/dark-mode/minus.svg"
+                  onclick="backtestLotMultiplierFun('minus')"
+                  style="opacity: 0.23; cursor: pointer"
+                />
+               <% } else { %>
+                <img
+                  id="lotMultiplier__minus"
+                  src="/img/minus-blue.svg"
+                  onclick="backtestLotMultiplierFun('minus')"
+                  style="opacity: 0.23; cursor: pointer"
+                />
+               <% } %>
+
+                <div
+                  style="
+                    display: flex;
+                    gap: 4px;
+                    align-items: center;
+                    justify-content: center;
+                    width: 68px;
+                  "
+                >
+                  <input
+                    id="lotMultiplier_value"
+                    style="width: 100%; text-align: center;"
+                    class="LotInps"
+                    value="1"
+                    min="1"
+                    data-prev="1"
+                    onkeydown="if(event.key==='.'){event.preventDefault();}"
+                    oninput="inputValidationLotsMultiplier(this)"
+                    onclick="inputValidOnClick(this)"
+                    onblur="onBlurForLotMultiplier(this)"
+                  />
+                  <span class="inside_title">Lots</span>
+                </div>
+                <% if (initialParams.theme === 'dark') { %>
+                <img
+                  id="lotMultiplier__plus"
+                  src="/img/dark-mode/plus.svg"
+                  onclick="backtestLotMultiplierFun('plus')"
+                  style="cursor: pointer"
+                />
+              <% } else { %>
+                <img
+                  id="lotMultiplier__plus"
+                  src="/img/plus-blue.svg"
+                  onclick="backtestLotMultiplierFun('plus')"
+                  style="cursor: pointer"
+                />
+              <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="custom-separator" />
+
+        <div class="legsDiv legsDivBT" style="padding-left: 16px; padding-right: 16px;"></div>
+      </div>
+      <!-- overall strategy settings -->
+      <div class="mainrow4" id="overallStratSettingsBT">
+        <div class="sub-row4-1" onclick="BSHandleArrowClick('mainRow4ID', 'overallStr_Uparrow')">
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 5px;
+            "
+          >
+            <p style="white-space: nowrap" class="OverStratTitle">
+              Overall strategy settings
+            </p>
+            <p style="white-space: nowrap" class="OverStratTitle_optional">
+              (Optional)
+            </p>
+            <% if (initialParams.theme === 'dark') { %>
+                 <img
+              style="width: 16px; cursor: pointer; margin-left: 8px"
+              id="OverallStratInfoIcon"
+              src="/img/info-skyblue.svg"
+              alt=""
+              onclick="openStrategyInfoPopupBT(1,'overallsettings', event)"
+            />
+            <% } else { %>
+                <img
+              style="width: 16px; cursor: pointer; margin-left: 8px"
+              id="OverallStratInfoIcon"
+              src="/img/infoIconBlue_BT.svg"
+              alt=""
+              onclick="openStrategyInfoPopupBT(1,'overallsettings', event)"
+            />
+            <% } %>
+
+            <div
+              id="overallStratStrkInfoDiv"
+              class="overallStratStrkInfoDiv_cls infoDiv hidden-d"
+              onclick="event.stopPropagation()"
+            >
+              <div id="strCriteriaInfoDiv_subdiv" style="display: grid">
+                <div id="strCriteriaInfoDiv_topdiv">
+                  <div id="topdiv_subdivleft">
+                    <p>Strike Criteria</p>
+                  </div>
+                  <div id="Overalltopdiv_subdivright">
+                    <% if (initialParams.theme === 'dark') { %>
+                    <img
+                      style="width: 16px; cursor: pointer"
+                      src="/img/dark-mode/cancel.svg"
+                      alt=""
+                      onclick="cutPopup(event,'overallStratStrkInfoDiv')"
+                    />
+                    <% } else { %>
+                    <img
+                      src="img/cutcolor.svg"
+                      alt=""
+                      style="cursor: pointer"
+                      onclick="cutPopup(event,'overallStratStrkInfoDiv')"
+                    />
+                    <% } %>
+                  </div>
+                </div>
+                <div id="strCriteriaInfoDiv_centerdiv">
+                  <p>
+                    Choose the right strike price for your options
+                    strategy.Understand the many different methods for selecting
+                    your desired strike price.
+                  </p>
+                </div>
+                <div id="strCriteriaInfoDiv_bottomdiv" class="mainrow5">
+                  <button onclick="redirectBtn(event, 'overallStratStrkInfoDiv', 'overallsettings')">
+                    Know More
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="collpsDiv"
+            style="cursor: pointer"
+            
+          >
+            <% if (initialParams.theme === 'dark') { %>
+            <img
+              src="<%= initialParams.CDN %>/img/dark-mode/arrow-down-blue-sb.svg"
+              alt=""
+              id="overallStr_Uparrow"
+            />
+            <% } else { %>
+            <img
+              src="<%= initialParams.CDN %>/img/chart-filter-icon.svg"
+              alt=""
+              id="overallStr_Uparrow"
+            />
+            <% } %>
+          </div>
+        </div>
+        <!-- <hr style="margin: 0" /> -->
+        <div class="ovrallStratSettings_divs slide-box" id="mainRow4ID"></div>
+      </div>
+      </div>
+      <!-- run strategy button -->
+      <div class="sub-row4-2" id="sub-row4Id">
+        <div class="mainrow5RunStrategy" id="mainrow5StartStratBtnDiv_BT">
+          <div style="display: flex; justify-content: flex-end; gap: 30px" class="backtesting_footerStartBtnsDiv" id="backtesting-startBtnDivParent">
+            <div
+              class="dateDiv_BT"
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 18px;
+              "
+            >
+            <div class="fromToDivPopup fromDatePopup hidden-d">
+              <span class="fromToDivPopupText">Select date</span>
+              <div class="fromToDivPopup_inputParent">
+                <div class="inputParent_div">
+                  <input class="inputParent_div_inp" type="number" data-startDTE="from" value="01">/
+                  <input class="inputParent_div_inp" type="number" data-startMONTH="from" value="01">/
+                  <input style="width: 36px;" class="inputParent_div_inp" type="number" data-startYEAR="from" value="2021">
+                </div>
+                <% if (initialParams.theme==='dark' ) { %>
+                  <img src="/img/dark-mode/calendar.svg" onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'Start Date')"/>
+                  <% } else { %>
+                    <img src="/img/calenderIcon_BT.svg" onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'Start Date')"/>
+                    <% } %>
+              </div>
+              <button class="fromToDivPopup_btn disabledState_btn fromDivPopupBtn"  onclick="handleDateApplyBtnClick('from', 'fromDatePopup')">Apply</button>
+            </div>
+              <div class="FromDateDiv fromToDivs" style="position: relative;">
+                <span class="fromTitile">From</span>
+                <div
+                  class="dateIconValueDiv fromDatePlaceWrapper"
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                  onclick="handleFromToDateClick('fromDatePopup', 'toDatePopup')"
+                >
+                  <% if (initialParams.theme==='dark' ) { %>
+                        <img src="/img/dark-mode/calendar.svg" />
+                  <% } else { %>
+                        <img src="/img/calenderIcon_BT.svg" />
+                  <% } %>
+                  <!-- <span class="dateValue" id="BS_StartDate">01 Jan 25</span> -->
+                  <input readonly type="text" class="dateValue" id="BS_StartDate" name="BS_StartDate">
+                  <% if (initialParams.theme==='dark' ) { %>
+                        <img class="bs_startDate_ddicon" src="/img/dark-mode/arrow-down.svg" />
+                  <% } else { %>
+                        <img class="bs_startDate_ddicon" src="/img/downarrowBlueBT.svg" />
+                  <% } %>
+                </div>
+              </div>
+              <div class="fromToDivPopup toDatePopup hidden-d" style="margin-left: 217px;">
+                <span class="fromToDivPopupText">Select date</span>
+                <div class="fromToDivPopup_inputParent">
+                  <div class="inputParent_div">
+                    <input class="inputParent_div_inp" type="number" data-toDTE="from" value="01">/
+                    <input class="inputParent_div_inp" type="number" data-toMONTH="from" value="01">/
+                    <input style="width: 36px;" class="inputParent_div_inp" type="number" data-toYEAR="from" value="2021">
+                  </div>
+                  <% if (initialParams.theme==='dark' ) { %>
+                    <img src="/img/dark-mode/calendar.svg" onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'End Date')"/>
+                    <% } else { %>
+                      <img src="/img/calenderIcon_BT.svg" onclick="openMCDatePicker('bactesting-datepicker',event, undefined, 'End Date')"/>
+                      <% } %>
+                </div>
+                <button class="fromToDivPopup_btn disabledState_btn toDivPopupBtn" onclick="handleDateApplyBtnClick('to', 'toDatePopup')">Apply</button>
+              </div>
+              <div class="ToDateDiv fromToDivs">
+                <span class="ToTitile">To</span>
+                <div
+                  class="dateIconValueDiv toDatePlaceWrapper"
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                  onclick="handleFromToDateClick('toDatePopup', 'fromDatePopup')"
+                >
+                  <% if (initialParams.theme==='dark' ) { %>
+                        <img src="/img/dark-mode/calendar.svg" />
+                  <% } else { %>
+                        <img src="/img/calenderIcon_BT.svg" />
+                  <% } %>
+                  <!-- <span class="dateValue" id="BS_EndDate">01 Jan 25</span> -->
+                  <input readonly type="text" class="dateValue" id="BS_EndDate" name="BS_EndDate">
+                  <% if (initialParams.theme==='dark' ) { %>
+                        <img class="bs_endDate_ddicon" src="/img/dark-mode/arrow-down.svg" />
+                  <% } else { %>
+                        <img class="bs_endDate_ddicon" src="/img/downarrowBlueBT.svg" />
+                  <% } %>
+                </div>
+              </div>
+            </div>
+            <button
+              id="startBacktestBtn"
+              class="startBacktestBtnClass"
+              onclick="startbacktestingFun()"
+            >
+              Start Backtesting
+            </button>
+            <button id="startAutoExec" class="startBacktestBtnClass startAutoExec hidden-d onclick="startAutoExecFun(event)">Start Auto Execution   </button>
+          </div>
+        </div>
+       
+      </div>
+      <!-- alert error box -->
+      <div class="BT_alertboxclass hidden-d" id="BT_alertboxId">
+        <img id="BT_alerticon" src="/img/add-trade-alert.svg" />
+        <p class="BT_textmessage" id="alertmessageID">
+          Something went wrong! Please try again
+        </p>
+        <span id="BT_alertmessageBtn">
+          <img id="BT_alertmessage_cuticon" src="/img/close-blue.svg" />
+        </span>
+      </div>
+    <!-- Lazy leg addition overlay -->
+    <div
+      id="lazyleg-overlay-backtest"
+      class="strategy-filter animate__modal-fall hidden-d lazyleg-backtest-strategy"
+    >
+      <div
+        class="strategy-filter-overlay overlay-model"
+        style="width: max-content; padding: 24px"
+      >
+        <p>its me balram kurmi</p>
+      </div>
+    </div>
+  </div>
+
+   <!-- delete confirmation popup -->
+    <div
+      id="delete-confirmation-overlay-backtest"
+      class="strategy-filter animate__modal-fall delete-backtest-strategy hidden-d"
+    >
+      <div
+        class="strategy-filter-overlay overlay-model"
+        style="width: max-content; padding: 24px"
+      >
+        <div class="strategy-filter-header flex-r">
+          <!-- <img id="delete-close-filter" onclick="closeOverlay(deleteAllOverlay)" class="close-filter clickable"  src="/img/cross-darkBlue.svg" alt="Close"> -->
+          <% if (initialParams.theme==='dark' ) { %>
+          <img
+            class="close-filter clickable"
+            onclick="closeOverlay(deleteBacktestAllOverlay)"
+            src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg"
+            alt="Close"
+            id="closeFilterId"
+          />
+          <% } else { %>
+          <img
+            class="close-filter clickable"
+            onclick="closeOverlay(deleteBacktestAllOverlay)"
+            src="<%= initialParams.CDN %>/img/cancel.svg"
+            alt="Close"
+            id="closeFilterId"
+          />
+          <% } %>
+        </div>
+        <div class="strategy-header">
+          <div class="error-overlay-top-section-indicator">
+            <img
+              id="delete-info-symbol-indicator"
+              src="/img/Filled-red.svg"
+              alt="info-icon"
+            />
+          </div>
+          <h4>Delete <span class="start-delete-count"></span> strategies</h4>
+        </div>
+        <% if (initialParams.theme==='dark' ) { %>
+        <div class="strategy-description-dark">
+          This strategy will be permanently deleted from Backtest.
+        </div>
+        <% } else { %>
+        <div class="strategy-description">
+          This strategy will be permanently deleted from Backtest.
+        </div>
+        <% } %>
+
+        <br />
+        <div class="button-container">
+          <button
+            onclick="closeOverlayBacktest(deleteBacktestAllOverlay)"
+            class="cancel cancel-popup-btn"
+            style="width: 51px"
+          >
+            No
+          </button>
+          <button
+            id=""
+            onclick="deleteBackTest()"
+            class="continue confirm-popup-btn"
+            style="width: 130px; height: 44px; padding: 15px 0"
+          >
+            <span>Yes, delete</span>
+            <span id="" class="loading-btn hidden-d"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+</div>

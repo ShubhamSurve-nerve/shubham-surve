@@ -1,0 +1,938 @@
+<div class="option-chain oc-page hidden-d" style="overflow-x: hidden; touch-action: pan-y;">
+
+    <table class="oc-fut-table hidden-d">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Expiry</th>
+                <th>Price</th>
+                <th>Premium</th>
+                <th>OI-Lakh</th>
+            </tr>
+        </thead>
+        <tbody id="fut-tbody">
+            <tr>
+                <td>NIFTY</td>
+                <td>0/td>
+                <td>0.0 (+0.00%)</td>
+                <td>0.00 +0%</td>
+                <td>0.00 0%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Normal -->
+    <table class="oc-table oc-table--normal oc-table--normal-ltp hidden-dd">
+        <tbody>
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td>
+                        <span class="oc-table__val">0.0</span>
+                        <span class="oc-table__percent c-green">0%</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.00</span>
+                        <span class="oc-table__percent c-green">0%</span>
+                    </td>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">0</span>
+                        <span class="oc-table__IV">0.0</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.00</span>
+                        <span class="oc-table__percent c-green">0%</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.00</span>
+                        <span class="oc-table__percent c-green">0%</span>
+                    </td>
+                </tr>
+                <% } %>
+        </tbody>
+
+    </table>
+
+    <table class="oc-table oc-table--normal oc-table--normal-greeks hidden-d" style="touch-action: inherit; transition: margin 300ms;">
+        <tbody>
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.62</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">-0.38</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">-100</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">13</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.0002</span>
+                    </td>
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <!-- Straddle -->
+    <table class="oc-table oc-table--straddle oc-table--straddle-ltp hidden-d">
+        
+
+        <tbody>
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">1349.85</span>
+                        <span class="oc-table__percent c-red">-4%</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">1.1</span>
+                        <span class="oc-table__percent c-green">+6%</span>
+                    </td>
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <table class="oc-table oc-table--straddle oc-table--straddle-greeks hidden-d">
+        <tbody>
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.24</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">-100</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">13</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.0002</span>
+                    </td>
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <!-- Advanced -->
+    <table class="oc-table oc-table--strangle oc-table--strangle-ltp hidden-d">
+        <!-- <thead>
+            <tr class="row-header row-header--2">
+                <th class="oi-th oi-row-advance hidden-d" style="text-align: left; padding-left: 16px;">
+                    <div>OI</div>
+                    <span class="sub-heading">(lakhs)</span>
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                    <span style="width: 19px;height: 8px;background-color: #125578;display: inline-block;border-radius: 5px;">
+                        <% } else { %> 
+                    <span style="width: 19px;height: 8px;background-color: var(--Solid-green-250, #B2F0DA);display: inline-block;border-radius: 5px;">
+
+                        <% } %>
+                    </span>       
+                </th>
+                <th colspan="1" class="ltp-row-advance" style="text-align: left; padding-left: 16px;">
+                    <div>LTP</div>
+                    <div class="hidden-v">temporary</div>
+                </th>
+                <th  class="th--iv">
+                    <div class="strike-container">
+                        <span class="str">
+                            Strike 
+                        </span>
+                        <span>
+                            IV
+                        </span>
+                    </div>
+                </th>
+                <th  class="th--iv">
+                    <div class="strike-container">
+                        <span class="str">
+                            Strike 
+                        </span>
+                        <span>
+                            IV
+                        </span>
+                    </div>
+                </th>
+                <th colspan="1" class="ltp-row-advance" style="text-align: right; padding-right: 16px;">
+                    <div>LTP</div>
+                    <div class="hidden-v">temporary</div>
+                </th>
+                <th class="oi-th oi-row-advance hidden-d" style="text-align: right; padding-right: 16px;">
+                    <div>OI</div>
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                    <span style="width: 19px;height: 8px;background-color: #5f2f34;display: inline-block;border-radius: 5px;">
+                        <% } else { %> 
+                    <span style="width: 19px;height: 8px;background-color: var(--solid-red-250, #F8B1B2);display: inline-block;border-radius: 5px;">
+                        <% } %>
+                    </span>                               
+                    <span class="sub-heading">(lakhs)</span>
+                </th>
+            </tr>
+        </thead> -->
+
+        <tbody>
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td>
+                        <span class="oc-table__val">1349.85</span>
+                        <span class="oc-table__percent c-red">-4%</span>
+                    </td>
+                    <!-- <td>
+                        <span class="oc-table__val">1.1</span>
+                        <span class="oc-table__percent c-green">+6%</span>
+                    </td> -->
+
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+
+                    <td>
+                        <span class="oc-table__val">1349.85</span>
+                        <span class="oc-table__percent c-red">-4%</span>
+                    </td>
+                    <!-- <td>
+                        <span class="oc-table__val">1.1</span>
+                        <span class="oc-table__percent c-green">+6%</span>
+                    </td> -->
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <table class="oc-table oc-table--strangle oc-table--strangle-greeks hidden-d" style="transition: margin 300ms;">
+        <!-- <thead>
+            <tr class="row-header row-header--2">
+                <th>Gamma</th>
+                <th>Vega</th>
+                <th>Theta</th>
+                <th>Delta</th>
+                <th class="th--iv"> 
+                    <div class="strike-container">
+                        <span class="str">
+                            Strike 
+                        </span>
+                        <span>
+                            IV
+                        </span>
+                    </div>
+                </th>
+                <th class="th--iv"> 
+                    <div class="strike-container">
+                        <span class="str">
+                            Strike 
+                        </span>
+                        <span>
+                            IV
+                        </span>
+                    </div>
+                </th>
+                <th>Delta</th>
+                <th>Theta</th>
+                <th>Vega</th>
+                <th>Gamma</th>
+                
+            </tr>
+        </thead> -->
+
+        <tbody class="oc-table__body">
+            <% for (let i=0; i < 0; i++) { %>
+                <tr>
+                    <td class="oc-table__strike-col">
+                        <span class="oc-table__strike">35600</span>
+                        <span class="oc-table__IV">49.1</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.62</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">-0.38</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">-100</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">13</span>
+                    </td>
+                    <td>
+                        <span class="oc-table__val">0.0002</span>
+                    </td>
+                </tr>
+                <% } %>
+        </tbody>
+    </table>
+
+    <div class="oc-table oc-table--strangle oc-table--strangle-greeks hidden-d">
+        
+
+        <!-- <div class="oc-table__body">
+            <div class="oc-table__body--left">
+                <div class="oc-table__scroll oc-table__scroll--left">
+                    <div class="row-header--scroll">
+                        <span>Gamma</span>
+                        <span>Vega</span>
+                        <span>Theta</span>
+                        <span>Delta</span>
+                    </div>
+
+
+                    <% for (let i=0; i < 0; i++) { %>
+                        <div class="row--scroll">
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                        </div>
+                        <% } %>
+                </div>
+            </div>
+
+            <div class="oc-table__body--middle">
+                <div class="row-header--fixed">
+                    <span class="th--iv">IV</span>
+                </div>
+
+                <% for (let i=0; i < 0; i++) { %>
+                    <div class="row--fixed oc-table__strike-col">
+                        <div class="row--fixed__block">
+                            <span class="row--fixed__strike">36100</span>
+                            <span class="row--fixed__percent">48.6</span>
+                        </div>
+                        <div class="row--fixed__block">
+                            <span class="row--fixed__strike">36100</span>
+                            <span class="row--fixed__percent">48.1</span>
+                        </div>
+                    </div>
+                    <% } %>
+            </div>
+
+            <div class="oc-table__body--right">
+                <div class="oc-table__scroll oc-table__scroll--right">
+                    <div class="row-header--scroll">
+                        <span>Delta</span>
+                        <span>Theta</span>
+                        <span>Vega</span>
+                        <span>Gamma</span>
+                    </div>
+
+                    <% for (let i=0; i < 0; i++) { %>
+                        <div class="row--scroll">
+                            <span>153</span>
+                            <span>153</span>
+                            <span>153</span>
+                            <span>153</span>
+                        </div>
+                        <% } %>
+                </div>
+            </div>
+        </div> -->
+
+        <div class="table-sg oc-table oc-table--strangle--test oc-table--strangle-greeks">
+            <div class="oc-table__body">
+                <div class="oc-table__body--left">
+                    <div class="oc-table__scroll oc-table__scroll--left">
+                        <div class="row--scroll oc-row-mid">
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="oc-table__body--middle">
+                    <div class="row--fixed oc-table__strike-col oc-row-midd">
+                        <div class="row--fixed__block oc-row-mid">
+                            <span class="row--fixed__strike">00000</span>
+                            <span class="row--fixed__percent">00.0</span>
+                        </div>
+                        <div class="row--fixed__block oc-row-mid">
+                            <span class="row--fixed__strike">00000</span>
+                            <span class="row--fixed__percent">00.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="oc-table__body--right">
+                    <div class="oc-table__scroll oc-table__scroll--right">
+                        <div class="row--scroll oc-row-mid">
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="buy-sell-overlay hidden-d">
+        <div class="buy-sell-model">
+            <div class="buy-sell-model__header">
+                <div class="hl1">
+                    <h2 class="buysell-symbol">NIFTY</h2>
+                    <span class="buysell-strike-option">35500 PUT</span>
+                    <span class="buysell-date">03 MAR</span>
+                    <img class="buysell-model-close" src="/img/modal-close.svg" alt="Close">
+                </div>
+                <div class="hl2">
+                    <div>
+                        LTP: <span class="buysell-ltp">356.40</span> <span class="buysell-perchg">(29%)</span>
+                    </div>
+                    <div class="hidden-d">
+                        OI-lakh: <span class="buysell-oi">1.8</span> <span class="buysell-oichg">(-12%)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="buy-sell-model-scroll-body">
+                <div class="buy-sell-model__body"></div>
+                <div class="buy-sell-model__marketdepth hidden-d">
+                    <div class="marketdepth-toggle">
+                        <h2>Market depth</h2>
+                        <img class="marketdepth-toggle__dropdown" src="/img/md-dropdown.svg" alt="Expand">
+                    </div>
+                    <div class="marketdepth-body hidden-d">
+                        <div class="trade-market-depth__topfive">
+                            <div class="trade-market-depth__topfive-buyers">
+                                <h3>Buyers</h3>
+                                <table>
+                                    <thead>
+                                        <th>Orders</th>
+                                        <th>QTY</th>
+                                        <th>Price</th>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <center>
+                                <div class="divider"></div>
+                            </center>
+                            <div class="trade-market-depth__topfive-sellers">
+                                <h3>Sellers</h3>
+                                <table>
+                                    <thead>
+                                        <th>Price</th>
+                                        <th>QTY</th>
+                                        <th>Orders</th>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>0.00</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0.00</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0.00</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0.00</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr>
+                                            <td>0.00</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="trade-market-depth__details">
+                            <tbody>
+                                <tr class="total-qty-tr">
+                                    <td>Total QTY</td>
+                                    <td>0</td>
+                                    <td></td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="buysell-percentage">
+                            <span class="buysell-percentage-buy">78.55%</span>
+                            <span class="buysell-percentage-sell">21.45%</span>
+                        </div>
+
+                        <table class="trade-market-depth__details">
+                            <tbody>
+                                <tr class="odd-bg">
+                                    <td>High</td>
+                                    <td>0</td>
+                                    <td>Low</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>Open</td>
+                                    <td>0</td>
+                                    <td>Prev. Close</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr class="odd-bg">
+                                    <td>Volume</td>
+                                    <td>0</td>
+                                    <td>Avg. Price</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>VWAP</td>
+                                    <td>0</td>
+                                    <td>TWAP</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="trades-added--modal-overlay hidden-d">
+        <div class="trades-added__modal">
+            <div class="trades-added__header">
+                <span>Strategy legs (0)</span>
+                <span>Qty</span>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- parth -->
+    <div class="trades-added--alert mediascr hidden-d" style="opacity: 0;">
+        <img src="/img/error-circle.svg" alt="Warning">
+        <h3>You can only add upto <%= legsAddedLimit %> legs in your strategy</h3>
+    </div>
+
+    <!-- 24-11-2022 prajakta -->
+    <!-- 4-trade-alert -->
+    <!-- <div class="add-trade-alert hidden-d">
+        <% if (initialParams.theme === 'dark') { %> 
+            <img src="<%= initialParams.CDN %>/img/dark-mode/add-trade-alert.svg" alt="">
+        <% } else { %> 
+            <img src="<%= initialParams.CDN %>/img/add-trade-alert.svg" alt="">
+        <% } %> 
+        <p>You can add upto 4 legs only</p>
+        <% if (initialParams.theme === 'dark') { %> 
+            <img id="add-trade-alert-close" src="<%= initialParams.CDN %>/img/dark-mode/add-trade-alert-close.svg" alt="">
+        <% } else { %> 
+            <img id="add-trade-alert-close" src="<%= initialParams.CDN %>/img/add-trade-alert-close.svg" alt="">
+        <% } %> 
+    </div> -->
+
+
+    <!-- <div class="add-trade add-trade--normal hidden-d">
+        <div class="add-trade__left">
+            <div class="add-trade__row">
+                <label class="add-trade__label">
+                    <input type="radio" name="normal-call" value="buy">
+                    <span class="add-trade__buy">Buy <img src="img/sell-check.svg" alt=""></span>
+                </label>
+                <label class="add-trade__label">
+                    <input type="radio" name="normal-call" value="sell" checked>
+                    <span class="add-trade__sell">Sell <img src="img/sell-check.svg" alt=""></span>
+                </label>
+            </div>
+            <div class="add-trade__row">
+                <input class="add-trade__lots" id="popup-normal-lots-call" type="number" placeholder="Lots">
+                <span class="add-trade__lots-multiplier">X 25</span>
+            </div>
+        </div>
+
+        <div class="add-trade__right">
+            <div class="add-trade__row">
+                <label class="add-trade__label">
+                    <input type="radio" name="normal-put" value="buy" checked>
+                    <span class="add-trade__buy">Buy <img src="img/sell-check.svg" alt=""></span>
+                </label>
+                <label class="add-trade__label">
+                    <input type="radio" name="normal-put" value="sell">
+                    <span class="add-trade__sell">Sell <img src="img/sell-check.svg" alt=""></span>
+                </label>
+            </div>
+            <div class="add-trade__row">
+                <input class="add-trade__lots" id="popup-normal-lots-put" type="number" placeholder="Lots">
+                <span class="add-trade__lots-multiplier">X 25</span>
+            </div>
+        </div>
+
+    </div> -->
+
+    <!-- <div class="add-trade add-trade--straddle hidden-d">
+        <div class="add-trade__left">
+            <div class="add-trade__row">
+                <label class="add-trade__label">
+                    <input type="radio" name="straddle-call-put" value="buy" checked>
+                    <span class="add-trade__buy">Buy <img src="img/sell-check.svg" alt=""></span>
+                </label>
+                <label class="add-trade__label">
+                    <input type="radio" name="straddle-call-put" value="sell">
+                    <span class="add-trade__sell">Sell <img src="img/sell-check.svg" alt=""></span>
+                </label>
+            </div>
+            <div class="add-trade__row">
+                <input class="add-trade__lots" id="popup-straddle-lots" type="number" placeholder="Lots">
+                <span class="add-trade__lots-multiplier">X 25</span>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="symbol-info-overlay hidden-d">
+        <div class="symbol-info">
+            <% if (initialParams.theme==='dark' ) { %>
+                <img class="modal-close" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="Close">
+                <% } else { %>
+                    <img class="modal-close" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close">
+                    <% } %>
+                        <div class="symbol-info__header" style="padding: 1.8rem 0">
+                            <div class="symbol-info__header-data" style="display: flex; align-items: center;">
+                                <h1 class="symbol-info__header-title" id="symbol-info-title-name">-</h1>
+                                <div class="symbol-info__header-price">
+                                    <span id="0-info-ltp" class="symbol-info__header-ltp"
+                                        id="0-symbol-info-live-ltp">0.00</span>
+                                    <span class="symbol-info__header-point-change c-green"
+                                        id="0-symbol-info-live-point-change">0.00</span>
+                                    <span id="0-info-percentchange" class="symbol-info__header-change c-green"
+                                        id="0-symbol-info-live-change">(0.00%)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="symbol-info__section-2">
+                            <div class="symbol-info__row">
+                                <% if (initialParams.theme === "dark") { %>
+                                    <span class="expiry" style="font-weight:500">Expiry</span>
+                                    <% } else {%>
+                                        <span class="expiry" style="color: rgba(43, 49, 51, 0.88); font-weight:500">Expiry</span>    
+                                    <% }%>
+                                
+                                <div class="symbol-info__date">
+                                    <div class="symbol-info__date-options flex">
+                                        <span class="expiry_date"></span>
+                                        <% if (initialParams.theme==='dark' ) { %>
+                                            <img src="<%= initialParams.CDN %>/img/dark-mode/arrow-down.svg" alt="Close">
+                                            <% } else { %>
+                                                <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" alt="Close">
+                                                <% } %>
+                                    </div>
+                                    <div class="symbol-info__date-dropdown hidden-d">
+                                        <!-- <span class="" id="">10 MAR 2022</span>
+                                <span class="" id="">17 MAR 2022</span>
+                                <span class="" id="">31 MAR 2022</span>
+                                <span class="" id="">28 APR 2022</span>
+                                <span class="" id="">26 MAY 2022</span> -->
+                                    </div>
+                                </div>
+    
+                            </div>
+                        </div>
+                        <div style="padding: 0px;" class="symbol-info__section-3">
+                            <div class="symbol-info__row">
+                                <span id="symbol-info-fut-label">Future Price</span>
+                                <span id="symbol-info-fut-price" data-value="">0.00</span>
+                            </div>
+                            <div class="symbol-info__row">
+                                <span>ATM strike</span>
+                                <span id="symbol-info-atm-strike" data-value="">0</span>
+                            </div>
+                            <div class="symbol-info__row">
+                                <span>ATM IV</span>
+                                <span id="symbol-info-atm-iv" data-value="">0.0 <span class="c-green">(0.0)</span></span>
+                            </div>
+                            <div class="symbol-info__row">
+                                <span>IVP</span>
+                                <span id="symbol-info-ivp" data-value="">-</span>
+                            </div>
+                            <div class="symbol-info__row">
+                                <span>PCR</span>
+                                <span class="flex" style="gap: 4px; height: 20px;">
+                                    <span class="symbol-info__col-bear" id="symbol-info-pcr" data-value=""> 0.00 </span>
+                                    <img id="pcr-bull" src="<%= initialParams.CDN %>/img/bull.svg" alt="Bull" class="pcr-img">
+                                    <img id="pcr-bear" src="<%= initialParams.CDN %>/img/bear.svg" alt="Bear" class="pcr-img">
+                                </span>
+                            </div>
+                            <div class="symbol-info__row" id="symbol-info-max-pain-row" >
+                                <span>Max pain</span>
+                                <span id="symbol-info-max-pain" data-value="">0</span>
+                            </div>
+                            <!-- <a class="symbol-info__row" target="_blank" href="http://app-link.kotaksecurities.com/funds">
+                                <span>Max pain</span>
+                                <span id="symbol-info-max-pain" data-value="">0</span>
+                            </a> -->
+                        </div>
+        </div>
+    </div>
+
+
+    <div class="settings-overlay hidden-d">
+        <div class="settings">
+            <div class="settings__header">
+                <h3>Settings</h3>
+                <% if (initialParams.theme==='dark' ) { %>
+                    <img id="close-settings" src="<%= initialParams.CDN %>/img/dark-mode/modal-close.svg" alt="Close">
+                    <% } else { %>
+                        <img id="close-settings" src="<%= initialParams.CDN %>/img/modal-close.svg" alt="Close">
+                        <% } %>
+            </div>
+            <div class="settings__body">
+                <!-- <div class="settings__row hidden-d">
+                    <span class="settings__title">Show all strikes</span>
+                    <label class="settings__switch">
+                        <input type="checkbox" id="oc-settings-all-strikes">
+                        <span class="settings__slider"></span>
+                    </label>
+                </div> -->
+
+                <div class="settings__row">
+                    <span class="settings__title">Show OI Bars</span>
+                    <label class="settings__switch">
+                        <input type="checkbox" id="oc-settings-oi-bars" checked>
+                        <span class="settings__slider"></span>
+                    </label>
+                </div>
+
+                <!-- <div class="settings__row">
+                    <span class="settings__title">Multiply by lot size</span>
+                    <label class="settings__switch">
+                        <input type="checkbox" id="oc-settings-lot-multiplier">
+                        <span class="settings__slider"></span>
+                    </label>
+                </div> -->
+
+                <div class="settings__row">
+                    <span class="settings__title">No. of strikes above ATM</span>
+                    <div>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-above-atm" value="10" >
+                            <span>10</span>
+                        </label>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-above-atm" value="20" checked>
+                            <span>20</span>
+                        </label>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-above-atm" value="30">
+                            <span>30</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings__row">
+                    <span class="settings__title">No. of strikes below ATM</span>
+                    <div>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-below-atm" value="10" >
+                            <span>10</span>
+                        </label>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-below-atm" value="20">
+                            <span>20</span>
+                        </label>
+                        <label class="settings__label">
+                            <input type="radio" name="strikes-below-atm" value="30" checked>
+                            <span>30</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="filter-overlay hidden-d">
+        <div class="mobileFilter">
+            <div class="mobileFilter__header flex-r">
+                <% if (initialParams.theme==='dark' ) { %>
+                    <img id="close-filter" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="Close" class="clickable">
+                    <% } else { %>
+                        <img id="close-filter" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close" class="clickable">
+                        <% } %>
+            </div>
+            <div class="mobileFilter__body">
+                <div class="settings__row filter-cont hidden-d">
+                    <span class="settings__title mobileFilter__optTitle">Show all strikes</span>
+                    <label class="settings__switch">
+                        <input type="checkbox" id="oc-settings-all-strikes" checked>
+                        <span class="settings__slider"></span>
+                    </label>
+                </div>
+              <!--  <div class="settings__row filter-cont hidden-d" style="height: 40px; margin-top: 4px;">
+                    <span class="settings__title mobileFilter__optTitle">Multiply by lot size</span>
+                    <label class="settings__switch">
+                        <input type="checkbox" id="oc-settings-lot-multiplier">
+                        <span class="settings__slider"></span>
+                    </label>
+                </div>-->
+                <div class="flex settings__row">
+                    <span class="mobileFilter__optTitle settings__switch_txt">Per lot</span>
+                    <label class="settings__switch per_lot">
+                        <input type="checkbox" id="oc-settings-lot-multiplier">
+                        <span class="settings__slider"></span>
+                    </label>
+                </div>    
+                <div class="advancedOptionHeader flex-sb">
+                    <span class="mobileFilter__advTitle">Advanced options</span>
+                    <span id="aoToggle" class="mobileFilter__clear hidden-v">Clear</span>
+                </div>
+                <div class="advancedOptionToggle">
+                    <div class="advancedOptionToggleContainer " id="oc-advancedOptionToggle-container">
+                        <span class="toggle--1 toggleSelected">Normal</span>
+                        <span class="toggle--2">Advanced</span>
+                        <span class="toggle--3">Straddle</span>
+                    </div>
+                </div>
+                <div class="optionChainHeader flex-sb hidden-d">
+                    <span class="mobileFilter__optTitle">Option chain</span>
+                    <span id="ocToggle" class="mobileFilter__clear clrdisable">Clear</span>
+                </div>
+                <div class="optionChainToggle hidden-d">
+                    <div class="optionChainToggleContainer ">
+                        <span class="toggle--1 toggleSelected">LTP</span>
+                        <span class="toggle--2">OI</span>
+                        <span class="toggle--3">Greeks</span>
+                    </div>
+                </div>
+                <div class=" flex-co" style="padding: 12px 0; gap: 12px;">
+                    <span class="settings__title mobileFilter__optTitle">ATM is based on</span>
+                    <div class="advancedOptionToggle atm-options flex-l">
+                      <label class="settings__label">
+                        <input type="radio" name="pa-atm-based-on" value="spot" checked />
+                        <span style="border-radius: 12px;">Spot</span>
+                      </label>
+                      <label class="settings__label">
+                        <input type="radio" name="pa-atm-based-on" value="synthetic-future" />
+                        <span style="border-radius: 12px;">Synthetic Future</span>
+                      </label>
+                    </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-filter__date-dropdown-overlay hidden-d animate__modal-fall" onclick="closeTableDateDropdown()">
+        <div class="table-filter__date-dropdown_animation">
+            <div class="table-filter__date-dropdown_close flex-r">
+                <!-- <img class="table-filter__date-dropdown_close-img" <% if (initialParams.theme==='dark' ) { %>
+                src="/img/dark-mode/modal-close.svg"
+                <% } else { %>
+                    src="/img/modal-close.svg"
+                    <% } %>
+                        alt=""> -->
+
+                        <% if (initialParams.theme==='dark' ) { %>
+                            <img class="table-filter__date-dropdown_close-img" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="Close" class="clickable">
+                            <% } else { %>
+                                <img class="table-filter__date-dropdown_close-img" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close" class="clickable">
+                                <% } %>
+            </div>
+            <div class="table-filter__date-dropdown_header flex-l">
+                <span>Choose expiry date</span>
+            </div>
+            <div class="table-filter__date-dropdown">
+                <div class="flex-sb ">
+                    <span>18 JAN 2024</span>
+                    <img class="" src="/img/round-checkbox.svg" alt="">
+                    <img class="hidden-d" src="/img/round-checkbox-green.svg" alt="">
+                </div>
+                <div class="flex-sb ">
+                    <span>18 JAN 2024</span>
+                    <img class="" src="/img/round-checkbox.svg" alt="">
+                    <img class="hidden-d" src="/img/round-checkbox-green.svg" alt="">
+                </div>
+                <div class="flex-sb ">
+                    <span>18 JAN 2024</span>
+                    <img class="" src="/img/round-checkbox.svg" alt="">
+                    <img class="hidden-d" src="/img/round-checkbox-green.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="table-filter__date-dropdown hidden-d" >
+    </div> -->
+
+    <div class="load hidden-d" id="oc-load"></div>
+</div>
+
+<div class="trades-added--bar hidden-d" id="draggableBottomLegsOverlay" style="height: 56px;position: sticky;">
+    <div class="trades-added__drag flex hidden-d" id="drag-handle">
+        <img class="hidden-d" style="cursor: pointer;" src="/img/drag-icon.svg" alt="">
+    </div>
+    <div class="trades-added__left flex-sb hidden-d">
+        <span>Number of legs</span>
+        <span><span class="added-legs">0</span><span>/<%= legsAddedLimit %> added</span></span>
+        <!-- <% if (initialParams.theme === 'dark') { %> 
+            <img src="<%= initialParams.CDN %>/img/dark-mode/chevron-up.svg" alt="" id="oc-trades-added" class="dropdown-arrow">
+        <% } else { %> 
+            <img src="<%= initialParams.CDN %>/img/chevron-up.svg" alt="" id="oc-trades-added" class="dropdown-arrow">
+        <% } %>  -->
+    </div>
+    <div class="trades-added--container">
+        <div class="trades-added__popUp">
+            <!-- <button class="trades-added__btn trades-added__btn--analyze flex hidden-d">
+                <% if (initialParams.theme === 'dark') { %>
+                <img src="/img/dark-mode/step-up-blue-arrow.svg"  alt="inc">
+                <% } else { %> 
+                <img src="/img/step-up-blue-arrow.svg"  alt="inc">
+                <% }%>
+                Analyze
+            </button>
+            <button class="trades-added__btn trades-added__btn--trade hidden-d">Continue</button> -->
+            <button onclick="mobileclearAllLegsButton(this,event);" style="visibility: visible !important;"  class="mobile-add-legs-con mobile-add-legs-popup-con tertiary-cta">Clear all</button>
+            <button class="trades-added__btn trades-added__btn--add trades-added__btn--disabled feedback-btn-animation" onclick="feedbackAnimation(event)">Add leg</button>
+        </div>
+    </div>
+</div>

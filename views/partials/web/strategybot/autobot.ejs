@@ -1,0 +1,126 @@
+ <div class="backtest-autobot hidden-d" id="backtestautobot">
+   <div class="autobot_wrapper">
+    <!-- header -->
+      <div class="header_autobot">
+        <div class="header_leftSideContent">
+          <img src="/img/<%= initialParams.theme == 'dark'? 'dark-mode/':'' %>arrow.svg" style="cursor: pointer; height: 18px; width: 18px;" id="backArrow_autobot" onclick="handleBackArrowClick_autobot()">
+          <div class="leftSideContent_stockDetailDiv">
+            <div class="stockDetailDiv_upper">
+              <span id="stockName_autobot">Banknifty Straddle</span>
+              <% if(initialParams.theme === 'dark') { %>
+              <img class="clickable" onclick="openRenameStrategy(event)" src="/img/dark-mode/ouline_BT.svg" id="EditPancil_autobot" style="height: 20px; width: 20px;">
+              <% } else { %>
+              <img class="clickable" onclick="openRenameStrategy(event)" src="/img/ouline_BT.svg" id="EditPancil_autobot" style="height: 20px; width: 20px;">
+              <% } %>
+
+              <span id="staus_autobot" class="status_autobotclass">ACTIVE</span>
+              <div class="stockDetailDiv_lower">
+                <span class="grey-dot">
+                  <div></div>
+                </span>
+                <span class="stockDetailDiv_lower_title" id="stockDetailDiv_lower_titleID" style="margin: 0 12px;">Banknifty</span>
+                <div class="autobot-spot-details">
+                  
+                  <span class="lower_titleSpan1" id="lower_titleSpanLTP">0</span>
+                  <span class="lower_titleSpan2" id="lower_titleSpanPTchg">0</span>
+                  <span class="lower_titleSpan2" id="lower_titleSpanLTPCng">(0.00%)</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          <div class="header_centerContent" style="position: relative;">
+            <span class="grey-dot" style="margin-right: 12px;">
+              <div></div>
+            </span>
+            <div class="selected-autobot-pnl clickable flex-sb" onclick="togglePnlDropdown()">
+              <div id="selected_pnl_elem">
+                <div class="centerContent flex-sb">
+                  <span class="centerContent_title">Total P&L</span>
+                  <span class="centerContent_value centerContent_value_positive" id="centerConent_PnLValue">0.0</span>
+                </div>
+              </div>
+          
+              <% if (initialParams.theme==='dark' ) { %>
+                <img src="<%= initialParams.CDN %>/img/dark-mode/arrow-down.svg" alt="" class="dropdown-arrow" id="pnl_dropdown_icon" />
+                <% } else { %>
+                  <img src="<%= initialParams.CDN %>/img/arrow-down-blue-sb.svg" alt="" class="dropdown-arrow" id="pnl_dropdown_icon" />
+                  <% } %>
+            </div>
+          
+          
+            <div id="pnl_dropdown_container" class="hidden-d" onclick="selectAutobotPnl(event)">
+              <div id="pnl_dropdown" class="dropdown-box">
+                <div class="centerContent flex-sb">
+                  <span class="centerContent_title">Unrealised</span>
+                  <span class="centerContent_value centerContent_value_positive" id="centerConent_UnrealisedValue">0.0</span>
+                </div>
+                <div class="hr"></div>
+                <div class="centerContent flex-sb">
+                  <span class="centerContent_title">Realised</span>
+                  <span class="centerContent_value centerContent_value_positive" id="centerConent_realisedValue">0.0</span>
+                </div>
+                <div class="hr"></div>
+                <div class="centerContent flex-sb">
+                  <span class="centerContent_title" style="white-space: nowrap;">Margin Blocked</span>
+                  <span class="centerContent_value centerContent_value_positive" id="centerConent_marginBlocked">0.0</span>
+                </div>
+              </div>
+            </div>
+          
+          
+          
+          </div>
+          <div class="flex strategy-details-cont" style="gap: 10px;" onclick="OpenStrategyDetail_autobot()" >
+            <span class="grey-dot">
+              <div></div>
+            </span>
+            <div>View Strategy details</div>
+          </div>
+          <div class="flex strategy-details-cont hidden-d" style="gap: 10px;" >
+            <img class="autobot-info-icon" src="/img/infoIconBlue_BT.svg">
+            <div>This is view only information</div>
+          </div>
+        </div>
+        
+        <div class="flex" style="gap: 32px;">
+          <img class="autobot_copyShareDeleteCTA" onclick="duplicateAutobotStrategy()" id="copyBtn_autobot" src="/img/<%= initialParams.theme === 'dark'? 'dark-mode/':'' %>copyBacktest.svg" >
+          <img class="autobot_copyShareDeleteCTA" src="/img/<%= initialParams.theme === 'dark'? 'dark-mode/':'' %>share-blue.svg">
+          <img class="autobot_copyShareDeleteCTA clickable" style="height: 24px;" onclick="deleteAutoBotStrategy(event)" src="/img/<%= initialParams.theme === 'dark'? 'dark-mode/':'' %>action-delete.svg">
+        </div>
+      </div>
+    <!-- legs, strategy detail, Orders -->
+      <div class="autobot-options">
+        <div class="options_leftsideDiv_parent">
+          <div class="options_leftsideDiv">
+              <div class="leftsideDiv_content activeDiv"><span class="content_title active">Positions</span></div>
+              <!-- <div class="leftsideDiv_content"><span class="content_title">Strategy Details</span></div> -->
+              <div class="leftsideDiv_content"><span class="content_title">Orders</span></div>
+          </div>
+          <div class="active-bar_autobot bg-blue" style="transform: translateX(0%);"></div>
+        </div>
+        
+      </div>
+    <!-- tabluar data  -->
+     <div class="autobot-tabularParent">
+      <div class="autobot-tabularData" id="autobotTableID"></div>
+      <div class="autobot-tabularDataStratDetail hidden-d" id="autobotTableIDStraitDetails"></div>
+      <div class="autobot-tabularData hidden-d" id="autobotTableIDOrders"></div>
+      <div class="autobot-manage-footer flex-r" id="autobote_footerID">
+        <div class="autobot_btnsCancleSave hidden-d" id="autobot_btnsCancleSaveID">
+          <button class="saveCancleBtns cancleBtn-autobotStratForm" onclick="canleFunAutobotBtn_FromStratDetail()">Cancel</button>
+          <button class="saveCancleBtns saveBtn-autobotStratForm saveDisableState" id="ifSomeValueChanged" style="" disabled="true" onclick="saveEditStrateAutobot()">Save</button>
+        </div>
+
+        <div class="strategy-action-cta-cont flex" style="gap: 24px;">
+          <button class="autobot-pause-all-btn hidden-d feedback-btn-animation autobot-footer-cta" onclick="feedbackAnimation(event); openPauseAllOverlay(event)">Pause</button>
+          <button class="autobot-start-all-btn hidden-d feedback-btn-animation autobot-footer-cta" onclick="feedbackAnimation(event); validateStartStrat(event)" style="padding: 8px 16px;">Start</button>
+          <button class="autobot-square-off-all-btn feedback-btn-animation autobot-footer-cta" onclick="feedbackAnimation(event); openSquareOffAll(event)" style="background: rgb(180, 195, 203); color: rgba(43, 49, 51, 0.6); cursor: auto;">Square off strategy</button>
+          <button class="autobot-restart-all-btn hidden-d feedback-btn-animation autobot-footer-cta" onclick="feedbackAnimation(event); duplicateAutobotStrategy()">Restart</button>
+        </div>
+      </div>
+     </div>
+     
+  </div>
+   </div>
+  

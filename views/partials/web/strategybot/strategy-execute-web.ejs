@@ -1,0 +1,978 @@
+<div>
+<div class="right strategy-execute hidden-d" style="margin-top: 8px;">
+    <div class="active-saved-div hidden-d">
+      <div class="strategy-execution-toggle flex-sb">
+        <div  id="execution-container" class="execution-toggle-button execution-container active">
+          <span class="label">
+            <div class="execution-tab">Execution</div>
+          </span>
+        </div>
+        <div class="execution-toggle-button repair-container">
+          <span class="label">
+            <div class="repair-tab highlight">Repair</div>
+          </span>
+        </div>
+        <div class="execution-toggle-button order-container">
+          <span class="label">
+            <div class="order-tab highlight">Order</div>
+          </span>
+        </div>
+        <div class="execution-toggle-button hidden-d">
+          <span class="label">
+            <div class="empty-tab highlight"></div>
+          </span>
+        </div>
+      </div>
+      <div class="execution-active-bar bg-blue"></div>
+    </div>
+
+    <div class="execution-page strategyExecute executionPage" style="align-items: center; justify-content: center;">
+      <div class="entry-container flex-co">
+        <div style="display: flex;align-items: center;gap: 4px;">
+          <span class="entry-name-label">Entry</span>
+          <% if (initialParams.theme === 'dark') { %>
+          <img onclick="openStrategyInfoPopup(1,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 17px; width: 17px;cursor: pointer;">
+          <% } else { %>
+          <img onclick="openStrategyInfoPopup(1,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 17px; width: 17px;cursor: pointer;">
+          <% } %>
+        </div>
+        <!-- <div class="entry-name-label">Entry <span onclick="openStrategyInfoPopup(2,event)" id="entry-info-popup" style="border: 1px solid #000; border-radius: 100%; font-size: 1.2rem; padding: 0.1rem 0.7rem; cursor: pointer;">!</span></div> -->
+        <div class="price-time-toggle-container toggle-container hidden-d" id="price-time-toggle-container">
+          <div class="toggle-selector">Price based</div>
+          <div class="toggle toggle--1">Price based</div>
+          <div class="toggle toggle--2">Time based</div>
+          <!-- <div class="toggle toggle--3" id="se-underlying-radio-btn">Underlying</div> -->
+        </div>
+
+        <div class="price-time-radio-con ">
+          <label>
+            <input type="radio" class="radio-btn-active" id="se-price-radio-btn" name="se-price-time-radio-btns" onclick="handlePriceTimeRadioBtns('price',event)" checked>
+            Price based
+          </label>
+          <label>
+              <input type="radio" id="se-time-radio-btn" name="se-price-time-radio-btns" onclick="handlePriceTimeRadioBtns('time',event)">
+              Time based
+          </label>
+          <label style="width: max-content;">
+              <input type="radio" id="se-underlying-radio-btn" name="se-price-time-radio-btns" onclick="handlePriceTimeRadioBtns('underlying',event)">
+              Underlying
+          </label>
+        </div>
+    
+        <!-- vinodkumar 09/07/2023 -->
+        <div class="price-based" id="price-based" style="display: grid;gap: 12px;">
+          <div class="price-ltp-edit-con price-ltp-container ltp-container">
+            
+            <label class="mpp-container_row-2 flex-l input values input-border">
+              <!-- <div class="w-100" style="text-align: center;">4</div> -->
+              <input oninput="handleTickSizeError(event)" onfocus="eamCheckBox.checked=false;handleEAMcheckbox(eamCheckBox,entryPriceInput);inputScrollCenter(this)" onclick="eamCheckBox.checked=false;handleEAMcheckbox(eamCheckBox,entryPriceInput)" type="text" placeholder="Enter strategy price" id="ltp-input" value="Market" class="w-100 input" onkeypress="return /[-0.0-9.9]/i.test(event.key)" step="any" onkeydown="handleArrowKeys(event)" onchange="handleEAMcheckbox(eamCheckBox,entryPriceInput,'change')"  autocomplete="off">
+              <!-- <span class="c-blue flex mpp-percent">
+                <span>LTP:</span>&nbsp;
+                <span> 240.00</span>
+              </span> -->
+              <% if (initialParams.theme === 'dark') { %>
+              <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+              <% } else { %>
+              <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+              <% } %>
+            </label>
+            <p class="mpp-alert">Please enter a valid entry price.</p>
+            <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p>
+          </div>
+          <div style="display: flex;align-items: center;width: 45%;">
+            <label class="trade-container__checkbox eam-checkbox">
+              <input id="eam-checkbox-input" class="trade-positions-checkbox" type="checkbox" checked>
+              <span></span>
+            </label>
+            <div class="execute-netp">
+              <span>Market</span>
+              <div class="strategy-ltp-container">
+                <span>Strategy LTP: <span class="strat-LTP">0.00</span></span> 
+                <span> <% if (initialParams.theme==='dark' ) { %>
+                  <img class = "stratltp-info-icon" onclick="stratLTPInfoRender(event)" src="<%= initialParams.CDN %>/img/dark-mode/info-blue-transparent.svg" alt="inc" />
+                  <% } else { %>
+                    <img class = "stratltp-info-icon" onclick="stratLTPInfoRender(event)" src="<%= initialParams.CDN %>/img/info-skyblue.svg" alt="inc" />
+                  <% } %>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div id="se-mpp-protection-note" class="mpp-protection-note" data-mpp-floor="<%= initialParams.mppPriceFloor %>">
+            <span class="mpp-protection-copy" style="font-size: 12.5px;">Orders protected by <strong><span class="mpp-protection-value"></span>%</strong> MPP or min <strong>₹0.50</strong></span>
+            <button type="button" class="mpp-protection-edit" style="font-weight: 600; font-size: 14px;" onclick="editMppSetting()">Edit</button>
+          </div>
+        </div>
+        <!-- <div class="price-based">
+                    <div class="entry-container_section-bottom flex-co">
+                        <p id="eam-label">Strategy will auto execute at the set price</p>
+                        <input class="set-price-container w-100" value="456.98"/>
+                        <div class="flex-sb eam-container">
+                            <div class="flex">
+                                <label class="trade-container__checkbox eam-checkbox">
+                                    <input id="eam-checkbox-input" class="trade-positions-checkbox" type="checkbox" checked >
+                                    <span ></span>                                            
+                                </label>
+                                <span>Execute at market</span>
+                            </div>
+                            
+                            <div class="ltp-container">
+                                <span>LTP:</span>
+                                <span>456.98</span>
+                            </div>
+                        </div>
+                    </div> 
+                </div> -->
+        <div class="time-based hidden-d" id="time-based">
+          <div class="date-time-container">
+            <div class="container flex-co">
+              <div style="gap: 28px;">
+                <div id="se-entry-datepicker" style="width: 50%;">
+                  <span class="heading hidden-d">Date</span>
+                  <div class="section--4__field--single" id="se-entry-date-container" onclick="openMCDatePicker('entry-date-picker',event)">
+                    <div class="section--4__field-input section--4__field-input--date">
+                      <% if (initialParams.theme === 'dark') { %>
+                      <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDateMinus()" id="se-target-date-field-minus" style="transform: rotate(-180deg); transform-origin: center; cursor: pointer;" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="minus">
+                      <% } else { %>
+                      <img class="hidden-d" hspace="10" vspace="10" style="cursor: pointer;" onclick="tradeExitDateMinus()" id="se-target-date-field-minus" src="<%= initialParams.CDN %>/img/chevron-left.svg" alt="minus">
+                      <% } %>
+                      <!-- <div class="section--4__field-input--date__store"  id="se-exit-date-time-picker" onclick="openMCDatePicker('exit-date-picker')"> -->
+                        <div class="section--4__field-input--date__store"  id="se-exit-date-time-picker" >
+                        <div>
+                          <% if (initialParams.theme==='dark' ) { %>
+                          <img src="<%= initialParams.CDN %>/img/dark-mode/calendar.svg" alt="Calendar" />
+                          <% } else { %>
+                          <img src="<%= initialParams.CDN %>/img/calender-icon-light-small.svg" alt="Calendar" />
+                          <% } %>
+                          <span id="se-entry-date-day">Today</span>
+                        </div>
+                        <!-- <span id="se-exit-date-time"></span> -->
+                        <!-- <span class="" id="target-date-field-timestamp">-</span> -->
+                      </div>
+                      <% if (initialParams.theme === 'dark') { %>
+                      <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDatePlus()" style="cursor: pointer;" id="se-target-date-field-plus" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="plus">
+                      <% } else { %>
+                      <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDatePlus()" style="cursor: pointer;" id="se-target-date-field-plus" src="<%= initialParams.CDN %>/img/chevron-right.svg" alt="plus">
+                      <% } %>
+                      <input id="se-exit-date" type="date" value="" onclick="">
+                      <div class="time-wrapper flex" style="gap: 4px;">
+                        <% if (initialParams.theme === 'dark') { %>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/time-icon-small.svg" alt="Calendar" style="width: 20px;height: 20px;">
+                        <% } else { %>
+                        <img src="<%= initialParams.CDN %>/img/time-icon-small.svg" alt="Calendar" style="width: 20px;height: 20px;">
+                        <% } %>
+                        <span id="entry-time-format" style="gap: 2px;" class="flex">
+                          <div class="time-input-label" id="entry-time-hr-input">09</div><span class="time-colon">:</span>
+                          <div class="time-input-label" id="entry-time-min-input">19</div><span class="time-colon">:</span>
+                          <div class="time-input-label" id="entry-time-sec-input">59</div>
+                          <div class="time-input-label" id="entry-time-ampm">AM</div>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+      
+                </div>
+                <div id="" style="width: 50%" class="hidden-d">
+                  <span class="heading">Time</span>
+                  <div class="section--4__field--single">
+                    <div class="section--4__field-input section--4__field-input--date">
+                      <% if (initialParams.theme === 'dark') { %>
+                      <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" style="transform: rotate(-180deg); transform-origin: center" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="minus">
+                      <% } else { %>
+                      <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" src="<%= initialParams.CDN %>/img/chevron-left.svg" alt="minus">
+                      <% } %>
+                      <div class="section--4__field-input--date__store" style="justify-content: inherit;">
+                        <div class="for-dark-theme">
+                          <% if (initialParams.theme === 'dark') { %>
+                          <img src="<%= initialParams.CDN %>/img/dark-mode/time-icon-small.svg" alt="Calendar">
+                          <% } else { %>
+                          <img src="<%= initialParams.CDN %>/img/time-icon-small.svg" alt="Calendar">
+                          <% } %>
+                          <!-- <span id="se-exit-date-day">Today</span> -->
+                          <!-- <span id="se-exit-date-time"></span> -->
+                          <div id="time-input">
+                            <input type="number" min="1" max="12" onchange="if(this.value == 0) this.value = 1" oninput="validateHourTime(event); applyEntryTimeForTimeInput()" name="" id="entry-time-hr-input">
+                            :
+                            <input type="number" min="0" max="59" oninput="validateMinuteTime(event); applyEntryTimeForTimeInput()" name="" id="entry-time-min-input">
+                            :
+                            <input type="number" min="0" max="59" oninput="validateMinuteTime(event); applyEntryTimeForTimeInput()" name="" id="entry-time-sec-input">
+                          </div>
+                        </div>
+                        <!-- <div id="time" style="display: flex;">
+                          <div id="time-ampm">
+                            <div id="entry-time-am" onclick="setEntryActiveAmPm(event); applyEntryTimeForTimeInput()" class="am-pm">AM</div>
+                            <div id="entry-time-pm" onclick="setEntryActiveAmPm(event); applyEntryTimeForTimeInput()" class="am-pm">PM</div>
+                          </div>
+                        </div> -->
+                        <!-- <span class="" id="target-date-field-timestamp">-</span> -->
+                      </div>
+                      <!-- <input id="se-exit-date" type="date" value="" onclick=""> -->
+                    </div>
+                  </div>
+    
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="time-based-alert hidden-d"> 
+            This strategy will be executed at market
+          </div>
+        </div>
+
+        <div class="underlying-based hidden-d" id="underlying-based">
+          <div class="grid">
+            <div>
+              <div class="flex-sb trigger-based-on" >
+                <div class="execution-dropdown" style="width: 100%; display: flex; align-items: center;">
+                  <span>Trigger based on</span>
+                  <div class=" custom-select-underlying border-none-select" id="execution-options" data-key="underlying-type">
+                    <div class="select-selected" onclick="handleUnderlyingTypeChange(this)" style="justify-content: start;">
+                      <span>Spot</span>
+                      <div class="arrow"></div>
+                    </div>
+                  
+                    <div class="select-options">
+                      <div class="option active" onclick="selectDropdownOption(this)" data-value="spot">Spot</div>
+                      <div class="option" onclick="selectDropdownOption(this)" data-value="future">Future</div>
+                    </div>
+                </div>
+                </div>
+                <div class="flex-sb" style="padding-block: 8px;width: 100%; padding-left: 24px;">
+                  <p>
+                    <span class="cachePosition"></span> <span class="priceRefrenceType">Spot</span>
+                  </p>
+                  <p class="underlying-ltp ltp">00</p>
+                </div>
+              </div>
+            </div>
+            <div class="underlyingTypeExpiry hidden-d">
+            </div>
+            <div class="execution-condition flex-sb">
+              <span style="width: 100%;">Execute when</span>
+              <div class="grid" style="gap: 12px; padding-block: 16px; justify-content: space-between; width: 100%;">
+                <div class="custom-select condition-select">
+                  <div class="select-selected" onclick="setupCustomDropdowns(event)">
+                    <span>Above or equal to</span>
+                    <div class="arrow"></div>
+                  </div>
+                  
+                  <div class="select-options">
+                    <div class="option" onclick="setupCustomDropdowns(event)" data-value="above-or-equal">Above or equal to</div>
+                    <div class="option" onclick="setupCustomDropdowns(event)" data-value="below-or-equal">Below or equal to</div>
+                  </div>
+                </div>
+
+                <div class="trigger-based-input-box">
+                  <label for="">
+                    <input type="text" inputmode="decimal" oninput="this.value = this.value.replace(/[^\d.]/g,'');const match = this.value.match(/^(\d{0,6})(?:\.(\d{0,2}))?/); this.value = match ? match[0] : '';updateEntryTriggerState();" placeholder="Enter price" id="trigger-based-input" onfocus="inputScrollCenter(this)">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <p class="trigger-note" style="text-align: end;"></p>
+            <p class="hidden-d underlying-entry-err tick-size-error" style="text-align: end;"></p>
+          </div>
+        </div>
+
+      </div>
+    
+      <!-- vinodkumar 10/07/2022 -->
+      <div class="exit-container">
+        <div class="exit-container-dropdown flex-sb"  onclick="dropdownExitAdvanced(this, 'exit')">
+          <div class="flex" style="gap: 4px;">
+            <span class="exit-label">Exit</span>
+            <span class="exit-optional">(Optional)</span>
+          </div>
+    
+          <% if (initialParams.theme==='dark' ) { %>
+            <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown-white.svg"
+              class="dropdown-arrow dropdown-arrow_expand" alt="" />
+            <% } else { %>
+              <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg"
+                class="dropdown-arrow dropdown-arrow_expand" alt="" />
+              <% } %>
+        </div>
+        <div class="exit-container-collapse  TPSL_page_section TPSL_section animate__modal-fall  " >
+          <div class="flex-sb">
+            <div class="flex-sb" style="gap: 24px;">
+              <!-- <div style="color: #2B3133E0;"> TP/SL based on  </div> -->
+               <span>TP/SL based on</span>
+              <div class="toggle-select border-none-select" style="width: auto;" id="value-type-select">
+                <div class="toggle-selected">
+                  <span>Points</span>
+                  <div class="toggle-arrow"></div>
+                </div>
+                  
+                <div class="toggle-options">
+                  <div class="toggle-option" data-value="Points">Points</div>
+                  <div class="toggle-option" data-value="Rupees">Rupees</div>
+                  <div class="toggle-option" data-value="Underlying">Underlying</div>
+                </div>
+              </div>
+            </div>
+            <!-- <div><p class="price-ref-heading">Trigger based on <span class="priceRefrenceType"></span></p></div> -->
+            <div class="flex-sb trigger-based-on hidden-d" style="gap: 24px;">
+              <div class="execution-dropdown" style="width: 100%; display: flex; align-items: center;">
+                <span style="width: max-content;">Trigger based on</span>
+                <div class=" custom-select-underlying border-none-select" id="execution-options" data-key="underlying-type">
+                  <div class="select-selected" onclick="handleUnderlyingTypeChange(this)" style="justify-content: start;width: max-content;">
+                    <span>Spot</span>
+                    <div class="arrow"></div>
+                  </div>
+                
+                  <div class="select-options">
+                    <div class="option active" onclick="selectDropdownOption(this)" data-value="spot">Spot</div>
+                    <div class="option" onclick="selectDropdownOption(this)" data-value="future">Future</div>
+                  </div>
+              </div>
+              </div>
+              <div style="padding-block: 8px;width: 100%; padding-left: 24px;min-width: 85px;">                
+                <p class="underlying-ltp ltp">00</p>
+              </div>
+            </div>
+          </div>
+          <div class="hr-divider" style="margin: 2px 0px 16px;"></div>
+          <div class="exitanimation  point-rupees-container">
+          <div class="hidden-d">
+              <div class="profit-loss-container  profit-container hidden-d" style="margin-bottom: 16px;">
+          <div class="label flex">
+            <span>
+              <% if (initialParams.theme === 'dark') { %>
+              <img class="arrow" src="<%= initialParams.CDN %>/img/dark-mode/profit-up-arrow.svg">
+              <% } else { %>
+              <img class="arrow" src="<%= initialParams.CDN %>/img/profit-up-arrow.svg">
+              <% } %>
+            </span>
+            <div class="heading">Take Profit (TP)</div>
+            <% if (initialParams.theme === 'dark') { %>
+            <img onclick="openStrategyInfoPopup(2,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 15px; width: 15px;cursor: pointer;">
+            <% } else { %>
+            <img onclick="openStrategyInfoPopup(2,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 15px; width: 15px;cursor: pointer;">
+            <% } %>
+          </div>
+          <div class="flex" style="gap: 28px;margin-top: 8px;align-items: unset;">
+            <div class="container flex-co w-100">
+              <div class="onspread">
+                <span class="heading">When strategy LTP <span class="profit-text">rises</span> by</span>
+              </div>
+              <!-- <div class="values flex-sb error-state-success">
+                <input type="number" id="bp-onspread-input" placeholder="Enter value" class="w-100 input">
+              </div> -->
+              <!-- <div  id="bp-onspread-input-con"  class="price-ltp-container ltp-container" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values input-border">
+                  <input oninput="handleTickSizeError(event)" onfocus="inputScrollCenter(this)" id="bp-onspread-input" min="0" inputmode="decimal" pattern="\d*" onkeypress="return /[0.0-9.9]/i.test(event.key)" class="w-100 input" placeholder="Enter points"  type="number" step="any" style="height: 18.75px;">
+                  <% if (initialParams.theme === 'dark') { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                  <% } else { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                  <% } %>
+                </label>
+                <p class="mpp-alert">Please enter a valid value.</p>
+                <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p>
+              </div> -->
+            </div>
+            <div class="exit-or flex" style="align-items: flex-end;height: 53px;margin-block: unset;">
+              <span>or</span>
+            </div>
+            <div class="container flex-co w-100">
+              <!-- <div class="flex-sb">
+              <div class="label flex">
+                <div class="heading">Stop loss</div>
+                <span>
+                  <% if (initialParams.theme ==='dark') { %>
+                  <img class="arrow" src="<%= initialParams.CDN %>/img/dark-mode/loss-down-arrow.svg">
+                  <% } else { %>
+                  <img class="arrow" src="<%= initialParams.CDN %>/img/loss-down-arrow.svg">
+                  <% } %>
+                </span>
+              </div>
+            </div>  -->
+              <!-- <div class="onspread">
+                <span class="heading">When profit is of</span>
+              </div>
+              <div class="price-ltp-container ltp-container" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values input-border">
+                  <input oninput="handleTickSizeError(event)" onfocus="inputScrollCenter(this)" inputmode="decimal" min="0" pattern="\d*" onkeypress="return /[0.0-9.9]/i.test(event.key)" type="number" placeholder="₹ Enter amount" class="w-100 input" id="bp-onrupee-input" step="any" style="height: 18.75px;">
+                </label>
+                <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p>
+                <span class="c-blue">45%</span>
+              </div> -->
+            </div>
+            <!-- <div class="trailing-checkbox flex-l">
+                <label class="trade-container__checkbox">
+                  <input class="input-checkbox" type="checkbox">
+                  <span></span>
+                </label>
+                <span>Trailing Stoploss</span>
+              </div> -->
+          </div>
+          <div class="book-profit-loss-note flex-l hidden-d profit-note">Take Profit when Strategy LTP reaches &nbsp; <span class="profit-points">240</span></div>
+                  </div>
+          <div class="profit-loss-container  profit-container hidden-d">
+          <div class="label flex">
+            <span>
+              <% if (initialParams.theme === 'dark') { %>
+              <img class="arrow" src="<%= initialParams.CDN %>/img/dark-mode/loss-down-arrow.svg">
+              <% } else { %>
+              <img class="arrow" src="<%= initialParams.CDN %>/img/loss-down-arrow.svg">
+              <% } %>
+            </span>
+            <div class="heading">Stop Loss (SL)</div>
+            <% if (initialParams.theme === 'dark') { %>
+            <img onclick="openStrategyInfoPopup(3,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 15px; width: 15px;cursor: pointer;">
+            <% } else { %>
+            <img onclick="openStrategyInfoPopup(3,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 15px; width: 15px;cursor: pointer;">
+            <% } %>
+          </div>
+          <div class="flex" style="gap: 28px;margin-top: 8px;align-items: unset;">
+            <!-- <div class="container flex-co w-100">
+              <div class="onspread">
+                <span class="heading">When strategy LTP <span class="loss-text">falls</span> by</span>
+              </div>
+              <div class="price-ltp-container ltp-container" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values input-border">
+                <input oninput="handleTickSizeError(event); handleTSL(this,'input')" onfocus="inputScrollCenter(this)" onchange="handleTSL(this,'change')" type="number" min="0" inputmode="decimal" pattern="\d*" onkeypress="return /[0.0-9.9]/i.test(event.key)" placeholder="Enter points" class="w-100 input" id="sl-onspread-input" step="any">
+                </label>
+                <span class="c-blue">157%</span>
+                <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p>
+              </div>
+            </div> -->
+            <div class="exit-or flex" style="align-items: flex-end;height: 53px;margin-block: unset;">
+              <span>or</span>
+            </div>
+            <div class="container flex-co w-100">
+              <!-- <div class="flex-sb">
+              <div class="label flex">
+                <div class="heading">Stop loss</div>
+                <span>
+                  <% if (initialParams.theme === 'dark') { %>
+                  <img class="arrow" src="<%= initialParams.CDN %>/img/dark-mode/loss-down-arrow.svg">
+                  <% } else { %>
+                  <img class="arrow" src="<%= initialParams.CDN %>/img/loss-down-arrow.svg">
+                  <% } %>
+                </span>
+              </div>
+            </div>  -->
+              <div class="onspread">
+                <span class="heading">When loss is of</span>
+              </div>
+              <div class="price-ltp-container ltp-container" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values input-border">
+                  <!-- <input oninput="handleTickSizeError(event); handleTSL(this,'input')" onfocus="inputScrollCenter(this)" onchange="handleTSL(this,'change')" type="number" min="0" inputmode="decimal" pattern="\d*" onkeypress="return /[0.0-9.9]/i.test(event.key)" placeholder="₹ Enter amount" id="sl-onrupee-input" class="w-100 input"> -->
+                </label>
+                <!-- <span class="c-blue">45%</span> -->
+                <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p>
+              </div>
+            </div>
+          </div>
+          <div class="book-profit-loss-note flex-l hidden-d loss-note" style="margin-bottom: 16px;">Stop Loss when Strategy LTP reaches &nbsp; <span class="loss-points">-</span></div>
+          <!-- <div class="trailing-checkbox flex-l" style="margin: 16px 0; gap: 4px; pointer-events: none; opacity: 0.23;">
+            <label class="trade-container__checkbox">
+              <input class="input-checkbox" id="trailing-sl" type="checkbox" onclick='mixpanelfire(this)'>
+              <span></span>
+            </label>
+            <span>Trailing Stoploss</span>
+            <% if (initialParams.theme === 'dark') { %>
+              <img onclick="openStrategyInfoPopup(4,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 15px; width: 15px;cursor: pointer;">
+              <% } else { %>
+              <img onclick="openStrategyInfoPopup(4,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 15px; width: 15px;cursor: pointer;">
+              <% } %>
+          </div> -->
+        </div>
+          </div>
+                <div class="profit-container grid">
+                  <div class="flex-sb TP_section" style="display: grid;grid-template-columns: 1fr 1fr;">
+                    <div class="takeProfit_title flex" style="justify-content: flex-start;">
+                      <label class="trade-container__checkbox eam-checkbox">
+                          <input id="se_takeProfit_checkbox" class="trade-positions-checkbox" type="checkbox">
+                          <span></span>
+                      </label>
+                      <span>Take Profit</span>
+                    </div>
+
+                    <div class="flex-co input_contanier_div" style="margin-left: auto;align-items: flex-end;">
+                      <div  id="bp-onspread-input-con"  class="price-ltp-container points-container ltp-container" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input oninput="handleTickSizeError(event)" id="bp-onspread-input" class="w-100 input" placeholder="Enter Points" onfocus="inputScrollCenter(this)" onclick="unlockInputForTPSL('bp-onspread-input', 'se_takeProfit_checkbox')"  type="number" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" style="height: 18.75px;" readonly >
+                          <% if (initialParams.theme === 'dark') { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                          <% } else { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                          <% } %>
+                        </label>
+                        <p class="mpp-alert">Please enter a valid value.</p>
+                        <!-- <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p> -->
+                      </div>
+                      <div class="price-ltp-container amount-container ltp-container hidden-d" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input oninput="handleTickSizeError(event)"  type="number" placeholder="Enter Rupees" class="w-100 input" id="bp-onrupee-input" onfocus="inputScrollCenter(this)" onclick="unlockInputForTPSL('bp-onrupee-input', 'se_takeProfit_checkbox')" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" style="height: 18.75px;" readonly>
+                        </label>
+                        <!-- <span class="c-blue">45%</span> -->
+                      </div>
+                      <p class="tick-size-error hidden-d" style="align-self: flex-start;">Should be in multiples of 0.01.</p>
+                    </div>
+
+                    <!-- Underlying TP section -->
+                    <div class="underlying-input-section tpsl_underlying_inputs hidden-d" style="grid-column: span 2;padding-top: 0;">
+                      <div class="flex-sb" style="padding-top: 16px;">
+                      <p class="execute-label">Execute when</p>
+                      <div class="flex-sb">
+                        <div class="custom-select" id="exit-tp-condition-select">
+                          <div class="select-selected" onclick="setupCustomDropdowns(event)">
+                            <span>Above or equal to</span>
+                            <div class="arrow"></div>
+                          </div>
+                      
+                          <div class="select-options">
+                            <div class="option" onclick="setupCustomDropdowns(event)" data-value="above-or-equal">Above or equal to</div>
+                            <div class="option" onclick="setupCustomDropdowns(event)" data-value="below-or-equal">Below or equal to</div>
+                          </div>
+                        </div>
+
+                        <div  id="exit-tp-underlying-input"  class="price-ltp-container underlying-container ltp-container" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input id="tp-underlying-input" class="w-100 input" placeholder="Enter Price" onfocus="inputScrollCenter(this)" onclick="unlockInputForTPSL('tp-underlying-input', 'se_takeProfit_checkbox')" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" style="height: 18.75px;"  type="text"
+                          oninput="let v = this.value.replace(/[^\d.]/g,''); if(v.split('.').length > 2) v = v.substring(0, v.lastIndexOf('.')) + '.' + v.split('.')[v.split('.').length-1]; let parts = v.split('.'); this.value = (parts[0].slice(0,6) || '') + (parts[1] !== undefined ? '.' + parts[1].slice(0,2) : '');">
+                          <% if (initialParams.theme === 'dark') { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                          <% } else { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                          <% } %>
+                        </label>
+                        <p class="mpp-alert">Please enter a valid value.</p>
+                        <!-- <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p> -->
+                      </div>
+                      </div>
+                      </div>
+                      <p class="trigger-note hidden-d" style="text-align: end;padding-top: 16px;">
+                        Triggers if <span class="cachePosition"> </span> reaches <span class="cachePosition-price">36500 </span> (100 pts away )
+                      </p>
+                      <p class="hidden-d underlying-entry-err tick-size-error" style="text-align: end;padding-top: 16px;"></p>
+                    </div>
+                  </div>
+                  <p class="se_points_rupees triggerAt_value hidden-d"><span class="tp_value_label">Points</span>: <span class="tp_value_count">0</span></p>
+                </div>
+                <div class="hr-divider hidden-d"></div>
+
+                <div class="loss-container grid">
+                  <div class="flex-sb SL_section"  style="display: grid;grid-template-columns: 1fr 1fr;">
+                    <div class="takeProfit_title flex-sb" style="justify-content: flex-start;">
+                      <label class="trade-container__checkbox eam-checkbox">
+                          <input id="se_stopLoss_checkbox" class="trade-positions-checkbox" type="checkbox">
+                          <span></span>
+                      </label>
+                      <span>Stop Loss</span>
+                    </div>
+
+                    <div class="flex-co input_contanier_div" style="margin-left: auto;align-items: flex-end;">
+                      <div class="price-ltp-container points-container ltp-container" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input oninput="handleTickSizeError(event); handleTSL(this,'input')"  type="number" onfocus="inputScrollCenter(this)" onchange="handleTSL(this,'change')" onclick="unlockInputForTPSL('sl-onspread-input', 'se_stopLoss_checkbox')" placeholder="Enter Points" class="w-100 input" id="sl-onspread-input" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" readonly>
+                        </label>
+                      </div>
+                      <div class="price-ltp-container amount-container ltp-container hidden-d" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input oninput="handleTickSizeError(event); handleTSL(this,'input')"  type="number"onfocus="inputScrollCenter(this)" onchange="handleTSL(this,'change')" onclick="unlockInputForTPSL('sl-onrupee-input', 'se_stopLoss_checkbox')" placeholder="Enter Rupees" id="sl-onrupee-input" class="w-100 input" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" readonly>
+                      </label>
+                      </div>
+                      <p class="tick-size-error hidden-d" style="align-self: flex-start;">Should be in multiples of 0.01.</p>
+                    </div>
+
+                    <!-- Underlying SL section -->
+                    <div class="underlying-input-section tpsl_underlying_inputs hidden-d" style="grid-column: span 2;padding-top: 0;">
+                      <div class="flex-sb" style="padding-top: 16px;">
+                      <p class="execute-label">Execute when</p>
+                      <div class="flex-sb">
+                        <div class="custom-select" id="exit-sl-condition-select">
+                          <div class="select-selected" onclick="setupCustomDropdowns(event)">
+                            <span>Above or equal to</span>
+                            <div class="arrow"></div>
+                          </div>
+                      
+                          <div class="select-options">
+                            <div class="option" onclick="setupCustomDropdowns(event)" data-value="above-or-equal">Above or equal to</div>
+                            <div class="option" onclick="setupCustomDropdowns(event)" data-value="below-or-equal">Below or equal to</div>
+                          </div>
+                        </div>
+
+                        <div  id="exit-sl-underlying-input"  class="price-ltp-container underlying-container ltp-container" style="width: 152px;">
+                        <label class="mpp-container_row-2 flex-l values TPSL_input_values TPSL_input_values_disabled">
+                          <input id="sl-underlying-input" class="w-100 input" placeholder="Enter Price" onfocus="inputScrollCenter(this)" onclick="unlockInputForTPSL('sl-underlying-input', 'se_stopLoss_checkbox')"  type="text" step="any" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" style="height: 18.75px;" readonly  type="text"
+                          oninput="let v1 = this.value.replace(/[^\d.]/g,''); if(v1.split('.').length > 2) v1 = v1.substring(0, v1.lastIndexOf('.')) + '.' + v1.split('.')[v1.split('.').length-1]; let parts1 = v1.split('.'); this.value = (parts1[0].slice(0,6) || '') + (parts1[1] !== undefined ? '.' + parts1[1].slice(0,2) : '');">
+                          <% if (initialParams.theme === 'dark') { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                          <% } else { %>
+                          <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                          <% } %>
+                        </label>
+                        <p class="mpp-alert">Please enter a valid value.</p>
+                        <!-- <p class="tick-size-error hidden-d">Should be in multiples of 0.01.</p> -->
+                      </div>
+                      </div>
+                      </div>
+                      <p class="trigger-note hidden-d" style="text-align: end;padding-top: 16px;">
+                        Triggers if <span class="cachePosition"> </span> reaches <span class="cachePosition-price">36500 </span> (100 pts away )
+                      </p>
+                      <p class="hidden-d underlying-entry-err tick-size-error" style="text-align: end;padding-top: 16px;"></p>
+                    </div>
+                  </div>
+
+                  <p class="se_points_rupees triggerAt_value hidden-d"><span class="sl_value_label">Points</span>: <span class="sl_value_count">0</span></p>
+                  <div class="trailing-checkbox flex-l" style="margin: 16px 0; gap: 4px; pointer-events: none; opacity: 0.23;">
+                    <label class="trade-container__checkbox">
+                      <input class="input-checkbox" id="trailing-sl" type="checkbox" onclick='mixpanelfire(this)'>
+                      <span></span>
+                    </label>
+                    <span>Trailing Stoploss</span>
+                    <% if (initialParams.theme === 'dark') { %>
+                      <img onclick="openStrategyInfoPopup(4,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 15px; width: 15px;cursor: pointer;">
+                      <% } else { %>
+                      <img onclick="openStrategyInfoPopup(4,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 15px; width: 15px;cursor: pointer;">
+                      <% } %>
+                  </div>
+                  
+                </div>
+                <div class="hr-divider hidden-d"></div>
+
+                  <div class="date-time-container">
+          <div class="container">
+            <div class="exit-date-time">
+              <div class="flex">
+                <% if (initialParams.theme === 'dark') { %>
+                <img src="<%= initialParams.CDN %>/img/clock-gray.svg" style="height: 15px; width: 15px;">
+                <% } else { %>
+                <img src="<%= initialParams.CDN %>/img/clock-gray.svg" style="height: 15px; width: 15px;">
+                <% } %>
+                <span>Set exit date & time</span>
+                <% if (initialParams.theme === 'dark') { %>
+                <img onclick="openStrategyInfoPopup(5,event)" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg" style="height: 15px; width: 15px;cursor: pointer;">
+                <% } else { %>
+                <img onclick="openStrategyInfoPopup(5,event)" src="<%= initialParams.CDN %>/img/info-line.svg" style="height: 15px; width: 15px;cursor: pointer;">
+                <% } %>
+              </div>
+              <label class="settings__switch">
+                <input id="se-exit-date-checkbox" type="checkbox">
+                <span class="settings__slider"></span>
+              </label>
+            </div>
+            <div>
+              <div id="se-exit-datepicker" style="width: 50%;" class="hidden-d"  onclick="openMCDatePicker('exit-date-picker',event)">
+                <span class="heading hidden-d">Date</span>
+                <div class="section--4__field--single" id="se-exit-date-container">
+                  <div class="section--4__field-input section--4__field-input--date">
+                    <% if (initialParams.theme === 'dark') { %>
+                    <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDateMinus()" id="se-target-date-field-minus" style="transform: rotate(-180deg); transform-origin: center; cursor: pointer;" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="minus">
+                    <% } else { %>
+                    <img class="hidden-d" hspace="10" vspace="10" style="cursor: pointer;" onclick="tradeExitDateMinus()" id="se-target-date-field-minus" src="<%= initialParams.CDN %>/img/chevron-left.svg" alt="minus">
+                    <% } %>
+                    <!-- <div class="section--4__field-input--date__store"  id="se-exit-date-time-picker" onclick="openMCDatePicker('exit-date-picker')"> -->
+                      <div class="section--4__field-input--date__store"  id="se-exit-date-time-picker">
+                      <div>
+                        <% if (initialParams.theme==='dark' ) { %>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/calendar.svg" alt="Calendar" />
+                        <% } else { %>
+                        <img src="<%= initialParams.CDN %>/img/calender-icon-light-small.svg" alt="Calendar" />
+                        <% } %>
+                        <span id="se-exit-date-day">Today</span>
+                      </div>
+                      <!-- <span id="se-exit-date-time"></span> -->
+                      <!-- <span class="" id="target-date-field-timestamp">-</span> -->
+                    </div>
+                    <% if (initialParams.theme === 'dark') { %>
+                    <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDatePlus()" style="cursor: pointer;" id="se-target-date-field-plus" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="plus">
+                    <% } else { %>
+                    <img class="hidden-d" hspace="10" vspace="10" onclick="tradeExitDatePlus()" style="cursor: pointer;" id="se-target-date-field-plus" src="<%= initialParams.CDN %>/img/chevron-right.svg" alt="plus">
+                    <% } %>
+                    <input id="se-exit-date" type="date" value="" onclick="">
+                    <div class="time-wrapper flex" style="gap: 4px;">
+                      <% if (initialParams.theme === 'dark') { %>
+                      <img src="<%= initialParams.CDN %>/img/dark-mode/time-icon-small.svg" alt="Calendar" style="width: 20px;height: 20px;">
+                      <% } else { %>
+                      <img src="<%= initialParams.CDN %>/img/time-icon-small.svg" alt="Calendar" style="width: 20px;height: 20px;">
+                      <% } %>
+                      <span id="time-format" class="flex" style="gap: 2px;">
+                        <div class="time-input-label" id="exit-time-hr-input">09</div><span class="time-colon">:</span>
+                        <div class="time-input-label" id="exit-time-min-input">19</div><span class="time-colon">:</span>
+                        <div class="time-input-label" id="exit-time-sec-input">59</div>
+                        <div class="time-input-label" id="exit-time-ampm">AM</div>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+    
+              </div>
+              <!-- <div id="" class="hidden-d" style="width: 50%";>
+                <span class="heading">Time</span>
+                <div class="section--4__field--single"  id="se-exit-time-container">
+                  <div class="section--4__field-input section--4__field-input--date">
+                    <% if (initialParams.theme === 'dark') { %>
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" style="transform: rotate(-180deg); transform-origin: center" src="<%= initialParams.CDN %>/img/dark-mode/arrow-right.svg" alt="minus">
+                    <% } else { %>
+                    <img class="hidden-d" hspace="10" vspace="10" id="target-date-field-minus" src="<%= initialParams.CDN %>/img/chevron-left.svg" alt="minus">
+                    <% } %>
+                    <div class="section--4__field-input--date__store" style="justify-content: inherit;">
+                      <div class="for-dark-theme">
+                        <% if (initialParams.theme === 'dark') { %>
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/time-icon-small.svg" alt="Calendar">
+                        <% } else { %>
+                        <img src="<%= initialParams.CDN %>/img/time-icon-small.svg" alt="Calendar">
+                        <% } %>
+                        <div id="time-input">
+                          <input disabled type="number" min="1" max="12" onchange="if(this.value == 0) this.value = 1" oninput="validateHourTime(event); applyExitTimeForTimeInput()" name="" id="exit-time-hr-input">
+                          :
+                          <input disabled type="number" min="0" max="59" oninput="validateMinuteTime(event); applyExitTimeForTimeInput()" name="" id="exit-time-min-input">
+                          :
+                          <input disabled type="number" min="0" max="59" oninput="validateMinuteTime(event); applyExitTimeForTimeInput()" name="" id="exit-time-sec-input">
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+    
+              </div> -->
+            </div>
+          </div>
+                  </div>
+          </div>        
+        </div>     
+      </div>
+    
+      <div class="slices-mpp-container">
+        <div class="advance-container-dropdown flex-sb"  onclick="dropdownExitAdvanced(this, 'advance')">
+          <div class="advanced-label">Advanced</div>
+    
+          <% if (initialParams.theme==='dark' ) { %>
+            <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown-white.svg" 
+              class="dropdown-arrow" alt="" />
+            <% } else { %>
+              <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" 
+                class="dropdown-arrow" alt="" />
+              <% } %>
+        </div>
+        <div class="advance-container-collapse hidden-d" style="padding: 0px 16px 16px;">
+            <div class="flex" style="align-items: end;">
+          <div class="slices-container w-100">
+            <!-- <div class="c-grey" style="font-size: 16px; font-weight: 400; margin-bottom: 5px;">Advanced</div> -->
+            <div class="slices-container_row-1 flex-l">
+              <span class="label">Order slices</span>
+              <span style="display: flex;">
+                <% if (initialParams.theme === 'dark') { %>
+                <img onclick="openStrategyInfoPopup(6,event)" style="cursor: pointer;" class="info" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg">
+                <% } else { %>
+                <img onclick="openStrategyInfoPopup(6,event)" style="cursor: pointer;" class="info" src="<%= initialParams.CDN %>/img/info-line.svg">
+                <% } %>
+              </span>
+            </div>
+            <div class="slices-container_row-2 flex fw-blue" id="slices-container-click">
+              <button onclick="incdecSlices('dec')" class="hidden-d">
+                <% if (initialParams.theme === 'dark') { %>
+                <img src="<%= initialParams.CDN %>/img/dark-mode/minus.svg">
+                <% } else { %>
+                <img src="<%= initialParams.CDN %>/img/minus.svg">
+                <% } %>
+              </button>
+              <span class="w-100 input flex-l" id="slices-input">1</span>
+              <% if (initialParams.theme === 'dark') { %>
+                <img src="<%= initialParams.CDN %>/img/dark-mode/arrow-down.svg" id="slices-dropdown-arrow">
+                <% } else { %>
+                <img src="<%= initialParams.CDN %>/img/chart-filter-icon.svg" id="slices-dropdown-arrow">
+                <% } %>
+              <button onclick="incdecSlices('inc')" class="hidden-d">
+                <% if (initialParams.theme === 'dark') { %>
+                <img src="<%= initialParams.CDN %>/img/dark-mode/plus.svg">
+                <% } else { %>
+                <img src="<%= initialParams.CDN %>/img/plus.svg">
+                <% } %>
+              </button>
+              <div class="slices-input-dropdown flex-co hidden-d">
+                <span class="slices-input-option" data-value="1">1</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="4">4</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="8">8</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="20">20</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="40">40</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="100">100</span>
+                <div class="hr-divider"></div>
+                <span class="slices-input-option" data-value="200">200</span>
+                <div class="hr-divider"></div>
+              </div>
+            </div>
+    
+          </div>
+          <div class="mpp-container w-100">
+            <div class="mpp-container_row-1 flex-l">
+              <span class="label">MPP</span>
+              <span style="display: flex;">
+                <% if (initialParams.theme === 'dark') { %>
+                <img onclick="openStrategyInfoPopup(7,event)" style="cursor: pointer;" class="info" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-grey-icon.svg">
+                <% } else { %>
+                <img  onclick="openStrategyInfoPopup(7,event)" style="cursor: pointer;" class="info" src="<%= initialParams.CDN %>/img/info-line.svg">
+                <% } %>
+              </span>
+            </div>
+            <label class="mpp-container_row-2 flex-l input">
+              <!-- <div class="w-100" style="text-align: center;">4</div> -->
+              <input onfocus="inputScrollCenter(this)" type="text" inputmode="decimal" pattern="\d*" onkeypress="return /[0.0-9.9]/i.test(event.key)" min="0" max="20" value="5" id="se-mpp-input" class="w-100 input">
+              <% if (initialParams.theme === 'dark') { %>
+                <span class="mpp-percent">%</span>
+                <% } else { %>
+                <span class="mpp-percent" style="color: rgba(43, 49, 51, 0.38);">%</span>
+                <% } %>
+              <% if (initialParams.theme === 'dark') { %>
+              <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+              <% } else { %>
+              <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+              <% } %>
+            </label>
+            <p class="mpp-alert">Enter an MPP value from 0% to 20%.</p>
+          </div>
+            </div>
+            <div class="slices-container_row-3 hidden-d">
+          <span>Expected slippage:</span>
+          <span class="slipage-price">₹0.00</span>
+            </div>
+        </div>    
+      </div>
+      <div class="execution_info_position_note hidden-d">
+          <div class="advance-container-dropdown flex-sb">
+            <div class="advanced-label">
+              <span style="font-weight: bold;">Note:</span> All active strategies are paused on the next trading day. Restart them from <span style="font-weight: bold;">Positions tab</span> after <span class="note-BOD-time"></span> am.
+            </div>    
+          </div>
+        </div>
+    </div>
+  <div class="strat-execute-empty-state flex-co hidden-d" style="align-items: center; justify-content: center; height: calc(100vh - 220px)">
+    <% if (initialParams.theme==='dark') { %>
+      <img src="<%= initialParams.CDN %>/img/dark-mode/emptystate.svg">
+      <% } else { %>
+      <img src="<%= initialParams.CDN %>/img/strat-empty-state.svg">
+      <% } %>
+      <!-- <p>Your strategy does not need any repair</p> -->
+    <p>Your strategy does not need any repair</p>
+  </div>
+  <!-- <div class="strategy-exec-orders hidden-d">
+    <div class="strategy-exec-orders-header">
+      <div class="header-label">Name</div>
+      <div class="header-label">Order Time</div>
+      <div class="header-label">Type</div>
+      <div class="header-label">Quantity</div>
+      <div class="header-label">Avg. price</div>
+      <div class="header-label">Status</div>
+    </div>
+    <div class="strategy-exec-orders-con">
+      <div class="strategy-exec-orders-entry">
+        <div class="symbol-details">
+          <span class="black">BANKNIFTY</span>
+          <span class="strike-details">
+            <div class="strike">35000</div>
+            <div class="strike">CE</div>
+          </span>
+          <span class="expiry">25 MAR</span>
+        </div>
+        <div class="black">11:40:59</div>
+        <div class="buy-type">BUY</div>
+        <div class="black">9999/9999</div>
+        <div class="black">99999.99</div>
+        <div class="status">COMPLETED</div>
+      </div>
+    </div>
+  </div> -->
+  <!-- <section class="section--5 final-margin-container flex-co">
+            <div class="section--5__data">
+                <div class="section--5__margin">Required / Final margin</div>
+                <div class="section--5__price">
+                <span><span id="margin-req">₹0</span>
+                / <span id="margin-final">₹0</span></span>
+                </div>
+            </div>
+            <div class="flex-sb">
+                <div class="section--5__iepcheck">
+                    <label class="iepcontainer__checkbox">
+                        <input onclick="marginCal()" class="iepcheckbox" type="checkbox">
+                        <span></span>
+                    </label>
+                    <span class="section--5__ieplabel">Include existing positions</span>
+                </div>
+                <button onclick="marginCal()">
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="section--5__icon" src="<%= initialParams.CDN %>/img/dark-mode/refresh.svg" alt="Reload">
+                    <% } else { %> 
+                        <img class="section--5__icon" src="<%= initialParams.CDN %>/img/reload.svg" alt="Reload">
+                    <% } %>
+                    
+                </button> 
+           
+            </div>
+        </section> -->
+  <div class=" hidden-d swipe-strategy-container flex">
+    <div class="swipe-strategy">
+      <div class="arrow-container flex"><img src="<%= initialParams.CDN %>/img/swipe-right-arrow.svg"></div>
+      <p class="w-100 flex">Swipe to start strategy</p>
+    </div>
+  </div>
+
+
+  
+</div>
+  <div id="se-mcx-auto-squareoff-banner" class="imp-information mcx-auto-squareoff-banner hidden-d" style="margin-right: 24px;">
+      <div>
+          <h1>Important information</h1>
+      </div>
+      <p>On <span class="underlying-name"></span> expiry day, you can place new orders only till <%= new Date('1970-01-01T' + initialParams.mcxAutoSquareoffTime + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'UTC' }) %>. Open <span class="underlying-name"></span> positions will be auto closed at <%= new Date('1970-01-01T' + initialParams.mcxAutoSquareoffTime + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'UTC' }) %></p>
+  </div>
+</div>
+<!-- <div class="strategy-execute_footer hidden-d flex-sb">
+
+  <div class="net-premium-container flex">
+    <div>
+      <span class="label">Net premium: </span>
+      <span id="net-premium">₹1,24,000</span>
+    </div>
+    <% if (initialParams.theme === 'dark') { %>
+    <img id="divider" src="<%= initialParams.CDN %>/img/dark-mode/divider.svg" alt="divider">
+    <% } else { %>
+    <img id="divider" src="<%= initialParams.CDN %>/img/divider.svg" alt="divider">
+    <% } %>
+    <div>
+      <span class="label">Risk/Reward: </span>
+      <span id="risk-reward">5.5</span>
+    </div>
+  </div>
+  <div class="manage-btn-container">
+    <button onclick="initStrategyManage()">start strategy</button>
+  </div>
+  
+  <div class="take-profit-overlay overlay hidden-d">
+    <div class="take-profit-overlay-model overlay-model">
+      <div>
+        <div class="heading flex-sb">
+          <span>Take Profit</span>
+          <button class="take-profit-close">
+            <% if (initialParams.theme === 'dark') { %>
+            <img src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="close">
+            <% } else { %>
+            <img src="<%= initialParams.CDN %>/img/cancel.svg" alt="close">
+            <% } %>
+          </button>
+
+        </div>
+        <label class="input-container flex-sb fw-blue">
+          <input id="edit-profit-percentage" class="input w-100" type="number" value="150">
+          <span>%</span>
+        </label>
+        <div class="target-price-container">
+          <span>New target price:</span>
+          <span>550</span>
+        </div>
+        <div class="btn-container">
+          <button class="edit-profit-confirm bg-blue w-100">Confirm</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> -->

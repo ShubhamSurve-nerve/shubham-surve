@@ -1,0 +1,319 @@
+//14-12-2022 prajakta
+.web{
+    .global-search-container{
+        margin: 12px 24px 16px;
+        display: flex;
+        height: 5.6rem;
+        justify-content: space-between;
+        background-color: #fff;
+    }
+}
+.dark-theme.web{
+    .global-search{
+        border-bottom: none;
+        background: transparent;
+    }
+    .global-search-container{
+        background-color: #1d242a;
+    }
+    .global-search_absolute{
+        // box-shadow: 0px 3px 2px rgba(0, 0, 0, 0.08), 0px 5px 5px rgba(0, 0, 0, 0.08), 0px 5px 9px rgba(0, 0, 0, 0.08);
+        box-shadow: none;
+        background: #1d242a;
+        .global-search__autocomplete{
+            filter: drop-shadow(0px 3px 2px rgba(0, 0, 0, 0.08)) drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.08)) drop-shadow(0px 5px 9px rgba(0, 0, 0, 0.08));
+            background: #1D242A;
+            .h-divider:not(:last-child){
+                display: inherit;
+            }
+
+        }
+    }
+}
+.global-search {
+    width: 100%;
+    height: 6.8rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.1rem solid rgba(213, 217, 219, 0.38);
+    background-color: $color-white;
+    position: relative;    
+
+    //12-12-2022 prajakta
+    .h-divider{
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .h-divider:last-of-type{border-top: none;}
+
+    &__left {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+    }
+
+    &__input {        
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 20px;
+
+        // font-size: 1.7rem;
+        // font-weight: 500;
+        letter-spacing: 0.005em;
+        color: $color-black-primary;
+
+        &::placeholder {
+            color: $color-black-tertiary;
+        }
+    }
+
+    &__back,
+    &__search {
+        width: 2rem;
+        margin-right: 1.9rem;
+    }
+
+    &__title {
+        font-size: 1.4rem;
+        color: $color-black-primary;
+        letter-spacing: 0.02em;
+    }
+
+    &__price {
+        display: flex;
+        align-items: center;
+    }
+
+    &__ltp {
+        margin-right: 2px;
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: $color-black-primary;
+    }
+
+    &__change {
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin-right: 0.9rem;
+        color: #25C192;
+    }
+
+    &__info {
+        width: 7rem;
+        margin-left: 9.5px;
+    }
+
+    &__info-icon {
+        width: 1.5rem;
+    }
+
+    &__close {
+        width: 1.6rem;
+        transform: scale(0);
+        transition: transform .2s ease;
+    }
+
+    &__autocomplete {
+        position: absolute;
+        top: calc(100% + 0.1rem);
+        left: 0;
+        width: 100%;
+        // max-height: 36rem;
+        // max-height: calc(13.2rem + 2.2rem);
+        max-height: calc(17.6rem + 2.25rem);
+        overflow: auto;
+        background-color: #fff;
+        z-index: 80;
+        box-shadow: 0rem 0.2rem 1rem 0.1px rgba(0, 0, 0, 0.1);
+        // padding: 1.3rem 1.5rem;
+        padding: 0 1.6rem;
+    }
+
+    .autocomplete-row {
+        // height: 6.4rem; // parth
+        // padding: 15px 0; //12-12-2022 prajakta
+        padding: 2.4rem 0;
+        // height: 4.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        // border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+        &__symbol {
+            font-size: 1.4rem;
+            color: $color-black-primary;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        &__leg {
+            font-size: 1.4rem;
+            color: $color-black-secondary;
+        }
+    }
+
+    &__save {
+        font-weight: 500;
+        font-size: 1.38rem;
+        text-align: center;
+        letter-spacing: 0.02em;
+        color: #0D4582;
+        background: #EBF8FA;
+        border-radius: 1.2rem;
+        padding: 1.27rem 1.47rem;
+    }
+}
+.global-search__autocomplete::-webkit-scrollbar{
+    width: 6px;
+}
+.global-search__autocomplete::-webkit-scrollbar-thumb {
+    background: #CAD5DC;
+}
+.dark-theme{
+    .global-search__autocomplete::-webkit-scrollbar-thumb {
+        background: rgba(181, 196, 204, 0.75);
+    }
+}
+.web{
+    .global-search{
+        height: auto;
+        &__back, &__search {margin-right: 15px;}
+        &_absolute{
+            height: 6.4rem;
+            border-bottom: none;
+            width: calc(45% - 60px);
+            position: absolute;
+            top: 65px;
+            left: 40px;
+            box-shadow: 0px 0px 1px rgb(0 0 0 / 8%), 0px 0px 0px rgb(0 0 0 / 0%), 0px 0px 6px rgb(30 136 250 / 12%);
+            .global-search__autocomplete{
+                box-shadow: none;
+                filter: drop-shadow(0px 2px 1px rgba(0, 0, 0, 0.08)) drop-shadow(0px 1px 0px rgba(0, 0, 0, 0.04)) drop-shadow(0px 4px 10px rgba(30, 136, 250, 0.12));    
+                .h-divider{
+                    display: none;
+                }   
+            }
+        }
+        &__autocomplete{
+            box-shadow: none;
+        }
+        &__title{
+            margin-bottom: 0rem;
+            margin-right: 7px;
+            font-size: 1.6rem;
+        }
+        &__data{
+            display: flex;
+            align-items: center;
+        }
+        //14-11-2022 Prajakta
+        // &__price{
+            // margin-left: 4%;
+        // }        
+        
+        &__ltp,&__change{
+            font-weight: 400;
+            font-size: 1.6rem;
+        }
+        
+        &__data__maximized{
+            position: fixed;
+            top: 13%;
+            z-index: 20000;
+            left: 10%;
+            transition: all 0.5s ease 0s;
+            width: 50% !important;
+            // margin-left: 1.4rem;
+        }
+        &__info {
+            height: 4.5rem;
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+        }
+        &__info-icon {
+            width: 1.88rem;
+            position: absolute;
+            top: 50%;
+            right: 1.5rem;
+            transform: translateY(-50%);
+        }
+    }
+    .refresh{
+        display: flex;
+        gap: 7px;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        align-items: center;
+        margin-right: 20px;
+        justify-content: right;
+        width: 100%;
+        color: #0D4582;
+        img{width: 15px;
+            height: 16px;
+        }
+    }
+    .refresh:hover{
+        cursor: default;
+    }
+}
+.dark-theme.web{
+    .refresh{
+        color: #029FED;
+    }
+}
+
+.dark-theme {
+    .global-search {
+        .h-divider:not(:last-child){
+            border-top:  1px solid rgba(255, 255, 255, 0.16);
+        }
+        // background-color: #1d242a;
+        // background: #14191F;
+        background-color: #101419;
+        border-bottom: 0.1rem solid rgba(181, 196, 204, 0.15);
+
+        &__input {
+            color: $dark-color-white-1;
+
+            &::placeholder {
+                color: $dark-color-white-1;
+            }
+        }
+
+        &__title {
+            color: $dark-color-white-1;
+        }
+
+        &__ltp {
+            color: $dark-color-white-1;
+        }
+
+        &__autocomplete {
+            // background-color: $dark-color-black-1;
+            background-color: #141A1F;
+        }
+        &__autocomplete ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .autocomplete-row {
+            // border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            &__symbol {
+                color: $dark-color-white-1;
+            }
+
+            &__leg {
+                color: $dark-color-grey;
+            }
+        }
+
+        &__save {
+            color: #0D4582;
+            background: #EBF8FA;
+        }
+    }
+}

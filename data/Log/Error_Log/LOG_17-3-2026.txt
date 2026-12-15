@@ -1,0 +1,80 @@
+17/3/2026, 10:07:14.849 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:14.897 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:14.939 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:15.021 am : Error occurred in the resetDateAndTime: TypeError: Cannot read properties of undefined (reading 'setDate')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:16.056 am : Invalid status from scenario API : https://monetouchcug.kotaksecurities.com/nsc/payoff/price, response status: 202, Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:16.298 am : Error occured in renderChartPrice : TypeError: Cannot read properties of undefined (reading '0'), Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:07:16.301 am : Error occurred in renderPLTable: TypeError: Cannot read properties of undefined (reading '0')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:08:58.656 am : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of null (reading 'dataset')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:09:52.442 am : Error occured in renderChartMultiStrikeOI : TypeError: Cannot read properties of undefined (reading 'expiry')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:10:08.619 am : Error occured in renderChartMultiStrikeOI : TypeError: Cannot read properties of undefined (reading 'dte_Expiry')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:16.618 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:38.838 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:11:39.093 am : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+17/3/2026, 10:11:39.167 am : SLT page loaded: N3RV32o18
+17/3/2026, 10:11:41.621 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:41.627 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:51.682 am : Error occurred in the resetDateAndTime: TypeError: Cannot read properties of undefined (reading 'setDate')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:52.770 am : Invalid status from scenario API : https://monetouchcug.kotaksecurities.com/nsc/payoff/price, response status: 202, Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:52.773 am : Error occured in renderChartPrice : TypeError: Cannot read properties of undefined (reading '0'), Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:11:52.775 am : Error occurred in renderPLTable: TypeError: Cannot read properties of undefined (reading '0')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:12:24.238 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:12:24.284 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:12:24.322 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:12:29.306 am : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:13:46.492 am : Error occured in setSaveStrategyDetails TypeError: Cannot read properties of undefined (reading 'call')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:14:39.121 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:14:39.348 am : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+17/3/2026, 10:14:39.485 am : SLT page loaded: N3RV32o18
+17/3/2026, 10:14:41.824 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:14:41.898 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:19:46.839 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:19:51.570 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:19:55.555 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:19:59.569 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:20:03.578 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:22:20.555 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:22:23.097 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:22:58.670 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:22:58.986 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:24:09.965 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:24:10.191 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:30:57.914 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:30:58.270 am : Error occured in validate api: FetchError: request to https://monetouchcug.kotaksecurities.com/nsc/auth/validate failed, reason: , SLT: N3RV32o18
+17/3/2026, 10:31:32.062 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:31:32.404 am : Error occured in validate api: FetchError: request to https://monetouchcug.kotaksecurities.com/nsc/auth/validate failed, reason: , SLT: N3RV32o18
+17/3/2026, 10:32:49.642 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:32:50.007 am : Error occured in validate api: FetchError: request to https://monetouchcug.kotaksecurities.com/nsc/auth/validate failed, reason: , SLT: N3RV32o18
+17/3/2026, 10:34:53.350 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:34:56.902 am : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+17/3/2026, 10:34:56.983 am : SLT page loaded: N3RV32o18
+17/3/2026, 10:35:00.578 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:01.656 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:18.449 am : Error occurred in pushRest : TypeError: Cannot read properties of undefined (reading 'ltp')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:32.489 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:35:32.754 am : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+17/3/2026, 10:35:32.884 am : SLT page loaded: N3RV32o18
+17/3/2026, 10:35:34.410 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:34.667 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:43.007 am : Error occurred in the resetDateAndTime: TypeError: Cannot read properties of undefined (reading 'setDate')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:44.144 am : Invalid status from scenario API : https://monetouchcug.kotaksecurities.com/nsc/payoff/price, response status: 202, Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:44.147 am : Error occured in renderChartPrice : TypeError: Cannot read properties of undefined (reading '0'), Req: undefined, Res: "Not available. Please try again later."|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:35:44.154 am : Error occurred in renderPLTable: TypeError: Cannot read properties of undefined (reading '0')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:20.166 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:38.984 am : Strategybot SLT request received: N3RV32o18
+17/3/2026, 10:36:39.199 am : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+17/3/2026, 10:36:39.250 am : SLT page loaded: N3RV32o18
+17/3/2026, 10:36:42.219 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:42.236 am : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:46.843 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:50.838 am : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:36:53.272 am : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:37:07.532 am : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of null (reading 'dataset')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:37:22.025 am : Error occurred in pushRest : TypeError: Cannot read properties of undefined (reading 'ltp')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:37:29.219 am : Error occurred in pushRest : TypeError: Cannot read properties of undefined (reading 'ltp')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:40:31.473 am : error in fetchData_strateAndMultistrikeOI:TypeError: Cannot set properties of undefined (setting 'active')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:40:44.005 am : Error occurred in pushRest : TypeError: Cannot read properties of undefined (reading 'ltp')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:40:45.280 am : Error occured in updateProjectedProfit : TypeError: Cannot read properties of null (reading 'addEventListener')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:40:52.519 am : Error occured in renderChartMultiStrikeOI : TypeError: Cannot read properties of undefined (reading 'dte_Expiry')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:41:05.274 am : Error occured in renderChartMultiStrikeOI : TypeError: Cannot read properties of undefined (reading 'dte_Expiry')|Device:WEB| UCC: N3RV32o18
+17/3/2026, 10:41:05.828 am : Error occured in addLivePoint_multiStrikeOI : TypeError: Cannot read properties of null (reading 'addEventListener')|Device:WEB| UCC: N3RV32o18

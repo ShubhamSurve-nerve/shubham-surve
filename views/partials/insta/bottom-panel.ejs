@@ -1,0 +1,794 @@
+<!-- <div id="wsStatus"></div> -->
+<div class="bottom-panel-overlay disableTextSelection" >
+  <!-- demo -->
+  <div class="demoOvelay hidden-d">
+    <div class="demoMain">
+      <div id="demoOvelayBtn" class="flex hidden-d" > <span onclick="confirmDemo()">Got it</span></div>
+      <p id="demoOvelayText">Swipe up to view more strikes</p>
+      <img id="demoOvelayImg" src="/img/up fast.svg">
+    </div>
+  </div>
+  <div id="bottom-panel" style="height: 238px;">
+    <div class="draggable-header draggable-header-new">
+      <div class="drag-icon-container flex">
+        <% if(initialParams.theme=='dark' ){ %>
+          <img id="draggable-icon" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/dark-mode/drag-icon.svg" alt="drag-up">
+          <% } else { %>
+            <img id="draggable-icon" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/drag-icon.svg" alt="">
+            <% } %>
+      </div>
+      <div class="tab-section">
+        <div id="optionChainTab" class="option-chain-tab flex tab_active" onclick="handleTabSelection('option-chain-tab')">
+          <div class="expiry-table-container">
+            <div class="expiry-table-header flex w-100"  style="height: 100%;">
+              <span class="title">Exp:</span>
+              <div id="selected-exp-date"></div>
+              <% if(initialParams.theme=='dark' ){ %>
+                <img src="<%= initialParams.CDN %>/img/dark-mode/chevron-big-down.svg" alt="drag-up">
+                <% } else { %>
+                  <img src="<%= initialParams.CDN %>/img/chevron-big-down.svg" alt="">
+                  <% } %>
+            </div>
+
+
+
+          </div>
+          <span class="option-chain-label hidden-d">Option Chain</span>
+        </div>
+        <div id="positionTab" class="tab position-tab" onclick="handleTabSelection('position-tab')"> Insta Positions (<span class="posCount">0</span>)</div>
+        <div id="ordersTab" class="tab orders-tab" style="gap: 3px;" onclick="handleTabSelection('order-tab')">Insta Orders <span id="top-order-count"> (0) </span></div>
+      </div>
+      <div class="tab-section-new-hr">
+
+        <hr>
+      </div>
+    </div>
+    <div class="sections-container expanded-state" style="scroll-behavior: smooth;display: flex;transition: transform 0.2s ease-in-out;">
+<!-- demo -->
+      <div class="demoBottomPanel hidden-d">
+        <img id="demoBottomimg" src="/img/up fast.svg" alt="">
+        <p id="demoBottomText" style="padding: 0px 16px;">Swipe down to view the full chart</p>
+        <div id="demoBottomBtn" class="flex" > <span onclick="confirmDemo()">Got it</span></div>
+      </div>
+
+      <section class="option-chain-section no-scrollbar" style="height: 100%; scroll-behavior: smooth;min-width: 100%;">
+        <table class="oc-table">
+          <thead>
+            <tr>
+              <th id="call-oi-th">OI<span class="sub-heading"> (lakhs)</span></th>
+              <th id="call-ltp-th">CALL<span class="sub-heading"> LTP</span></th>
+              <th>STRIKE</th>
+              <th id="put-ltp-th">PUT<span class="sub-heading"> LTP</span></th>
+              <th id="put-oi-th">OI<span class="sub-heading"> (lakhs)</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="oc-load" class="insta-load hidden-d">
+          <% if (initialParams.theme==='dark' ) { %>
+            <img src="/img/dark-mode/insta-load.svg">
+          <% } else { %>
+            <img src="/img/insta-load.svg">
+          <% } %>
+        </div>
+      </section>
+
+  
+
+      <section class="positions-section no-scrollbar" style="overflow-y: scroll; height: 100%;min-width: 100%;" >
+        <div class="description">
+          Showing trades executed using InstaTrade
+        </div>
+
+        <div class="square-off-positions hidden-d">
+          <div class="squareOff-head draggable-header" >
+            <h1>Square off positions</h1>
+            <!-- <img onclick="closeSquareOff()" src="/img/squareOff.svg" alt=""> -->
+
+            <% if(initialParams.theme == 'dark') {%>
+              <img   src="/img/dark-mode/buy-cross.svg" alt="cross-icon" onclick="closeSquareOff()">
+          <% } else {%>
+              <img  src="/img/info-cross.svg" alt="cross-icon" onclick="closeSquareOff()">
+          <% } %>
+          </div>
+      
+          <div class="squareOff-Profit">
+            <p>Profit/Loss</p>
+            <!-- <span id="newSquareOffPnl" class="c-green">0</span> -->
+             <div class="totalSqaureOffPnl" style="display: flex;flex-direction: row; align-items: center;padding: 0px;gap: 4px;">
+                <span class="loading-bar" id="squareOffLoading"></span>
+                <span  id="newSquareOffPnl" class="c-green ">0.00</span>
+            </div>
+          </div>
+      
+          <div class="squareOff-selectAll">
+            <div class="checkbox-container flex" >
+              <label class="trade-container__checkbox">
+                  <input class="select-all-trade-positions-checkbox trade-positions-checkbox" type="checkbox" checked onclick="selectSquareOffChk()">
+                  <span></span>
+              </label>
+              <span>Select all <span class="selectAllctn"></span></span>
+          </div>
+          </div>
+      
+          </div>
+
+        <div class="position-section-body loading-state-container" style="height: calc(100% - 40px);position: relative;">
+
+          <div class="positions-container flex-co no-scrollbar">
+            <div class ="squareoff-note-text hidden-d">
+              Long press any of the position to square off multiple positions at market price.
+            </div>
+          </div>
+         
+         
+          <div class="empty-state-position flex-co hidden-d" style="position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;">
+            <% if (initialParams.theme==='dark' ) { %>
+              <img src="/img/dark-mode/no-position-icon-empty-state.svg">
+            <% } else { %>
+              <img src="/img/no-position-icon-empty-state.svg">
+            <% } %>
+            <h1 class="position-title-empty-state">No active positions</h1>
+            <h1 class="position-description-empty-state">Create new positions using option chain</h1>
+          </div>
+          <div id='position-load'class="insta-load hidden-d">
+            <% if (initialParams.theme==='dark' ) { %>
+              <img src="/img/dark-mode/insta-load.svg">
+            <% } else { %>
+              <img src="/img/insta-load.svg">
+            <% } %>
+          </div>
+        </div>
+
+        <div class="new-square-off-btn hidden-d" onclick="openSqureOffConfirmOverlay()">
+          <button class="new-square-off-btn-text" ></button>
+        </div>
+
+      </section>
+  
+      <section class="orders-section no-scrollbar" style="min-width: 100%;">
+        <div class="description">Showing orders executed using InstaTrade</div>
+
+
+      <div class="order-toggle-section" >
+          <div class="order-toggle-container">
+              <div class="order-toggle-selector" style="left: calc(0% + 0.4rem);">
+                <span class="toggle-btn"> Open (0) </span>
+              </div>
+              <div class="toggle toggle--1 active-toggle" id="open-order-btn" onclick="orderContainerToggle('open')"> Open (<span id="open-order-count">0</span>)</div>
+              <div class="toggle toggle--2" id="closed-order-btn" onclick="orderContainerToggle('close')"> Closed (<span id="closed-order-count">0</span>)</div>
+          </div>
+      </div>
+        <div class="order-cards-container flex-co no-scrollbar loading-state-container" style="overflow-y: scroll;">
+
+          <div class="open-orders"></div>
+
+              <!-- Empty Order Open State -->
+          <div class="empty-order-open-state hidden-d">
+            <!-- <img src="/img/empty-order-icon.svg"> -->
+
+            <% if (initialParams.theme==='dark' ) { %>
+              <img src="/img/dark-mode/empty-order-icon.svg">
+            <% } else { %>
+              <img src="/img/empty-order-icon.svg">
+            <% } %>
+
+            <span class="order-title">No open orders </span>
+            <span class="order-description">Place new orders from Option Chain</span>
+          </div>
+
+
+          <div class="closed-orders hidden-d"></div>   
+
+              <!-- Empty Order Close State -->
+          <div class="empty-order-close-state hidden-d">
+            <!-- <img src="/img/empty-order-icon.svg"> -->
+
+
+            <% if (initialParams.theme==='dark' ) { %>
+              <img src="/img/dark-mode/empty-order-icon.svg">
+            <% } else { %>
+              <img src="/img/empty-order-icon.svg">
+            <% } %>
+
+            <span class="order-title">No closed orders</span>
+            <span class="order-description">Place new orders from Option Chain</span>
+          </div>
+
+          <div id="order-section-load" class="insta-load hidden-d">
+            <% if (initialParams.theme==='dark' ) { %>
+              <img src="/img/dark-mode/insta-load.svg">
+            <% } else { %>
+              <img src="/img/insta-load.svg">
+            <% } %>
+          </div>    
+        </div>
+      </section>
+    </div>
+  </div>
+
+<!-- Error states -->
+
+
+</div>
+
+<!-- // Moved Down the 4 overlays bcoz it was impacting when open order overlay, order-history overlay, exp overlay and segment overlay. when we are clicking outside the bottom overlay to bring back to default height -->
+
+<div id="order-history-overlay" class="overlay hidden-d disableTextSelection">
+  <div class="overlay-model transition-order" >
+    <div class="header flex-l flex-co">
+      <div class="header-section-1 flex-l">
+        <% if(initialParams.theme=='dark' ){ %>
+          <img class="close-order-history" style="padding: 8px;" src="<%= initialParams.CDN %>/img/dark-mode/insta-back-arrow.svg" alt="close">
+          <% } else { %>
+            <img class="close-order-history" style="padding: 8px;" src="<%= initialParams.CDN %>/img/insta-back-arrow.svg" alt="close">
+            <% } %>
+
+              <div id="order-history_symbol-info" class="symbol-info flex-co"></div>
+              <div class="section-right flex-co">
+                <span id="order-history-ltp" class="symbol-ltp">0 </span>
+                <div class="perchg-cont flex-r">
+                  <span id="order-history-perchg-arrow" class="perchg-arrow-green"></span>
+
+                  <span id="order-history-pointschg" class="c-green">0</span>
+                  <span id="order-history-perchg" class="c-green">(0.00%)</span>
+                </div>
+              </div>
+
+      </div>
+      <div class="header-section-2 flex-l" id="order-history_order-info"></div>
+    </div>
+
+    <section class="order-history-section">
+
+      <div class="body">
+        <h3>Order status</h3>
+        <div class="order-history-container no-scrollbar" style="min-height: 1px;
+        max-height: 210px;
+        overflow: scroll;" ></div>
+      </div>
+      <div class="detailed-order-history-btn-cont">
+        <div class="flex-l" id="detailed-order-history-btn">
+          <span class="c-blue">Detailed order history</span>
+          <% if (initialParams.theme==='dark' ) { %>
+            <img src="/img/dark-mode/arrow-right-grey.svg">
+            <% } else { %>
+              <img src="/img/arrow-right-grey.svg">
+              <% } %>
+        </div>
+
+      </div>
+      <div class="order-history-footer flex">
+        <button id="cancel-order">Cancel Order</button>
+        <button id="modify-order" class="modify-btn">Modify</button>
+      </div>
+    </section>
+
+    <section class="detailed-order-history-section hidden-d no-scrollbar">
+      <h3>Detailed order history</h3>
+
+      <div class="flex-l" style="gap: 10px;">
+          <span class="order-id-span">Order ID:</span>
+          <div id="detail-order-id" class="order-id">Order ID: </div>
+      
+
+      </div>
+
+
+      <div class="detailed-order-history-container"></div>
+    </section>
+  </div>
+</div>
+
+<div class="overlay hidden-d disableTextSelection" id="order-overlay" style="position: fixed;overflow: hidden;  touch-action: none;">
+<!-- <% if(initialParams.theme=='dark' ){ %>
+  <img class="close-order-history" style="padding: 8px;" src="<%= initialParams.CDN %>/img/dark-mode/insta-back-arrow.svg" alt="close">
+  <% } else { %>
+    <img class="close-order-history" style="padding: 8px;" src="<%= initialParams.CDN %>/img/insta-back-arrow.svg" alt="close">
+    <% } %> -->
+
+<!-- <div class="overlay hidden-d" id="order-overlay"> -->
+  <div class="overlay-model">
+    <div class="main-overlay">
+      <div class="overlay-header">
+   
+        <% if(initialParams.theme=='dark' ) {%>
+          <img class="close-btn-overlay" style="padding: 0px 5px 0px 0px;
+          margin-top: -13px;" src="<%= initialParams.CDN %>/img/dark-mode/insta-back-arrow.svg" alt="buy-overlay-cross" />
+          <% } else {%>
+            <img class="close-btn-overlay" style="padding: 0px 5px 0px 0px;
+          margin-top: -13px;" src="<%= initialParams.CDN %>/img/insta-back-arrow.svg" alt="buy-overlay-cross" />
+            <% } %> 
+              <div style="    width: 100%;
+                  display: flex;
+                  justify-content: space-between;">
+                <div class="main-header" id="order-header">
+      <div style="display: flex;
+      /* justify-content: space-between; */
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      gap: 4px;">
+                  <div class="top-header">
+                    <h1 class="symbol-buy" id="order-symbol">NIFTY</h1>
+                    <span class="symbol-call c-call-background" id="order-strike-option"></span>
+                    <span class="symbol-date c-call-background" id="order-expiry"></span>
+                  </div>
+      
+                  <div class="botton-header">
+                    <span class="buysell-ltp"> <span id="order-overlay-ltp">0.00</span> <span id="order-overlay-perchg"
+                        class="buysell-perchg-c-red c-green">(0.00%)</span></span>
+      
+                  </div>
+                </div>
+                <div class="pnl-section">
+                  <div class="pnl-note">P&L</div>
+                  <div class="pnl-value" id="overlay-pnl" >-</div>
+                </div>
+                </div>
+      
+                <!-- <% if(initialParams.theme=='dark' ) {%>
+                <img class="close-btn-overlay" src="/img/dark-mode/buy-cross.svg" alt="buy-overlay-cross" />
+                <% } else {%>
+                  <img class="close-btn-overlay" src="/img/buy-cross.svg" alt="buy-overlay-cross" />
+                  <% } %> -->
+               
+              </div>
+      </div>
+
+      <div class="main-note hidden-d">
+        <div class="sub-note">
+          <% if(initialParams.theme=='dark' ) {%>
+            <img src="/img/dark-mode/insta-info.svg" alt="info" />
+            <% } else {%>
+              <img src="/img/insta-info.svg" alt="info" />
+              <% } %>
+                <span class="info-note">All orders are overnight and Good for day</span>
+        </div>
+      </div>
+
+      <div class="main-lots-container">
+        <div class="lot-price-container">
+          <div class="lots-section">
+            <div class="lots-header">
+              <!-- <h1 class="lots-ltp">Lots</h1> -->
+              <span class="counts">
+                <span class="lots-count" id="tot-qty">1</span>
+                <span class="lots-qty">QTY</span>
+              </span>
+            </div>
+
+            <div class="lots-body" id="lot-cont">
+              <button class="btn-minus" onclick="incDecLots('sub')" id="btn-minus-btn" >
+                <% if(initialParams.theme=='dark' ) {%>
+                  <img src="/img/dark-mode/minus.svg" alt="minus-icon" />
+                  <% } else {%>
+                    <img src="/img/minus.svg" alt="minus-icon" />
+                    <% } %>
+              </button>
+
+              <label>
+                <input type="text" inputmode="numeric" id="lots-input" oncut="return false" oncopy="return false" onpaste="return false" min="1" max="999" value="1" class="input-lots-count" oninput="this.value = this.value.replace(/[^0-9]/g, '');" onclick="this.select()" onkeydown="if(event.key==='.'){event.preventDefault();}"  onfocus="inputScroll()"/>
+                <span class="lots-input">LOTS</span>
+              </label>
+
+              <button class="btn-plus" onclick="incDecLots('add')" id="btn-plus-btn">
+                <% if(initialParams.theme=='dark' ) {%> <img src="/img/dark-mode/plus.svg" alt="plus-icon">
+                  <% } else {%>
+                    <img src="/img/plus.svg" alt="plus-icon" />
+                    <% } %>
+              </button>
+            </div>
+
+            <span class="error-note-lots hidden-d">No. of lots should be at least 1</span>
+            <span class="error-note-lots-updated hidden-d">Lots above exchange freeze limit, i.e. <span id="max-lots-limit"></span> lots</span>
+            <span class="error-note-squareoff-lots hidden-d">You can not square off more than your current lots (<span id="square-off-limit">1</span> lots)</span>
+          </div>
+
+          <div class="price-section">
+            <div class="price-header">
+              <h1 class="price-name">Price</h1>
+              <span class="at-market">
+                <label class="at-market__checkbox-price-section">
+                  <input type="checkbox" name="" id="market-checked" checked  onchange="handleMarketCheckbox()" />
+                  <span></span>
+                </label>
+                <span class="price-market">At market</span>
+              </span>
+            </div>
+
+            <div class="price-body" id="market-depth">
+              <!-- <input type="number" min="0" name="" id="price-input"  placeholder="Market" onclick="this.select()" disabled oninput="handlePriceInput()" /> -->
+              <input  type="text" inputmode="decimal" step="0.01" onkeypress="return /[-0.0-9.9]/i.test(event.key)" oncut="return false" oncopy="return false" onpaste="return false" min="0" name="" id="price-input"  placeholder="Market" onclick="enableMarketSection(this)" oninput="handlePriceInput()" onfocus="inputScroll()"/>
+
+              <% if(initialParams.theme=='dark' ) {%>
+                <img src="/img/dark-mode/insta-market-depth.svg" id="market-depth-icon" onclick="toggleMarketDepth()" class="hidden-d"
+                  alt="market-depth-icon"/>
+                <% } else {%>
+                  <img src="/img/insta-market-depth.svg" id="market-depth-icon" onclick="toggleMarketDepth()" class="hidden-d" alt="market-depth-icon" />
+                  <% } %>
+                    <% if(initialParams.theme=='dark' ) {%>
+                      <img src="/img/dark-mode/error-icon.svg" id="error-icon" class="hidden-d" alt="error-circle" />
+                      <% } else {%>
+                        <img src="/img/error-icon.svg" id="error-icon" class="hidden-d" alt="error-circle" />
+                        <% } %>
+            </div>
+
+            <span class="error-note-price hidden-d">Your limit price can not be 0</span>
+            <span class="error-note-tick-size hidden-d">Your price limit has to be in increments of <span id="tick-size"></span></span>
+          </div>
+        </div>
+
+        <div class="order-preference flex-sb">
+          <span class="order-input-details">
+            <span class="at-market-save-order-section">
+              <label class="trade-container__checkbox-save-order-section">
+                <input type="checkbox" checked name="" id="order-preference-checkbox" onchange="handleSavePreferenceCheckbox(this)"/>
+                <span></span>
+              </label>
+              <span class="order-details">Save order preference</span>
+            </span>
+          </span>
+          <span class="order-type-label">Order type: NRML</span>
+        </div>
+
+        <div class="bal-details">
+          <span class="margin-cont">
+            <span class="reqd-avail-titile">Reqd / Avl</span>
+            <span class="reqd-details">0</span>
+            <span class="avail-details">0</span>
+
+            <% if(initialParams.theme=='dark' ) {%>
+              <img src="/img/dark-mode/arrow-refresh.svg" alt="arrow-refresh-icon" id="order-details-refresh-icon" onclick="orderDetailRotateIcon()" class="arrow-refresh-img" />
+              <% } else {%>
+                <img src="/img/arrow-refresh.svg" alt="arrow-refresh-icon" id="order-details-refresh-icon" onclick="orderDetailRotateIcon()" class="arrow-refresh-img" />
+                <% } %>
+          </span>
+
+          <span class="bal-charges">
+            <button class="bal-est-charges" id="est-charges-btn"> Est. charges</button>
+          </span>
+        </div>
+
+        <div class="buy-put">
+          <button class="put-btn " id="order-action">Buy PUT </button>
+          <span id="loading-button" class="loading-btn hidden-d"></span>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden-d disableTextSelection" id="exp-overlay">
+  <div class="overlay-model">
+    <div class="expiry-layout">
+      <div class="expiry-header">
+        <p class="overlay-header">Choose expiry</p>
+
+        <% if (initialParams.theme==='dark' ) { %>
+          <img id="closeCross" src="/img/dark-mode/insta-cross.svg" alt="cross btn">
+          <% } else { %>
+            <img id="closeCross" src="/img/insta-cross.svg" alt="cross btn">
+            <% } %>
+
+      </div>
+
+      <div class="overlay-body" id="expiry-overlay-body"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- Segment Not Enabled -->
+
+<div class="overlay hidden-d disableTextSelection" id="segment-overlay">
+  <div class="overlay-model">
+    <div class="segment-overlay-section">
+      <div class="segment-overlay-header">
+
+      <% if(initialParams.theme == 'dark') {%>
+          <img id="segment-cross-icon" src="/img/dark-mode/info-cross.svg" alt="cross-icon">
+      <% } else {%>
+          <img id="segment-cross-icon" src="/img/info-cross.svg" alt="cross-icon">
+      <% } %>
+
+      </div>
+
+      <div class="segment-footer-section">
+        <div class="segment-footer-icon-section">
+
+        <% if(initialParams.theme == 'dark') {%>
+            <img id="segment-lock-icon-not-activated" src="/img/dark-mode/error-segment-icon.svg" alt="lock-icon">
+        <% } else {%>
+            <img id="segment-lock-icon-not-activated" src="/img/error-segment-icon.svg" alt="lock-icon">
+        <% } %>
+
+      <% if(initialParams.theme == 'dark') {%>
+          <img id="segment-lock-icon-activated" src="/img/dark-mode/error-segment-icon-activated.svg" alt="lock-icon" class="hidden-d">
+      <% } else {%>
+          <img id="segment-lock-icon-activated" src="/img/error-segment-icon-activated.svg" alt="lock-icon" class="hidden-d">
+      <% } %>
+  
+        </div>
+
+        <div class="segment-footer-note-section">
+          <div class="segment-footer-top-section">
+            <span class="segment-footer-note-header">Segment not activated</span>
+          </div>
+
+          <div class="segment-footer-bottom-section">
+            <span class="segment-footer-note-footer">Please Activate F&O segment to continue trading in options and futures</span>
+          </div>
+        </div>
+
+        <div class="segment-footer-button-section hidden-d" id="segment-redirect">
+          <span class="segment-footer-button">Activate F&O segment</span>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Out of LPP range & LTP not availabel for strike -->
+<div class="overlay hidden-d disableTextSelection" id="Lpp-Overlay">
+  <div class="overlay-model">
+    <div class="error-overlay-section">
+      <div class="error-overlay-header">
+        <div class="error-overlay-top-section">
+        <% if(initialParams.theme == 'dark') {%>
+            <img id="info-symbol" src="/img/dark-mode/info-error.svg" alt="info-icon">
+        <% } else {%>
+            <img id="info-symbol" src="/img/info-error.svg" alt="info-icon">
+        <% } %>
+
+      <% if(initialParams.theme == 'dark') {%>
+          <img id="error-cross-icon" src="/img/dark-mode/info-cross.svg" alt="cross-icon">
+      <% } else {%>
+          <img id="error-cross-icon" src="/img/info-cross.svg" alt="cross-icon">
+      <% } %>
+
+
+        </div>
+        <span class="position-range">Out of LPP range</span>
+        <span class="position-limit">Price limit - 20</span>
+        <span class="position-note">Order might get rejected. The prices are outside the current allowed (LPP) limit price protection range (340.15 - 1368.77)</span>
+      </div>
+
+      <div class="error-overlay-footer-buttons">
+        <div class="error-overlay-buttons-section">
+          <span class="position-back">Go back</span>
+          <span class="position-proceed">Proceed anyway</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Broker Level -->
+<div class="overlay hidden-d disableTextSelection" id="position-indicator">
+  <div class="overlay-model">
+    <div class="error-overlay-section-indicator">
+      <div class="error-overlay-header-indicator">
+        <div class="error-overlay-top-section-indicator">
+
+        <% if(initialParams.theme == 'dark') {%>
+            <img id="info-symbol-indicator" src="/img/dark-mode/info-error.svg" alt="info-icon">
+        <% } else {%>
+            <img id="info-symbol-indicator" src="/img/info-error.svg" alt="info-icon">
+        <% } %>
+
+        </div>
+        <span class="position-range-indicator">Broker level position limit</span>
+        <span class="position-note-indicator">As a broker, our position limit in equity index option contracts has been reached, 
+                                              we are unable to process any further orders. Try placing your order at a later time.
+        </span>
+      </div>
+
+      <div class="error-overlay-footer-buttons-indicator">
+        <div class="error-overlay-buttons-section-indicator">
+          <span class="position-back-indicator">Okay</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- New Square off overlay sayali -->
+
+
+<!-- New Square off overlay sayali -->
+
+
+<!-- <div class="overlay hidden-d" id="position-indicator">
+  <div class="overlay-model">
+    <div class="square-off-positions hidden-d">
+    <div class="squareOff-head">
+      <h1>Square off positions</h1>
+      <img src="/img/squareOff.svg" alt="">
+    </div>
+
+    <div class="squareOff-Profit">
+      <p>Profit/Loss</p>
+      <span>-99,99</span>
+    </div>
+
+    <div class="squareOff-selectAll">
+      <div class="checkbox-container flex" >
+        <label class="trade-container__checkbox">
+            <input class="select-all-trade-positions-checkbox trade-positions-checkbox" type="checkbox" checked>
+            <span></span>
+        </label>
+        <span>Select all <span>(6/6)</span></span>
+    </div>
+    </div>
+
+    </div>
+  </div>
+</div> -->
+
+
+
+<!-- SquareOff Confirm Overlay -->
+
+
+<div class="overlay hidden-d disableTextSelection" id="newSquareoff-confirm-overlay">
+  <div class="overlay-model">
+    <div class="newSquareOff-overlay-section-indicator">
+      <div class="newSquareOff-overlay-header-indicator">
+        <div class="newSquareOff-overlay-top-section-indicator">
+          <span>
+            <% if(initialParams.theme == 'dark') {%>
+              <img id="info-symbol-indicator" src="/img/dark-mode/info-error.svg" alt="info-icon">
+          <% } else {%>
+              <img id="info-symbol-indicator" src="/img/squareoffInfoIcon.svg" alt="info-icon">
+          <% } %>
+          </span>
+          <span>
+            <% if(initialParams.theme == 'dark') {%>
+              <img id="cross-dismissIcon" style="cursor: pointer;" src="/img/dark-mode/buy-cross.svg" alt="cross-icon" >
+          <% } else {%>
+              <img id="cross-dismissIcon" style="cursor: pointer;" src="/img/info-cross.svg" alt="cross-icon" >
+          <% } %>
+          </span>
+        </div>
+        <span class="newSquareOff-range-indicator">Square off positions?</span>
+        <span class="newSquareOff-note-indicator"><span class="confirmPos">6</span> selected positions will be squared off at market.
+        </span>
+      </div>
+      <div class="newSquareOff-overlay-footer-buttons-indicator">
+        <div class="newSquareOff-overlay-confirm-section-indicator" >
+          <span class="newSquareOff-confirm-indicator" id="place-square-off-order" onclick="placeMultiorders()">Confirm</span>
+          <span id="loading-button2" class="loading-btn2 hidden-d"></span>
+        </div>
+        <div class="newSquareOff-overlay-buttons-cancel-indicator">
+          <span class="newSquareOff-cancel-indicator" >Cancel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Est charges -->
+ <div class="overlay hidden-d disableTextSelection" id="est-charges-overlay" style="position: fixed;overflow: hidden;  touch-action: none;">
+    <div class="overlay-model">
+    <div class="est-main">
+      <div class="est-header">
+      <div class="close-esteverlay">
+      
+        <% if(initialParams.theme=='dark' ) {%>
+          <img src="/img/dark-mode/buy-cross.svg"  />
+          <% } else {%>
+            <img  src="/img/buy-cross.svg"  />
+            <% } %>
+      </div>
+    </div>
+<div class="est-errors hidden-d">
+  <div >
+    <% if(initialParams.theme=='dark' ) {%>
+      <img style="width: 36px;" src="/img/dark-mode/info-dark-grey.svg"  />
+      <% } else {%>
+        <img style="width: 40px;" src="/img/info-line.svg">
+        <% } %>
+
+
+  </div>
+  <p class="est-error">Unable to show estimated charges</p>
+  <p class="est-erro-des">The segment you are trying to trade in is inactive. Kindly activate it by visiting the profile section.</p>
+</div>
+    <div class="est-body">
+      <p class="est-head">Estimated charges</p>
+      <div class="est-toggle">
+        <div class="main-toggle">
+          <div class="toggle-btn toggle-amount toggle-active" onclick="estToggle('amount')">Amount</div>
+          <div class="toggle-btn toggle-rate " onclick="estToggle('rate')">Rate</div>
+        </div>
+      </div>
+
+      <div class="amt-body" style="padding-top: 16px;">
+        <div class="est-brokarage">
+          <p>Brokerage </p>
+          <p class="est-brokarage-val">00.00</p>
+        </div>
+  
+        <div class="est-ext-charges">
+          <p>External charges/taxes</p>
+          <p class="externalCharges-val">00.00</p>
+        </div>
+  
+        <div class="sab-charges">
+          <p>Transaction charges</p>
+          <p class="transactionCharges-val">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>STT/CTT </p>
+          <p class="sttCharges-val">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>SEBI tax </p>
+          <p class="sebiCharges-val">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>Stamp duty </p>
+          <p class="stampCharges-val">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>GST</p>
+          <p class="gstCharges-val">00.00</p>
+        </div>
+        <div class="est-brokarage" style="margin-top: 0px;">
+          <p>Total charges</p>
+          <p class="totalCharges-val">00.00</p>
+        </div>
+      </div>
+      <div class="rate-body hidden-d" style="padding-top: 16px;">
+        <div class="est-brokarage">
+          <p>Brokerage </p>
+          <p class="rate-brokerage">00.00</p>
+        </div>
+  
+        <div class="est-ext-charges">
+          <p>External charges/taxes</p>
+          <p class="rateExternalChg"></p>
+        </div>
+  
+        <div class="sab-charges">
+          <p>Transaction charges</p>
+          <p class="rateTransactionChg">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>STT/CTT </p>
+          <p class="rateSttChg">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>SEBI tax </p>
+          <p class="rateSebiChg">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>Stamp duty </p>
+          <p class="rateStampChg">00.00</p>
+        </div>
+        <div class="sab-charges">
+          <p>GST</p>
+          <p class="rateGstChg">00.00</p>
+        </div>
+      </div>
+     
+
+     <p class="terms-condition">The above are only the estimated charges. Please refer to the contract note for actual charges. <a href="https://www.kotaksecurities.com/disclaimer/">Terms & conditions</a></p>
+    </div>
+    </div>
+    </div>
+  </div> 

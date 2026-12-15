@@ -1,0 +1,798 @@
+<header class="header hidden-d">
+    <div class="header__group">
+        <img class="header__cancel" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Cancel">
+        <img class="header__brand" src="<%= initialParams.CDN %>/img/brand-full.svg" alt="Brand">
+    </div>
+    <!-- <img class="header__alert" src="img/alert.svg" alt="Alert"> -->
+</header>
+
+<div class="top-bar sticky hidden-d">
+    <div class="global-search">
+        <div class="global-search__left" style="gap: 8px;">
+            <!-- <% if (initialParams.theme === 'dark') { %> 
+                <img style="width: 20px;height: 20px;" class="global-search__search" id="" src="<%= initialParams.CDN %>/img/dark-mode/downside-arrow.svg" alt="Search">
+            <% } else { %> 
+                <img style="width: 20px;height: 20px;" class="global-search__search" id="" src="<%= initialParams.CDN %>/img/downside-arrow.svg" alt="Search">
+            <% } %>  -->
+            <% if (initialParams.theme === 'dark') { %>
+                <img style="width: 16px;height: 16px;" class="global-search__search" id="" src="<%= initialParams.CDN %>/img/dark-mode/search.svg" alt="search">
+                <% } else { %>
+                <img style="width: 16px;height: 16px;" class="global-search__search" id=""  src="<%= initialParams.CDN %>/img/search.svg" alt="search">
+                <% } %>
+            <span class="exceutionBackArrow hidden-d" onclick="openTradesAdded(event)" style="width: 20px;height: 20px;display: flex;justify-content: center;align-items: center;">
+                    <% if (initialParams.theme === 'dark') { %>
+                        <img style="width: 15px;height: 13.33px;" class="clickable"  src="<%= initialParams.CDN %>/img/dark-mode/arrow.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="">
+                    <%} else { %>    
+                        <img style="width: 15px;height: 13.33px;"  class="clickable" src="<%= initialParams.CDN %>/img/arrow-back-black.svg" alt="Close" style="width: 20px;height: 20px; transform: rotate(360deg); transition: all 0.5s ease 0s;" onclick="" >
+                    <%} %> 
+            </span>    
+            <div class="global-search__data" data-token="47828">
+                <div style="display: flex;justify-content: space-between;align-items: center;">
+                    <span class="mobile-normal-symbol">
+                        <span class="title-gsnormal"><h1 class="global-search__title">-</h1></span>
+                        <span class="mobile-normal-exchange hidden-d">
+                            <span class="symbol_tag global_search-symbol-tag" style="display: none !important;" id="mobile-topbar-exchange-normal"></span>
+                        </span>
+                    </span>
+                    <span class="flex" style="gap: 4px;">
+                        <img src="/img/divider.svg" class="hidden-d" style="height: 24px;">
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <div class="global-search__info flex hidden-d">
+                                <img style="width: 20px;height: 20px;" class="global-search__info-icon" style="width:28px;height:24px" src="<%= initialParams.CDN %>/img/dark-mode/info-dark-grey.svg" alt="Info">
+                            </div>
+                        <% } else { %> 
+                            <div class="global-search__info flex hidden-d">
+                                <img style="width: 20px;height: 20px;" class="global-search__info-icon" style="width:28px;height:24px" src="<%= initialParams.CDN %>/img/info-blue.svg" alt="Info">
+                            </div>
+                        <% } %>
+                    </span>
+
+                    <h1 class="global-search__strategy-name hidden-d">nifty strategy</h1>
+                    <!-- <% if (initialParams.theme === 'dark') { %> 
+                        <img class="global-search__edit hidden-d" src="/img/dark-mode/action-edit.svg" alt="edit">
+                    <% } else { %> 
+                        <img class="global-search__edit hidden-d" src="/img/action-edit.svg" alt="edit">
+                    <% } %> -->
+                    <div class="threeDotIcon str-rename-con" onclick="openOverlay(renameOverlay)">
+                            <% if (initialParams.theme == 'dark') {%>
+                                <img class="edit-icon" style="width: 18px; height: 18px;" src="/img/dark-mode/3-dot-vertical-icon.svg">
+                            <% } else { %>
+                                <img class="edit-icon" style="width: 18px; height: 18px;" src="/img/3-dot-vertical-icon.svg">
+                            <% }%>
+                            <div class="rename-overlay animate__modal-fall hidden-d "  >
+                                <div class="rename-container overlay-model">
+                                  <ul>
+                                    <li class="openRenameOverlay">
+                                        <% if (initialParams.theme == 'dark') {%>
+                                            <img class="rename-Icon edit-icon" style="width: 20px; height: 20px;" src="/img/dark-mode/web-pencil.svg">
+                                        <% } else { %>
+                                            <img class="rename-Icon edit-icon" style="width: 20px; height: 20px;" src="/img/web-pencil.svg">
+                                        <% }%>  
+                                      <!-- <img class="info-icon" src="<%= initialParams.CDN %>/img/video-cam.svg" alt="strategies"> -->
+                                      <span class="label">Rename</span></li>
+                                    <!-- <li onclick="openSingleDeleteOverlay()">
+                                        <% if (initialParams.theme == 'dark') {%>
+                                            <img class="" style="width: 18px; height: 18px;" src="/img/dark-mode/trash-red.svg">
+                                        <% } else { %>
+                                            <img class="" style="width: 18px; height: 18px;" src="/img/trash-icon-sb.svg">
+                                        <% }%>
+                                      <span class="label">Delete</span></li> -->
+                                  </ul>
+                                </div>
+                                </div>
+                         </div>
+
+                    
+                </div>
+                <div class="global-search__price global-search__price--mobile hidden-d">
+                    <span class="title-gsnew hidden-d"></span>
+                    <span class="symbol_tag global_search-symbol-tag hidden-d" style="display: none !important;" id="mobile-topbar-exchange"></span>
+                    
+                    <span id="0-searched-ltp" class="global-search__ltp">0.00</span>
+                    <span id="0-searched-pointchange" class="global-search_pointchange c-green">+0.00</span>
+                    <span id="0-searched-percentchange" class="global-search__change c-green">(0.00%)</span>
+                    <!-- info icon -->
+                </div>
+                <div class="opt-fut-toggle hidden-d" onclick="optfutToggle(event)" id="opt-fut-toggle-bar">
+                    <span id="opt" class="opt-fut-active">OPT</span>
+                    <span id="fut">FUT</span>
+                </div>
+                
+            </div>
+            <input class="global-search__input hidden-d" type="text">
+
+
+        </div>
+
+        <button type="button" class="underlying-chart-button mobile-underlying-chart-button" onclick="openUnderlyingChartOverlay(event)" aria-label="View underlying chart">
+            <img src="img/underlying.svg" alt="View underlying chart" />
+        </button>
+
+        <div class="global-search__middle hidden-d" style="display: flex;justify-content: space-between;align-items: center;gap: 16px;width: 35%;">
+         <!--   <div class="mobile-add-legs-con mobile-add-legs-popup-con" onclick="mobileclearAllLegsButton(this,event);">
+                    <% if (initialParams.theme === 'dark') {%>
+                        <img class="" src="/img/dark-mode/cross-circle-blue-bg.svg" alt="plus-circle">
+                    <%} else {%>
+                        <img class="" src="/img/cross-circle-blue-bg.svg" alt="plus-circle">
+                    <%} %>
+                     <img class="" src="/img/plus-circle-white-bg.svg" alt="plus-circle">
+                    <span>Clear all</span>
+            </div> -->
+            <!-- settings-icon -->
+            <% if (initialParams.theme === 'dark') { %> 
+                <img class="table-toggle-container__settings hidden-d" src="<%= initialParams.CDN %>/img/dark-mode/settings.svg" alt="Settings">
+            <% } else { %> 
+                <img class="table-toggle-container__settings hidden-d" src="<%= initialParams.CDN %>/img/settings.svg" alt="Settings">
+            <% } %>
+            
+            <!-- filter-icon -->
+           <!-- <% if (initialParams.theme === 'dark') { %> 
+                <img style="width: 20px; height: 20px;" class="table-toggle-container__filter" src="img/dark-mode/mobile-filter-icon.svg" alt="Settings">
+            <% } else { %> 
+                <img style="width: 20px; height: 20px;" class="table-toggle-container__filter" src="img/mobile-filter-icon.svg" alt="Settings">
+            <% } %> -->
+        </div>
+
+
+        <div class="global-search__right">
+            <div class="gs__save-share hidden-d">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="global-search__save" src="/img/dark-mode/save-circle.svg" alt="save">
+                    <img class="global-search__share" src="/img/dark-mode/share-circle.svg" alt="share">
+                <% } else { %>  
+                    <img class="global-search__save" src="/img/save-circle.svg" alt="save">
+                    <img class="global-search__share" src="/img/share-circle.svg" alt="share">
+                <% } %> 
+            </div>
+        </div>
+        <div class="strategy-status hidden-d">
+            <span class="paused-strategy-elem paused-label hidden-d">PAUSED</span>
+
+        </div>
+        <div class="basket-toggle-wrap">
+            <span class="toggle-label">Basket</span>
+            <!-- <label class="switch">
+                <input type="checkbox" id="basketModeToggle" onchange="toggleBasketMode(this)">
+                <span class="slider"></span>
+            </label> -->
+            <label class="settings__switch">
+                <input type="checkbox" id="basketModeToggle">
+                <span class="settings__slider"></span>
+            </label>
+        </div>
+        <!-- <div class="global-search__autocomplete-dropdown animate__modal-fall hidden-d">
+        <div class="global-search__autocomplete overlay-model" style="height: max-content;"></div>
+    </div> -->
+    </div>
+    <div class="row-3 entryExitStrategyLTPContainerStrategyExecute hidden-d">
+        <div class="col-1" >
+            <div class="entryColumn">
+                <div class="titleHeader">Entry</div>
+                <div class="entry-value value">-</div>
+            </div>
+            <div class="exitColumn">
+                <div class="titleHeader">Exit</div>
+                <div class="exit-value value">-</div>
+            </div>
+        </div>
+        <div class="col-2">
+            <div class="titleHeader">Strategy LTP</div>
+            <div class="strat-LTP value">0</div>
+        </div>
+        <div class="col-3">
+            <div class="titleHeader">P&L</div>
+            <div class="value">-</div>
+        </div>
+    </div>
+    <button class="hidden-d" id="rotatechartbtn" onclick="rotatechart()"><img src="<%= initialParams.CDN %>/img/rotate.svg" alt=""></button>
+
+    <!-- <div class="trade-container" style="margin-bottom: 1rem;">
+        <div class="trade-container__sticky">
+            <div class="trade-container__header">
+                <div class="flex trade-container__left ">
+                  <p class="number-of-legs-title">Number of legs</p>
+                  <div class="flex added-legs-con">
+                      <h2 class="trade-container__trades added-legs" id="po-added-legs">0</h2>
+                      <p class="legs-count total-legs" style="margin-left: 1px;"> /4 added</p>
+                  </div>
+                    <img class="flex" style="width: 18px; height: 18px;" src="/img/action-edit.svg">
+                    
+                </div>
+                <div class="trade-container__right">
+                    <span id="trades-total-pnl" class="trade-container__price c-green hidden-d">&#8377;0.00</span>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="trade-container__dropdown" src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="Expand">
+                    <% } else { %> 
+                        <img class="trade-container__dropdown" src="<%= initialParams.CDN %>/img/dropdown.svg" alt="Expand">
+                    <% } %> 
+                </div>
+            </div>
+            <div class="select-all-checkbox">
+                <div class="checkbox-container" >
+                    <label class="trade-container__checkbox">
+                        <input class="select-all-trade-positions-checkbox trade-positions-checkbox" type="checkbox" checked>
+                        <span></span>
+                    </label>
+                    <span>Select all</span>
+                </div>
+                <div class="h-divider"></div>
+            </div>
+            <div class="trade-positions-wrapper">
+                <div class="trade-positions trade-positions--animate">
+                    <div class="trade-positions__header">
+                        <span>Positions</span>
+                        <span class="hidden-d">P&L</span>
+                    </div>
+
+                    <% for (let i = 0; i < 0; i++) { %> 
+                    <div class="trade-position" data-token="44972">
+                        <div class="trade-position__data">
+                            <div class="trade-position__left">
+                                <div class="trade-position__upper">
+                                    <div class="trade-position__checkbox-container">
+                                        <label class="trade-container__checkbox">
+                                            <input class="trade-position-checkbox" type="checkbox" checked>
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <span class="trade-position__title">NIFTY</span> 
+                                    <span class="trade-position__action c-put-background">12000 PUT</span> 
+                                    <span class="trade-position__month c-put-background">MAR</span>
+                                </div>
+                                <div class="trade-position__lower">
+                                    <div class="trade-position__qty">
+                                        <div>QTY</div> 
+                                        <div>125</div> 
+                                    </div> 
+                                    <div class="trade-position__avg">
+                                        <div>AVG</div>
+                                        <div>302.00</div>  
+                                    </div>
+                                    <div  class="trade-position__ltp">
+                                        <div>LTP</div>
+                                        <div id="44972-tradeposition-ltp">306.10</div>
+                                    </div>
+                                </div> 
+                            </div>
+                            <div class="trade-position__right">
+                                <span class="trade-position__price c-green">+ &#8377;275.50</span>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+
+                <div class="trade-container__trades-added trade-positions--animate">
+                    <% for (let i = 0; i < 0; i++) { %> 
+                    <div class="trade-position" data-token="44972">
+                        <div class="trade-position__data">
+                            <div class="trade-position__left">
+                                <div class="trade-position__upper">                                    
+                                    <div class="trade-position__checkbox-container">
+                                        <label class="trade-container__checkbox">
+                                            <input class="trade-position-checkbox" type="checkbox" checked>
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <span class="trade-position__title">NIFTY</span> 
+                                    <span class="trade-position__action <%= i == 0 ? 'c-call-background' : 'c-put-background' %>">12000 PUT</span> 
+                                    <span class="trade-position__month <%= i == 0 ? 'c-call-background' : 'c-put-background' %>">MAR</span>
+                                </div>
+                                <div class="trade-position__lower">
+                                    <div class="trade-position__qty">
+                                        <div>QTY</div>
+                                        <div>125</div>
+                                    </div> 
+                                </div> 
+                            </div>
+                            <div class="trade-position__right">
+                                <span class="trade-position__price">306.10</span>
+                            </div>
+                        </div>
+
+                        <div class="trade-position__actions">
+                            <div class="trade-position__actions-edit">
+                                <img src="<%= initialParams.CDN %>/img/action-edit.svg" alt="Edit">
+                                <span>Edit</span>
+                            </div>
+                            <div class="trade-position__actions-delete">
+                                <img src="<%= initialParams.CDN %>/img/action-delete.svg" alt="Delete">
+                                <span>Delete</span>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+
+                    <div class="add-legs-con flex-l">
+
+                        <button class="trade-positions__add trade-positions__add--mute flex" style="gap: 5px;">
+                            <% if (initialParams.theme === 'dark') { %> 
+                                <img class="" src="<%= initialParams.CDN %>/img/dark-mode/plus-circle.svg" alt="plus-circle">
+                            <% } else { %> 
+                                <img class="" src="<%= initialParams.CDN %>/img/plus-circle-white-bg.svg" alt="plus-circle">
+                            <% } %> Add leg
+                        </button>
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img class="flex" src="<%= initialParams.CDN %>/img/dark-mode/error-circle-black-icon.svg">
+                    <% } else { %> 
+                        <img class="flex" src="<%= initialParams.CDN %>/img/error-circle-black-icon.svg">
+                    <% } %>
+
+                    <div class="hover-tooltip add-new-legs-hover-tooltip hidden-d">
+                        <i class="img-c-add-new-legs">
+                          <% if (initialParams.theme === 'dark') { %> 
+                            <img class="" src="<%= initialParams.CDN %>/img/dark-mode/hover-tooltip-sine-wave.svg" alt="tool-tip">
+                        <% } else { %> 
+                            <img class="" src="<%= initialParams.CDN %>/img/hover-tooltip-sine-wave.svg" alt="tool-tip">
+                        <% } %> 
+                        </i>
+                        <span>You can only add upto 4 legs</span>
+                      </div>
+
+                </div>
+                <div class="flex-sb lot-multiplier-wrapper-container">
+                    <div class="lot-multiplier-section flex">
+                        <span class="lot-multiplier-title">Lot multiplier</span>
+    
+                        <div class="popup-normal-lots add-trade__lots-row flex-sb">
+                            <label style="cursor: text; display: flex; width: 100%; align-items: center;">
+                            <input class="add-trade__lots" min="1" max="999"
+                                onkeydown="if(event.key==='.'){event.preventDefault();}"
+                                oninput="event.target.value = event.target.value.replace(/[^0-9]*/g,'');"
+                                onchange="onChangeLotMultiplier()"
+                                id="po-lots-multiplier-input" type="number" value="1">
+                            </label>
+                            <span style="display: flex; flex-direction: column; gap: 5px;">
+                            <button onclick="incLotMultiplier()" style="transform: rotate(180deg);">
+                                <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/arrow-down.svg" alt="inc" />
+                                <% } else { %>
+                                    <img src="<%= initialParams.CDN %>/img/chevron-down-blue.svg" alt="inc" />
+                                    <% } %>
+                            </button>
+                            <button onclick="decLotMultiplier()" style="transform: rotate(360deg);">
+                                <% if (initialParams.theme==='dark' ) { %>
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/arrow-down.svg" alt="inc" />
+                                <% } else { %>
+                                    <img src="<%= initialParams.CDN %>/img/chevron-down-blue.svg" alt="inc" />
+                                    <% } %>
+                            </button>
+                            </span>
+                        </div>
+    
+                    </div>
+                    <div class="flex lots-multiplier-right">
+                        <span class="lots-multiplier-strategy-title">Strategy LTP: <span class="strat-LTP">0.00</span></span> 
+                        <span class="flex"> <% if (initialParams.theme==='dark' ) { %>
+                        <img class = "stratltp-info-icon" onclick="stratLTPInfoRender()" src="<%= initialParams.CDN %>/img/dark-mode/info-blue-transparent.svg" alt="inc" />
+                        <% } else { %>
+                            <img class = "stratltp-info-icon" onclick="stratLTPInfoRender()" src="<%= initialParams.CDN %>/img/info-blue-transparent.svg" alt="inc" />
+                        <% } %>
+                        </span>
+                    </div>
+                </div>
+                <div class="hr-divider hidden-d"></div>
+                <div class="spread-calc hidden-d" onclick="openSpreadCal()">
+                    <span>
+                        <h4>Current spread</h4>
+                        <h2 id="spread-calc-val">0.00</h2>
+                    </span>
+                    <% if (initialParams.theme === 'dark') { %>
+                        <h4 class="view-spread-calc">View calculation <img src="/img/dark-mode/question-mark.svg" alt="question-mark"></h4>
+                    <% } else { %>
+                        <h4 class="view-spread-calc">View calculation <img src="/img/question-mark.svg" alt="question-mark"></h4>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div> -->
+   
+
+    <!-- toggle is visible for mobile 23-11-2022 -->
+    <div class="table-toggle-container hidden-d">
+        <div class="toggle-container" id="oc-toggle-container">
+            <div id="active-option-toggle" class="toggle-selector">Normal</div>
+            <div class="toggle toggle--1">Normal</div>
+            <div class="toggle-vertical-divider toggle-vertical-divider--left hidden-d"></div>
+            <div class="toggle toggle--2">Straddle</div>
+            <div class="toggle-vertical-divider toggle-vertical-divider--right"></div>
+            <div class="toggle toggle--3">Advanced</div>
+        </div>
+    </div>
+
+    <div class="table-filter-container hidden-d">
+        <div class="table-filter__toggle">
+            <div class="toggle-container">
+                <div class="toggle-selector">LTP</div>
+                <div class="toggle toggle--1">LTP</div>
+                <div class="toggle-vertical-divider toggle-vertical-divider--left hidden-d"></div>
+                <div class="toggle toggle--2">OI</div>
+                <div class="toggle-vertical-divider toggle-vertical-divider--right"></div>
+                <div class="toggle toggle--3">GREEKS</div>
+            </div>
+        </div>
+        <div class="table-filter__date">
+            <div class="table-filter__date-options flex">
+                <% if(initialParams.theme == 'dark') {%>
+                    <img src="/img/dark-mode/blue-calender.svg" alt=""  id="table-filter__date-calendar">
+                <%} else {%>
+                    <img src="/img/blue-calender.svg" alt=""  id="table-filter__date-calendar">
+                <%}%>
+                <span></span>
+            </div>
+            <!-- <div class="table-filter__date-dropdown hidden-d" >
+            </div> -->
+        </div>
+       <!-- <div class="flex hidden-d">
+            <span class="settings__switch_txt">Per lot</span>
+            <label class="settings__switch per_lot">
+                <input type="checkbox" id="oc-settings-lot-multiplier">
+                <span class="settings__slider"></span>
+            </label>
+        </div> -->
+        <div class="flex">
+            <% if(initialParams.theme == 'dark') {%>
+                    <img class="table-toggle-container__filter" style="width: 20px; height: 20px;" src="/img/dark-mode/setting-blue-icon.svg" alt="settings"  id="">
+               <%} else {%>
+                    <img class="table-toggle-container__filter" style="width: 20px; height: 20px;" src="/img/setting-blue-icon.svg" alt="settings"  id="">
+            <%}%>
+        </div>
+    </div>   
+    
+    <div class="oc-call-put-header flex-sb hidden-d" style="height: 30px;">
+        <div class="flex-sb w-100" style="height: 100%;">
+            <button id="greek-arrow-left" class="hidden-d" onclick="handleGreekScroll('left',this)">
+                <% if(initialParams.theme == 'dark') {%>
+                    <img src="/img/dark-mode/greek-arrow-right.svg" style="transform: rotate(180deg);">
+                <%} else {%>
+                    <img src="/img/greek-arrow-right.svg" style="transform: rotate(180deg);">
+                <%}%>
+            </button>
+            <div style="width: 100%;" class="flex">CALL</div>
+        </div>
+        <div class="flex-sb w-100" style="height: 100%;">
+            <div style="width: 100%;" class="flex">PUT</div>
+            <button id="greek-arrow-right" class="hidden-d" onclick="handleGreekScroll('right',this)">
+                <% if(initialParams.theme == 'dark') {%>
+                    <img src="/img/dark-mode/greek-arrow-right.svg">
+                <%} else {%>
+                    <img src="/img/greek-arrow-right.svg">
+                <%}%>
+            </button>
+        </div>
+    </div>
+    <div class="oc-table-header">
+        <div id="normal-ltp-header" class="hidden-d row-header row-header--2 flex" style="align-items: start; padding-bottom: 8px;">
+            <div class="oi-th oi-row-normal hidden-d" style="text-align: left; width: 40%;display: flex;align-items: center;gap: 4px;">
+                <div class="ocheadtext">OI</div>
+                <% if (initialParams.theme === 'dark') { %> 
+                <span style="width: 19px;height: 8px;background-color: rgba(37, 194, 146, 0.5);display: inline-block;border-radius: 5px;">
+                    <% } else { %> 
+                <span style="width: 19px;height: 8px;background-color: var(--Solid-green-250, #B2F0DA);display: inline-block;border-radius: 5px;">
+                    <% } %>
+                </span>       
+            </div>
+            <div class="ltp-row-normal" style="text-align: left; width: 40%;">
+                <div class="ocheadtext">
+                    LTP
+                </div>
+                
+            </div>
+            <div class="th--iv flex" style="width: 20%;">
+                <div class="strike-container" style="display: flex; gap: 4px; align-items: center; justify-content: center;">
+                    <div class="strike ocheadtext">
+                        Strike
+                    </div>
+                    <div class="flex ocheadsubtext hidden-d" style="color: #2B313399">
+                        IV
+                    </div>
+                </div>
+            </div>
+            <div class="ltp-row-normal" style="text-align: right; width: 40%;">
+                <div class="ocheadtext">
+                    LTP
+                </div>
+                
+            </div>
+            <div class="oi-th oi-row-normal hidden-d" style="text-align: right;width: 40%;display: flex;align-items: center;gap: 4px;justify-content: end;">
+                <div class="ocheadtext">OI</div>
+                <% if (initialParams.theme === 'dark') { %> 
+                <span style="width: 19px;height: 8px;background-color: rgba(250, 71, 77, 0.5);display: inline-block;border-radius: 5px;">
+                    <% } else { %> 
+                <span style="width: 19px;height: 8px;background-color: var(--solid-red-250, #F8B1B2);display: inline-block;border-radius: 5px;">
+
+                    <% } %>
+                </span>                               
+            </div>
+        </div>
+        <div id="normal-greeks-header" class="hidden-d " style="overflow-x:hidden; transition: margin 300ms;">
+            <div class="row-header row-header--2 flex-l" style="padding: 8px 12px;">
+                <div class="sub-div ocheadtext hideGreekscol normal-call-gamma" style="text-align: start;">Gamma</div>
+                <div class="sub-div ocheadtext hideGreekscol normal-call-vega" style="text-align: start;">Vega</div>
+                <div class="sub-div ocheadtext hideGreekscol normal-call-theta" style="text-align: start;">Theta</div>
+                <div style="width:20%;text-align: start;" class="sub-div ocheadtext normal-call-delta">Delta</div>
+                <div style="width:20%; min-width: 72px;" class="sub-div ocheadtext normal-call-ltp">LTP</div>
+                <div style="width:20%;" class="sub-div th--iv normalGreeksStrike"> 
+                    <div class="strike-container" style="display: flex; justify-content: center; align-items: center; gap: 4px;">
+                        <div class="str ocheadtext">
+                            Strike
+                        </div>
+                        <div class="ocheadsubtext">
+                            IV
+                        </div>
+                    </div>
+                </div>
+                <div style="width:20%;" class="sub-div ocheadtext normal-put-ltp">LTP</div>
+                <div style="width:20%; text-align: end;padding-inline: 12px;" class="sub-div ocheadtext normal-put-delta">Delta</div>
+                <div style="width:20%; text-align: end;padding-inline: 12px;" class="sub-div ocheadtext hideGreekscol normal-put-theta">Theta</div>
+                <div style="width:20%; text-align: end;padding-inline: 12px;" class="sub-div ocheadtext hideGreekscol normal-put-vega">Vega</div>
+                <div style="width:20%; text-align: end;padding-inline: 12px;" class="sub-div ocheadtext hideGreekscol normal-put-gamma">Gamma</div>
+            </div>
+        </div>
+        <div id="straddle-ltp-header" class="hidden-d">
+            <div class="row-header row-header--1 flex" style="padding: 12px;">
+                <div colspan="4">CALL + PUT</div>
+            </div>
+            <div class="row-header row-header--2 flex-l" style="gap: 2px; padding-bottom: 8px;">
+                <div style="width: 16%;text-align: center;" class="ocheadtext"> Strike </div>
+                <div class="th--iv ocheadtext" style="width: 14%;text-align: center;" class="ocheadtext">IV</div>
+                <div style="width: 35%;text-align: center; display: flex; justify-content: center;gap: 4px; align-items: center; ">
+                    <div class="ocheadtext">Straddle</div>
+                    <div class="ocheadsubtext">LTP</div>
+                </div>
+                <div class="oi-th" style="text-align: right;width: 35%;padding-right: 12px;display: flex; justify-content: end;gap: 4px; align-items: center;">   
+                    <div class="ocheadtext">OI</div>                 
+                    <div>
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <span style="width: 19px;height: 8px;background-color: rgba(250, 71, 77, 0.5);display: inline-block;border-radius: 5px;">
+                        <% } else { %> 
+                            <span style="width: 19px;height: 8px;background-color: var(--solid-red-250, #F8B1B2);display: inline-block;border-radius: 5px;">
+                        <% } %>
+                            </span>                                                     
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="straddle-greeks-header" class="hidden-d">
+            <div class="row-header row-header--1 flex" style="padding: 12px;">
+                <div colspan="6" class="straddle-greek-header">CALL + PUT</div>
+            </div>
+            <div class="row-header row-header--2 flex-l" >
+                <div class="sub-div th--iv" style="width: 20%;">
+                    <div class="strike-container" >
+                        <div class="strike ocheadtext">
+                            Strike
+                        </div>
+                        <div class="ocheadsubtext">
+                            IV
+                        </div>
+                    </div>                    
+                </div>
+                <div style="width: 16%;">
+                    <div class="sub-div strike-container">
+                        <div class="ocheadtext">
+                            CALL
+                        </div>
+                        <div class="row-2 ocheadsubtext">
+                            Delta
+                        </div>
+                    </div>
+                </div>
+                <div style="width: 16%;">
+                    <div class="sub-div strike-container">
+                        <div class="ocheadtext">
+                            PUT
+                        </div>
+                        <div class="row-2 ocheadsubtext">
+                            Delta
+                        </div>
+                    </div>
+                </div>                
+                <div class="sub-div ocheadtext" style="width: 16%;"> Theta </div>
+                <div class="sub-div ocheadtext" style="width: 16%;"> Vega </div>
+                <div class="sub-div ocheadtext" style="width: 16%;"> Gamma </div>
+            </div>
+        </div>
+        <div id="strangle-ltp-header" class="hidden-d row-header row-header--2 flex" style="align-items: start; padding-bottom: 8px;">
+            <div class="oi-th oi-row-normal hidden-d" style="text-align: left; width: 30%; display: flex; align-items: center;gap: 4px;">
+                <div class="ocheadtext">OI</div>
+                <% if (initialParams.theme === 'dark') { %> 
+                <span style="width: 19px;height: 8px;background-color: rgba(37, 194, 146, 0.5);display: inline-block;border-radius: 5px;">
+                    <% } else { %> 
+                <span style="width: 19px;height: 8px;background-color: var(--Solid-green-250, #B2F0DA);display: inline-block;border-radius: 5px;">
+                    <% } %>
+                </span>       
+            </div>
+            <div class="ltp-row-normal" style="text-align: left; width: 30%;">
+                <div class="ocheadtext">
+                    LTP
+                </div>
+                
+            </div>
+            <div class="th--iv flex" style="width: 20%;">
+                <div class="strike-container" style="display: flex; gap: 4px;">
+                    <div class="strike ocheadtext">
+                        Strike
+                    </div>
+                    <div class="flex ocheadsubtext" style="color: #2B313399">
+                        IV
+                    </div>
+                </div>
+            </div>
+            <div class="th--iv flex" style="width: 20%;">
+                <div class="strike-container" style="display: flex; gap: 4px;">
+                    <div class="strike ocheadtext">
+                        Strike
+                    </div>
+                    <div class="flex ocheadsubtext" style="color: #2B313399">
+                        IV
+                    </div>
+                </div>
+            </div>
+            <div class="ltp-row-normal" style="text-align: right; width: 30%;">
+                <div class="ocheadtext">
+                    LTP
+                </div>
+                
+            </div>
+            <div class="oi-th oi-row-normal hidden-d" style="text-align: right;width: 30%;display: flex; align-items: center;gap: 4px; justify-content: end;">
+                <div class="ocheadtext">OI</div>
+                <% if (initialParams.theme === 'dark') { %> 
+                <span style="width: 19px;height: 8px;background-color: rgba(250, 71, 77, 0.5);display: inline-block;border-radius: 5px;">
+                    <% } else { %> 
+                <span style="width: 19px;height: 8px;background-color: var(--solid-red-250, #F8B1B2);display: inline-block;border-radius: 5px;">
+
+                    <% } %>
+                </span>                               
+            </div>
+        </div>
+        <div id="strangle-greeks-header" class="hidden-d " style="overflow-x:hidden; transition: margin 300ms;">
+            <div class="row-header row-header--2 flex-l">
+                <div class="advance-call-gamma hideGreekscol sub-div ocheadtext" style="text-align: start; padding-inline: 12px;">Gamma</div>
+                <div class="advance-call-vega hideGreekscol sub-div ocheadtext" style="text-align: start; padding-inline: 12px;">Vega</div>
+                <div class="advance-call-theta hideGreekscol sub-div ocheadtext" style="text-align: start; padding-inline: 12px;">Theta</div>
+                <div style="width:16.6%; text-align: start;" class="advance-call-delta sub-div ocheadtext">Delta</div>
+                <div style="width:16.6%;" class="advance-call-ltp sub-div ocheadtext" style="min-width: 72px;">LTP</div>
+                <div style="width:16.6%;" class="advGreeksStrike1 sub-div th--iv" style="width:20%"> 
+                    <div class="strike-container">
+                        <div class="str ocheadtext">
+                            Strike 
+                        </div>
+                        <div class="ocheadsubtext">
+                            IV
+                        </div>
+                    </div>
+                </div>
+                <div style="width:16.6%;" class="advGreeksStrike2 sub-div th--iv" style="width:20%"> 
+                    <div class="strike-container">
+                        <div class="str ocheadtext">
+                            Strike 
+                        </div>
+                        <div class="ocheadsubtext">
+                            IV
+                        </div>
+                    </div>
+                </div>
+                <div style="width:16.6%;" class="advance-put-ltp sub-div ocheadtext" style="min-width: 72px;">LTP</div>
+                <div style="width:16.6%; text-align: end;" class="advance-put-delta sub-div ocheadtext">Delta</div>
+                <div class="advance-put-theta hideGreekscol sub-div ocheadtext" style="text-align: end;padding-inline: 12px;">Theta</div>
+                <div class="advance-put-vega hideGreekscol sub-div ocheadtext" style="text-align: end;padding-inline: 12px;">Vega</div>
+                <div class="advance-put-gamma hideGreekscol sub-div ocheadtext" style="text-align: end;">Gamma</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- <div class="rename-strategy-overlay hidden-d">
+    <div class="rename-strategy">
+        <div class="rename-strategy__header">
+            <h3>Rename the strategy rererrr</h3>
+            <% if (initialParams.theme === 'dark') { %> 
+                <img id="close-rename" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="Close">
+            <% } else { %> 
+                <img id="close-rename" src="<%= initialParams.CDN %>/img/cancel.svg" alt="Close">
+            <% } %>
+        </div>
+        <div class="rename-strategy__body">
+            <div class="price-ltp-container ltp-container" style="width: 100%;">
+                <label class="mpp-container_row-2 flex-l input values">
+                  <input  class="w-100 input rename-strategy__input" type="text">
+                  <span class="c-blue flex mpp-percent">
+                    <span></span>
+                    <span class="rename-strategy-limit">0/24</span>
+                  </span>
+                  <% if (initialParams.theme === 'dark') { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/dark-mode/error-circle.svg">
+                  <% } else { %>
+                  <img class="error-circle" src="<%= initialParams.CDN %>/img/error-circle.svg">
+                  <% } %>
+                </label>
+              </div>
+        </div>
+        <div class="rename-strategy__footer">
+            <button class="rename-strategy__save">Save</button>
+        </div>
+    </div>
+</div> -->
+
+<div class="spread-cal-overlay overlay hidden-d">
+    <div class="spread-cal-model overlay-model">
+        <div class="spread-cal-model_header flex-sb">
+            <h1>Net spread calculations</h1>
+            <% if(initialParams.theme == 'dark') {%>
+                <img class="spread-cal_close clickable" src="<%= initialParams.CDN %>/img/dark-mode/cancel.svg" alt="">
+            <%} else {%>
+                <img class="spread-cal_close clickable" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+            <%}%>
+        </div>
+        <div class="hr-divider"></div>
+        <div class="spread-cal-model_body_container">
+            <div class="spread-cal-model_body flex-co">            
+                <div class="spread-position">
+                    <div class="spread-position_upper flex-l">
+                        <span class="spread-position_title">NIFTY</span>
+                        <span class="position-action-month c-call-background">35500 CALL</span>
+                        <span class="position-action-month c-call-background"> 03 MAR</span>
+                    </div>
+                    <div class="spread-position_lower flex">
+                        <div>
+                            <span class="c-buy">QTY</span>
+                            <span>100</span>
+                        </div>
+                        <div>
+                            <span>LTP</span>
+                            <span>360.10</span>
+                        </div>
+                        <div>
+                            <span>Premium</span>
+                            <span>-30610000.09</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hr-divider"></div>                
+            </div>
+            <div class="spread-cal-model_net-premium">
+                <span>Net premium</span>
+                <span id="net-premium">0</span>
+            </div>
+        </div>        
+        <div class="hr-divider hide-dark"></div>
+        <div class="spread-cal-model_footer">
+            <div class="flex-sb">
+                <span>Net spread</span>
+                <span id="net-spread">0</span>
+            </div>
+            <p>(Ratio of legs added × LTP of each leg. LTP is (-) for buy and (+) for sell positions.)</p>
+        </div>
+    </div>
+</div>
+<div class="save-confirmation_overlay overlay hidden-d">
+    <div class="save-confirmation_model overlay-model">
+        <div class="info-container flex-co">
+            <% if(initialParams.theme == 'dark') {%>
+                <img class="info-img" src="<%= initialParams.CDN %>/img/dark-mode/info.svg" alt="">
+            <%} else {%>
+                <img class="info-img" src="<%= initialParams.CDN %>/img/info.svg" alt="">
+            <%}%>
+            <span class="c-blue" style="margin-top: 16px; margin-bottom: 12px;">Save strategy for later?</span>
+            <p>You can save this strategy in drafts and resume at your convenience later. </p>
+        </div>
+        <div class="hr-divider"></div>
+        <div class="btn-container flex-sb">
+            <button class="discard" onclick="closeSaveConfirmation()">Discard</button>
+            <button class="save bg-blue" onclick="saveStrategy()">Save as draft</button>
+        </div>
+        <div class="hr-divider"></div>
+    </div>
+
+</div>
+
+
+<!-- <div class="c-red" style="position: absolute; top: 20px;" id="strat-calc" onclick="stratLTPInfoRender()">
+    <h1>Click for Strategy Ltp</h1>
+</div> -->

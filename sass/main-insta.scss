@@ -1,0 +1,16 @@
+//insta
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+@import 'abstracts/utils';
+@import 'abstracts/animations';
+
+@import 'base/reset';
+@import 'base/base';
+@import 'base/typography';
+
+@import 'pages/top-bar';
+@import 'pages/bottom-panel.scss';
+@import 'pages/oc-table-insta';   
+@import 'pages/order-tab.scss';
+@import 'pages/chart.scss';
+@import 'pages/error-section.scss';

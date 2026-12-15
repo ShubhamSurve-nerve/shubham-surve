@@ -1,0 +1,52 @@
+@keyframes raise-modal {
+    // from { bottom: $init-modal-bottom }
+    from { 
+        bottom: -100% 
+    }
+    to { 
+        bottom: 0 
+    }
+}
+
+@keyframes raise-modal-rise {
+    // from { bottom: -100% }
+    // to { bottom: 0 }
+    from { 
+        // transform-origin: bottom;
+        // transform: scale(0); 
+        opacity: 0;
+        bottom: -80%;
+    }
+    to { 
+        // transform-origin: bottom;
+        // transform: scale(1); 
+        opacity: 1;
+        bottom: 0%;
+    }
+}
+
+@keyframes raise-modal-fall {
+    // from { bottom: 0 }
+    // to { bottom: -100% }
+    from { 
+        // transform-origin: bottom;
+        // transform: scale(1); 
+        opacity: 1;
+        bottom: 0%;
+    }
+    to { 
+        // transform-origin: bottom;
+        // transform: scale(0); 
+        opacity: 0;
+        bottom: -80%;
+    }
+}
+
+@keyframes drop {
+    from { 
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}

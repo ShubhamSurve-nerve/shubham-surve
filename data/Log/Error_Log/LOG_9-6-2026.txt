@@ -1,0 +1,4 @@
+9/6/2026, 5:40:49.015 pm : Strategybot SLT request received: N3RV32o18
+9/6/2026, 5:40:53.487 pm : [USER_AUTH] N3RV32o18:Success Journey:HOME_PAGE
+9/6/2026, 5:40:53.487 pm : Error occured in exports.decodeJWT: InvalidTokenError: Invalid token specified
+9/6/2026, 5:40:53.488 pm : Error occured in strategybot validateSuccess: TypeError: Cannot read properties of undefined (reading 'SESSION')

@@ -1,0 +1,382 @@
+.trade-edit-overlay {
+    position: fixed;
+    top: 0;
+    // left: 0;
+    // width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1005;
+}
+.web{
+    .trade-edit-overlay{
+        left: 0;
+        width: 100%;
+    }
+    .add-trade__lots-row .lots-total{
+        width: 12rem;
+    }
+}
+.trade-edit {
+    width: 100%;
+    // padding: 2rem 1.6rem 2rem;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: $color-white;
+    border-radius: 2rem 2rem 0 0;
+
+    &__header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        // margin-bottom: 3.3rem;
+        padding: 20px;
+        border-bottom: 1px solid #EEF3F6;
+        span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: $color-black-secondary;
+        }
+
+        img {
+            width: 1.3rem;
+        }
+    }
+
+    &__row-action {
+        font-weight: 500;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    &__row-details {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+
+        h2 {
+            font-weight: 400;
+            font-size: 1.5rem;
+            letter-spacing: 0.0025em;
+            color: $color-black-primary;
+            margin-right: 1.1rem;
+        }
+
+        span {
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-right: 1.1rem;
+            padding: 0.2rem 0.75rem;
+            border-radius: 0.6rem;
+        }
+    }
+
+    &__row-fields {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        &-left {
+            width: 40%;
+            position: relative;
+
+            label {
+                margin-bottom: 1rem;
+            }
+
+            #payoff-trade-edit-multiplier {
+                font-weight: 400;
+                font-size: 1.35rem;
+                color: $color-black-secondary;
+                letter-spacing: 0.005em;
+                position: absolute;
+                right: 1.5rem;
+                bottom: 1.9rem;
+                transform: translateY(50%);
+            }
+        }
+
+        &-right {
+            width: 40%;
+
+            div {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+                position: relative;
+            }
+
+            &-ltp {
+                font-size: 1.2rem;
+                font-weight: 500;
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 1.4rem;
+            color: $color-black-secondary;
+        }
+
+        input {
+            width: 100%;
+            padding: 0 1rem;
+            height: 3.8rem;
+            // border: 0.1rem solid rgba(0, 0, 0, 0.08);
+            border-radius: 1rem;
+            color: $color-black-secondary;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        input::placeholder {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: $color-black-secondary;
+        }
+    }
+
+    &__btn-container {
+        width: 100%;
+        text-align: right;
+        // margin-top: 5rem;
+        padding: 16px;
+        border-top: 1px solid #EEF3F6;
+    }
+
+    &__done {
+        font-weight: 500;
+        font-size: 1.4rem;
+        color: #fff;
+        background-color: #0d4582;
+        padding: 1rem 1.2rem;
+        border-radius: 1rem;
+        width: 100%;
+        line-height: 24px;
+    }
+}
+
+.dark-theme {
+    .trade-edit-overlay {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+    .trade-edit__btn-container{
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .trade-edit {
+        background-color: $dark-color-black-1;
+
+        &__header {
+            border-bottom:  1px solid rgba(255, 255, 255, 0.16);
+            span {
+                color: $dark-color-grey;
+            }
+        }
+
+        &__row-details {
+            h2 {
+                color:  rgba(181, 196, 204, 0.75);
+            }
+        }
+
+        &__row-fields {
+            &-left {
+                #payoff-trade-edit-multiplier {
+                    color: $dark-color-grey;
+                }
+            }
+
+            &-right {
+                &-ltp {
+                    // color: $dark-color-grey;
+                    color: rgba(245, 250, 252, 0.96);
+                }
+            }
+
+            label {
+                color: $dark-color-grey;
+            }
+
+            input {
+                border: 0.1rem solid #656F75;
+                color: $dark-color-grey;
+                background-color: $dark-color-black-3;
+            }
+
+            input::placeholder {
+                color: $dark-color-grey;
+            }
+        }
+
+        &__done {
+            color: rgba(245, 250, 252, 0.96);
+
+            background-color: #029FED;
+        }
+        &__disabled{
+            color: rgba(213, 217, 219, .6) !important;
+            background-color: #424f56 !important;
+            pointer-events: none;
+        }
+    }
+}
+
+// 22-11-2022 parth
+.web{
+    .trade-edit{
+        // width: 33%;
+        // left: 7%;
+        &__row-fields{
+            &-left,
+            &-right{
+                width: 48%;
+            }
+        }
+    }
+    //new update
+    .trade-edit{
+        position: fixed;
+        bottom: 0;
+        top: 17%;
+        height: max-content;
+        border-radius: 0px;
+        padding: 0;
+        &__header{
+            padding: 24px 20px;
+            border-bottom: 1px solid #eef3f6;
+            margin: 0;            
+        }
+        &__row-details{
+            margin: 0;
+            display: initial;
+            h2{
+                font-size: 14px;
+            }
+            div{
+                display: flex;
+            }
+            span{
+                padding: 2px 4px;
+            }
+            
+        }
+        &__row-fields{
+            width: 66%;
+        }
+        .ltp-details {
+            margin-top: 10px;
+            gap: 5px;
+            span{
+                margin: 0;
+                padding: 0;
+                font-weight: 400;
+            }
+            span:first-child{
+                font-size: 14px;                
+            }
+            .trade-edit__row-fields-right-ltp{
+                font-weight: 500;
+                font-size: 14px;
+                color: rgba(43, 49, 51, 0.88);
+            }
+        }
+        &__btn-container{
+            padding: 20px 24px;
+            border-top: 1px solid #eef3f6;
+            margin: 0;
+            display: flex;
+            gap: 24px;
+            button{
+                width: 100%;
+                padding: 12px;
+            }
+            .trade-edit__close{
+                background: #EBF8FA;
+                border-radius: 12px;
+                color: #0D4582;
+                font-size: 14px;
+                font-weight: 500;
+            }
+            .trade-edit__disabled{
+                pointer-events: none;
+                background: #b4c3cb !important;
+                color: #2B313399 !important;
+            }
+        }
+        &_details{
+            padding: 32px 24px;
+        }
+       
+    }
+    
+    
+    @media only screen and (min-width: 480px){
+        .trade-edit {
+            width: 570px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+        
+}
+#payoff-trade-edit-lots{
+    border: none;
+    color: rgba(43, 49, 51, 0.88);
+    font-weight: 500;
+    font-size: 16px;
+    width: 37%;
+    padding: 0;
+}
+#payoff-trade-edit-multiplier{
+    color: #8F9FA8;
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 12px;
+}
+.popup-normal-lots{
+    width: 172px;
+}
+.trades-added__row-radio{
+    // margin-bottom: 0;
+}
+.add-trade__lots-row .lots-total{
+    width: 83px;
+}
+
+.dark-theme.web{
+    .trade-edit{
+        .ltp-details .trade-edit__row-fields-right-ltp{
+            color: rgba(255, 255, 255, 0.72);
+        }
+        &__header{
+            border-bottom: 1px solid rgba(255,255,255,.16);
+        }
+        &__btn-container{
+            border-top: 1px solid rgba(255,255,255,.16);
+        }
+        // #payoff-trade-edit-lots,#payoff-trade-edit-multiplier,.trade-edit__done{
+        //     color: rgba(245, 250, 252, 0.96);
+        // }
+        &__btn-container{
+            .trade-edit__close{
+                    background: rgba(2, 159, 237, 0.15);   
+                    color: #029FED;         
+            }
+        }
+        
+    }
+}
+.dark-theme{
+    #payoff-trade-edit-lots,#payoff-trade-edit-multiplier,.trade-edit__done{
+        // color: rgba(245, 250, 252, 0.96);
+        color: rgba(255, 255, 255, 0.72);
+
+    }
+    #payoff-trade-edit-lots{
+        background-color: transparent;
+    }
+}

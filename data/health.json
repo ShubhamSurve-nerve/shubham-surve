@@ -1,0 +1,65 @@
+{
+    "date": "19-06-2026",
+    "userLandings": {
+        "worker-1": {
+            "PAYOFF": 0,
+            "PRICEALERT": 1,
+            "INSTATRADE": 0,
+            "STRATEGY": 0,
+            "lastUpdated": "2026-06-19T10:43:41.448Z"
+        },
+        "worker-2": {
+            "PAYOFF": 1,
+            "PRICEALERT": 0,
+            "INSTATRADE": 0,
+            "STRATEGY": 1,
+            "lastUpdated": "2026-06-19T10:43:49.321Z"
+        }
+    },
+    "apiErrors": {
+        "worker-2": {
+            "/api/getdayoffs/": {
+                "GET_200": 2
+            },
+            "/api/getStockMap/": {
+                "GET_200": 0
+            },
+            "/api/expiry/": {
+                "GET_200": 0
+            },
+            "/api/tableexpiry/": {
+                "GET_200": 0
+            },
+            "/api/tradeInfo/": {
+                "GET_200": 0
+            },
+            "/api/tradeTickSize/": {
+                "GET_200": 0
+            },
+            "/api/checkFIOI/": {
+                "GET_200": 0,
+                "GET_404": 0
+            },
+            "/api/tabledata/": {
+                "GET_200": 0,
+                "GET_202": 0
+            },
+            "/api/futtabledata/": {
+                "GET_200": 0
+            },
+            "/api/ocStockSymbols/": {
+                "GET_200": 1
+            },
+            "/api/cmSymbols/": {
+                "GET_200": 1
+            },
+            "/api/allStrikes/": {
+                "GET_200": 0
+            },
+            "/api/2026061916/allTrades/": {
+                "GET_200": 1
+            },
+            "lastUpdated": "2026-06-19T10:43:50.880Z"
+        }
+    }
+}

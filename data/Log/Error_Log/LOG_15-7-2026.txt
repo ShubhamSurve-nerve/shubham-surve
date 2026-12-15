@@ -1,0 +1,88 @@
+15/7/2026, 3:08:12.185 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:08:51.578 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:08:55.410 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:SCRIP_INFO_PAGE
+15/7/2026, 3:08:55.537 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:08:57.309 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:08:57.522 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:08:59.410 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:08:59.830 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:08:59.903 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:12:08.720 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:12:08.853 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:SCRIP_INFO_PAGE
+15/7/2026, 3:12:08.975 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:12:11.394 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:12:11.482 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:12:13.285 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:12:13.723 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:12:36.967 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:12:37.125 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+15/7/2026, 3:12:37.368 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:12:37.375 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:12:37.519 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+15/7/2026, 3:12:37.601 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:12:39.652 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:12:39.722 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:12:49.371 pm : Error occured in renderAddedTradesModal : TypeError: Cannot convert undefined or null to object|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:12:50.039 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:12:53.801 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:12:56.839 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:02.872 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:06.804 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:30.314 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:33.323 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:37.080 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:49.008 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:13:49.121 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+15/7/2026, 3:13:49.419 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:13:51.985 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:13:52.038 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:14:01.993 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:14:02.126 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+15/7/2026, 3:14:02.205 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:14:05.127 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:14:05.380 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:12.105 pm : Error occured in renderAddedTradesModal : TypeError: Cannot convert undefined or null to object|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:14.785 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:17.634 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:21.961 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:31.370 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:15:35.604 pm : error while polling charts api, strategy and multioi:TypeError: Cannot read properties of undefined (reading '0')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.659 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.683 pm : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of null (reading 'dataset')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.719 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.725 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.735 pm : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of null (reading 'dataset')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:24:33.753 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:38:01.822 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:38:01.972 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:38:02.124 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:38:02.463 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:38:02.636 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:38:02.909 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:38:03.166 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 3:54:38.257 pm : Strategybot SLT request received: N3RV32o18
+15/7/2026, 3:54:38.527 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+15/7/2026, 3:54:39.135 pm : SLT page loaded: N3RV32o18
+15/7/2026, 3:54:44.273 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:54:44.492 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:58:15.519 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:58:15.527 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'smExitSaveDate')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 3:58:15.733 pm : Error occurred in pushRest : TypeError: Cannot read properties of undefined (reading 'ltp')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:02:57.125 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:02:57.385 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:02:57.685 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:08:55.281 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:08:55.629 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:08:58.315 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:10:28.373 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:10:55.647 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:11:06.233 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:11:06.310 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:11:08.193 pm : Error occured in marginCal : TypeError: Cannot read properties of undefined (reading 'LegWiseDetails')|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:17:06.762 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:17:06.777 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:17:10.615 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:17:10.700 pm : Fast Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:17:20.989 pm : Error occurred in the addTradeHeight: TypeError: Cannot read properties of null (reading 'classList')|Device:WEB| UCC: N3RV32o18
+15/7/2026, 4:17:26.265 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18
+15/7/2026, 4:18:03.346 pm : Strategy Socket Connection successful. SLT: N3RV32o18|Device:MOBILE| UCC: N3RV32o18

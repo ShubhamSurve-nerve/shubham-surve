@@ -1,0 +1,215 @@
+1/1/2026, 4:57:17.239 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 4:57:17.573 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 4:57:17.648 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 4:57:18.283 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:18.361 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:18.364 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:20.105 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:20.316 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:20.318 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:27.706 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:27.817 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:28.016 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:28.019 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:35.259 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:35.349 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:35.554 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:35.556 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:37.703 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:41.912 pm : Error occurred in the selectSliceOpt:TypeError: Cannot set properties of null (setting 'value') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:44.169 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:45.421 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:45.743 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:46.421 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:47.469 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:57:48.441 pm : Error occurred in the selectSliceOpt:TypeError: Cannot set properties of null (setting 'value') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:04.530 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:04.543 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:05.923 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:06.101 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:06.104 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:18.343 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:22.568 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:22.570 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:23.266 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:23.269 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:23.821 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:23.824 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.012 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.014 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.249 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.253 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.285 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.287 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.306 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:25.308 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.664 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.666 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.686 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.687 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.958 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.961 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.966 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:28.968 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:35.296 pm : Error occured in closeOverlay : TypeError: Cannot read properties of null (reading 'style') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:53.381 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 4:58:53.655 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 4:58:53.710 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 4:58:54.357 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:54.362 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:54.367 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:59.026 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:59.028 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:59.427 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:58:59.429 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.281 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.283 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.349 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.352 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.415 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.417 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.454 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:01.456 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.208 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.211 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.269 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.271 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.323 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.325 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.346 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:04.348 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:05.541 pm : Error occured in saveStrategy : TypeError: Cannot read properties of null (reading 'removeAttribute') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.174 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.223 pm : Error occurred in fetchTableSV: TypeError: Cannot read properties of undefined (reading 'toString') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.287 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.404 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.407 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.760 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:07.761 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:13.145 pm : Error occurred in the selectSliceOpt:TypeError: Cannot read properties of undefined (reading 'advSmSlicesInput') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:17.318 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:17.321 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:19.244 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:19.433 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:21.853 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:22.011 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:22.012 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:41.209 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:41.222 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:41.227 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:42.036 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:42.037 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:44.129 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:48.677 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:48.937 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:48.972 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:51.069 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:51.322 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 4:59:51.326 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.264 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.476 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.480 pm : Error occurred in the fetchAllStrategy:InvalidStateError: Failed to execute 'send' on 'WebSocket': Still in CONNECTING state. UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.488 pm : Error occurred in the fetchExitParams:InvalidStateError: Failed to execute 'send' on 'WebSocket': Still in CONNECTING state. UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.490 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.566 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.570 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.852 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:00:11.867 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:01:18.696 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:01:19.022 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:01:19.077 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:01:19.935 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:01:19.980 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:01:20.152 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:16:59.629 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:20:02.464 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:25.340 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:29.607 pm : Error occurred in the isAnyLegCheckedFunc: ReferenceError: lastUpdatedIntervalOptions is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:35.776 pm : Error occurred in the isAnyLegCheckedFunc: ReferenceError: lastUpdatedIntervalOptions is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:36.856 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:36.862 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:42.150 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:43.014 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:44.828 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:27:45.231 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:27:45.274 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:27:45.993 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:46.118 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:46.120 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:47.367 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:50.033 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:53.958 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:27:54.710 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:02.099 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:02.866 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:28:03.329 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:28:03.385 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:28:04.235 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:04.313 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:04.315 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:05.829 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:28:14.901 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:29:11.891 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:29:12.207 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:29:12.696 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:29:59.445 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:00.234 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:00.246 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:02.158 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:03.514 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:07.534 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:07.700 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:07.716 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:09.441 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:11.603 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:12.432 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:15.456 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:16.284 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:33.760 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:34.046 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:34.063 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:50.298 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:30:50.590 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:30:50.632 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:30:51.322 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:51.587 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:30:51.588 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:31:58.907 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:12.486 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:12.768 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:12.770 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:25.058 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:26.560 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:31.911 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:31.986 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:32.001 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:32.775 pm : Error occurred in checkForChanges: TypeError: Cannot read properties of undefined (reading 'spreadBP') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:34.414 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:34.431 pm : Error occurred in closeStrategyView: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:35.524 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:39.118 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:32:39.427 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:32:39.469 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:32:40.095 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:40.160 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:40.162 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:41.541 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:52.603 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:52.768 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:32:52.777 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:33:03.246 pm : Strategybot SLT request received: N3RV32o19_YI1LK
+1/1/2026, 5:33:03.595 pm : [USER_AUTH] N3RV32o19_YI1LK:Login successful. Journey:HOME_PAGE
+1/1/2026, 5:33:03.632 pm : SLT page loaded: N3RV32o19_YI1LK
+1/1/2026, 5:33:04.099 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:33:04.226 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:33:04.229 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:34:54.159 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:34:54.161 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:34:55.837 pm : Fast Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:58:11.762 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:58:11.764 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 5:58:16.599 pm : Strategy Socket Connection successful. SLT: N3RV32o19_YI1LK UCC: N3RV32o19_YI1LK
+1/1/2026, 5:58:16.602 pm : Error occurred in WSStratmessage: TypeError: Cannot read properties of null (reading 'classList') UCC: N3RV32o19_YI1LK
+1/1/2026, 6:00:00.045 pm : Error occurred in renderSMExec: ReferenceError: tokenDirArr is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 6:00:04.720 pm : Error occurred in the isAnyLegCheckedFunc: ReferenceError: lastUpdatedIntervalOptions is not defined UCC: N3RV32o19_YI1LK
+1/1/2026, 6:00:06.055 pm : Error occurred in the isAnyLegCheckedFunc: ReferenceError: lastUpdatedIntervalOptions is not defined UCC: N3RV32o19_YI1LK

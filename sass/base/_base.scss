@@ -1,0 +1,209 @@
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+}
+#main.alert{
+    background: #fff;
+}
+
+.dark-theme{
+    #main.alert{
+        background:#1D242A;
+    }
+}
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &-sb {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &-se {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+    &-sa {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+    &-l{
+        display: flex;
+        align-items: center;
+        justify-content: left;
+    }
+    &-r{
+        display: flex;
+        align-items: center;
+        justify-content: right;
+    }
+    &-co{
+        display: flex;
+        flex-direction: column;
+    }
+}
+.w-100 {width: 100%;}
+body {
+    // background-color: $color-white-primary;
+    background: #F6F8F9;
+    // background-color: $color-white;
+    // overscroll-behavior: contain;
+}
+
+body.dark-theme {
+    // background: #141A1F;
+    background: #101419;
+}
+
+::selection {
+    // color: ;
+    // background-color: ;
+}
+
+
+@media only screen and (min-width: 480px) {
+    body {
+        // background-color: #eee;
+        width: 480px;
+        margin: auto;
+    }
+}
+
+body.web{
+    width: 100%;
+}
+
+.insta{
+    body { width: 100%;}
+}
+.webContainer{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 45% 55%;
+    // padding: 3%;
+    // margin-top: 24px;
+
+    &.payoff-chart {
+        grid-template-columns: 100%;
+
+        .right{
+            margin-right: 0px;
+        }
+    }
+
+    .left{
+        margin-left: 24px;
+        margin-right: 16px;
+        margin-bottom: 0.5rem;
+    }
+    .right{
+        margin-right: 24px;
+    }
+    .right::-webkit-scrollbar {
+        width: 0rem;
+    }
+    .left::-webkit-scrollbar{
+        width: 0rem;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    /* Track */
+    ::-webkit-scrollbar-track {
+        // background-color: #F6F8F9;
+        border-radius: 10px;
+    }
+    
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background-color: #DADBDC;
+        border-radius: 10px;
+    }
+}
+
+.dark-theme{
+    .webContainer{
+        /* Track */
+        ::-webkit-scrollbar-track {
+            // background-color: #101419;
+        }
+        
+        /* Handle */
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(218, 219, 220, 0.25);
+        }
+    }
+}
+
+.hr-divider{
+    border: 1px solid #EEF3F6;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+.dark-theme{
+    .hr-divider{
+        border: 1px solid #424F56;
+    }
+}
+.dropdown-arrow{
+    transition: transform .2s ease;
+    &_expand{
+        transform: rotateX(180deg);
+    }
+}
+//11-11-2022 Prajakta
+html{
+        /* width */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 6px;
+        }
+
+        /* Track */
+        ::-webkit-scrollbar-track {
+            background-color: transparent;
+            border-radius: 10px;
+        }
+
+        /* Handle */
+        ::-webkit-scrollbar-thumb {
+            background: #CAD5DC;
+            border-radius: 10px;
+        }
+}
+body.web{
+    @media only screen and (max-width: 1093px){
+        width: 1130px;
+        overflow-x: scroll;
+
+        &.payoff-chart {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    
+        & {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+       .global-search_absolute{
+        width: 44.6rem;
+       }
+    }
+    
+}

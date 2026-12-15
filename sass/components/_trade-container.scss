@@ -1,0 +1,862 @@
+.trade-container {
+    position: relative;
+    width: 100%;
+    height: 7rem;
+    background-color: $color-white;
+
+    .h-divider{     
+        border-bottom: 0.611111px solid rgba(0, 0, 0, 0.08);
+        // margin: 0 12px;
+    }
+    .select-all-checkbox{
+        
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        opacity: 0;
+        max-height: 0;
+        transition: max-height 0.12s ease-in-out;
+        color: rgba(43, 49, 51, 0.88);
+        letter-spacing: 0.0025em;
+        .checkbox-container{
+            display: flex;
+            align-items: center;
+            
+        }
+        &-expand{
+            opacity: 1;
+            max-height: unset;    
+            .checkbox-container{
+                // padding:16px 19px;
+                padding: 16px;
+            }       
+        }
+    }
+
+    &__sticky {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 5.8rem;
+        background-color: $color-white;
+        // border-radius: 0 0 1.6rem 1.6rem;
+        // padding: 0 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 0.1rem 1rem rgba(30, 136, 250, 0.12);
+
+        // When div is expanded
+        // box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 3px 4px rgba(0, 0, 0, 0.04), 0px 4px 10px rgba(30, 136, 250, 0.12);
+    }
+
+    &__header {
+        width: 100%;
+        min-height: 5.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: inherit;
+        padding: 0 1.5rem;
+        box-shadow: 0 0.1rem 1rem rgb(30 136 250 / 12%);
+
+    }
+
+    &__left {
+        display: flex;
+        align-items: center;
+    }
+
+    &__checkbox {
+        margin-right: 1rem;
+    }
+
+    &__trades {
+        font-size: 1.4rem;
+        font-weight: 500;
+        font-size: 12px;
+        padding-left: 41px;
+        color: $color-black-secondary;
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+    }
+
+    &__price {
+        font-size: 1.2rem;
+        margin-right: 1.4rem;
+        font-weight: 500;
+    }
+
+    &__dropdown {
+        // width: 1.7rem;
+        transition: transform 0.2s ease;
+
+        &--expanded {
+            transform: rotateX(180deg);
+        }
+    }
+
+    .trade-positions-wrapper {
+        max-height: 0;
+        overflow: hidden;
+        position: relative;
+        transition: max-height 0.12s ease-in-out;  
+        padding: 0 1.5rem;     
+
+        &--expand {
+            max-height: calc(36.5rem);
+            // max-height: 38.5rem;
+            opacity: 1;
+            overflow-y: auto;
+            padding: 1.9rem 1.6rem;
+            padding-bottom: 0;
+            @media only screen and (max-width: 376px) {
+                // max-height: calc(41rem); //19-9-2022
+                // max-height: calc(28rem);
+            }
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            & {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+            }
+        }
+    }
+    .trade-positions {
+        transition: opacity 0.5s ease;
+
+        &--animate {
+            opacity: 0;
+        }
+        &__header {
+            background-color: $color-white;
+            // position: sticky;
+            // top: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            z-index: 4;
+
+            span {
+                font-weight: 400;
+                font-size: 12px;
+                color: rgba(43, 49, 51, 0.6);
+            }
+        }
+
+        &__add {
+            &-wrapper {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                // justify-content: center;
+                background-color: $color-white;
+                position: sticky;
+                padding: 2rem 0;
+                bottom: -1px;
+            }
+
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #0D4582;
+            // position: sticky;
+            // bottom: 2rem;
+            // position: relative;
+            // left: 50%;
+            // transform: translateX(-50%);
+            // margin: 2rem 0;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+
+            &--mute {
+                opacity: 0.5;
+            }
+            
+            img {
+                margin-right: 0.7rem;
+                width: 1.45rem;
+            }
+        }
+    }
+    .trade-position:not(:last-child){
+        border-bottom: 0.1rem solid rgba(0, 0, 0, 0.05);
+    }
+    .trade-position {
+        // display: flex;
+        align-items: center;
+        width: 100%;
+
+        &__checkbox-container {
+            margin-right: 0rem;
+        }
+
+        &__data {
+            // width: 95%;
+            
+            display: flex;
+            // align-items: center;
+            align-items: self-start;
+            justify-content: space-between;
+            padding: 1.8rem 0;
+        }
+        // &__data{
+        //     border-bottom: 0.1rem solid rgba(0, 0, 0, 0.05);
+        // }
+
+        &:last-child > .trade-position__data {
+            // border-bottom: none;
+        }
+
+        &__left {
+            // width: 70%;
+
+            .trade-position__top-action {
+                font-weight: 500;
+                font-size: 1.13rem;
+                margin-bottom: 0.8rem;
+                letter-spacing: 0.02em;
+            }
+
+        }
+
+        &__upper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            width: max-content;
+            // margin-bottom: 1rem;
+            // display: flex;
+            // align-items: center;
+            // justify-content: space-between;
+
+            span {
+                // margin-bottom: 1rem; //12-12-2022 prajakta
+            }
+        }
+        //12-12-2022 prajakta
+        &__lower {
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            margin-top: 16px;
+            width: 280px;
+            gap: 7px;
+            &_value-container{
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+               color: $color-black-secondary;
+            }
+            &_value-container :last-child{
+                color: $color-black-primary
+            }
+
+        }
+
+        &__title {            
+            margin-right: .5rem;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            font-weight: 400;
+            color: rgba(43,49,51,.88);
+            margin-right: 1rem;
+        }
+
+        &__action {
+            margin-right: 0.5rem;
+        }
+
+        &__action,
+        &__month {
+            // font-size: 1.3rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            padding:0.2rem 0.4rem;
+            border-radius: 0.7rem;
+            margin-right: 1rem;
+        }
+
+        &__qty {
+            font-weight: 500;
+            font-size: 1.25rem;
+            // font-size: 1.11rem; 
+            // color: $color-black-secondary; //12-12-2022 prajakta
+            text-transform: uppercase;
+            // margin-right: 1rem;
+        }
+
+        &__avg {
+            font-weight: 500;
+            font-size: 1.25rem;
+            // font-size: 1.11rem; 
+            // color: $color-black-tertiary; //12-12-2022 prajakta
+            margin-right: 1rem;
+            text-transform: uppercase;
+        }
+
+        &__ltp {
+            font-weight: 500;
+            font-size: 1.25rem; 
+            // font-size: 1.11rem; 
+            // color: $color-black-tertiary; //12-12-2022 prajakta
+            text-transform: uppercase;
+        }
+
+        &__right {
+            // width: 30%;
+            display: flex;
+            align-items: center;  
+            justify-content: right;
+        }
+
+        &__price {
+            font-size: 1.25rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+    }
+
+    &__trades-added {
+
+        .trade-positions__header {
+            padding-top: 2rem;
+            border-top: 0.1rem solid rgba(0, 0, 0, 0.05);
+
+            span {
+                display: flex;
+                align-items: center;
+                justify-content: center; // 16-11-2022 parth
+
+                img {
+                    margin-right: 0.8rem;
+                }
+            }
+        }
+        
+        // .trade-position:last-child > .trade-position__data {
+        //     border-bottom: none;
+        // }
+
+        .trade-position__price {
+            font-weight: 400;
+            font-size: 1.4rem;
+            letter-spacing: 0.0025em;
+            color: $color-black-primary;
+        }
+
+        .trade-position {
+            position: relative;
+        }
+
+        .trade-position__data {
+            position: relative;
+            right: 0;
+            transition: 0.25s right ease;
+            background-color: $color-white;
+        }
+
+        .trade-position__top-action {
+            font-weight: 500;
+            font-size: 1.13rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        .trade-position__actions {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 18rem;
+            height: 80%;
+            transform: translateY(-50%);
+            // display: none;
+            display: flex;
+            right: -20rem;
+            transition: 0.25s right ease;
+
+            &-edit,
+            &-delete {
+                width: 50%;
+                height: 100%;
+                display: flex; 
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    width: 1.5rem;
+                }
+
+                span {
+                    font-weight: 500;
+                    font-size: 1.4rem;
+                    letter-spacing: 0.02em;
+                    // color: $color-white;
+                    margin-top: 1rem;
+                }
+            }
+
+            &-edit {
+                background: #EBF8FA;
+                span{
+                    color:$color-secondary
+                }
+            }
+
+            &-delete {
+                background: #FFF5F5;
+                span{
+                    color:$color-sell
+                }
+            }
+        }
+    }
+
+}
+
+.web{
+    .trade-container{
+        &__sticky{
+            border-radius: 0;
+            box-shadow: none;
+            padding-top: 16px;
+        }
+        &__header{
+            min-height: 4rem;
+            box-shadow: none;
+            padding: 0 4rem 0 1.9rem;
+        }
+        &__right{
+            > label{
+                margin-right: 1rem;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 120%;
+                color: rgba(43, 49, 51, 0.6);
+            }
+        }
+        &__price{
+            margin-right: 0rem;
+            font-size: 1.4rem;
+        }
+        &__trades-added{
+            .trade-position {
+                display: flex;
+            }
+        }
+    }
+    .trade-positions-wrapper--expand{
+        // max-height: 23rem; //14-12-2022 Prajakta
+        // max-height: calc(100vh - 53.2rem);
+        // height: 25rem;
+        max-height: 24rem;
+        padding: 0 4rem 0 1.9rem;
+        scroll-behavior: smooth;
+    } 
+    .trade-positions__header{
+        #trades{
+            // width: 65%;
+        }
+        #qty-avg-ltp{
+            width: 90%;
+            display: flex;
+            justify-content: space-around;
+        }
+        #pnl{
+            width: 40%;
+            display: flex;
+            justify-content: right;
+        }
+        //14-11-2022 Prajakta
+        span{
+            // font-size: 14px;
+            line-height: 16.41px;
+        }
+    }
+    .trade-position{
+        .trade-position__top-action{
+            margin-bottom: 0rem !important;
+        }
+        &__upper > span{
+            margin-bottom: 0.2rem;
+            margin-right: 0rem;
+        }
+        &__qty,
+        &__avg{
+            margin-right: 0rem;
+        }
+        &__data{
+            padding: 0.5rem 0;
+            >*{
+                margin-right: 0rem;
+                color: rgba(43, 49, 51, 0.6);
+                font-weight: 500;
+            }   
+        }
+        &__left{
+            min-width: 35%; 
+        }
+        &__mid-right{
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        &__right{
+            min-width: 25%;
+        }
+        &__lower{
+            span{
+                margin-right: 0.5rem;
+            }
+        }
+        &__title{
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 21px;
+        }
+    }
+}
+//14-12-2022 prajakta
+.dark-theme.web{
+    .trade-container{
+        .select-all{
+            color: rgba(245, 250, 252, 0.96);
+        }
+        &__left{
+            color: rgba(213, 217, 219, 0.6);
+        }
+    }
+    .trade-container__header{
+        background-color: transparent;
+    }
+}
+.dark-theme {
+    .trade-container {
+        background-color: $dark-color-black-1;
+        .h-divider{     
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        &__sticky {
+            background-color: $dark-color-black-1;
+            box-shadow: none;
+        }
+
+        &__header {
+            background: #101419;
+            box-shadow: none;
+        }
+
+        &__trades {
+            color: $dark-color-grey;
+        }
+
+        &__right{
+            > label{
+                color: rgba(213, 217, 219, 0.6);
+            }
+        }
+        .select-all-checkbox{
+            color: $dark-color-white-1;
+        }
+
+        .trade-positions {
+            &__header {
+                background-color: $dark-color-black-1;
+
+                span {
+                    color: rgba(181, 196, 204, 0.75);
+                }
+            }
+
+            &__add {
+                &-wrapper {
+                    background-color: $dark-color-black-1;
+                }
+
+                color: $dark-color-blue;
+            }
+        }
+        .trade-position:not(:last-child){
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+                }
+        .trade-position {
+
+            // &__data:not(:last-child){
+            //     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            // }
+            &__left{
+                width: 25rem;
+            }
+            &__title {
+                color: $dark-color-white-1;
+            }
+
+            &__qty {
+                // color: $dark-color-grey;
+            }
+
+            &__avg {
+                color: $dark-color-grey-light;
+            }
+
+            &__ltp {
+                color: $dark-color-grey-light;
+            }
+            //12-12-2022 prajakta
+            &__lower {
+                &_value-container{
+                    color: $dark-color-grey; 
+                }
+                &_value-container :last-child{
+                    color: $dark-color-white-1;
+                    letter-spacing: 0.02em;
+                }
+    
+            }
+        }
+
+        &__trades-added {
+            .trade-positions__header {
+                border-top: 1px solid rgba(255, 255, 255, 0.16);
+            }
+
+            .trade-position__price {
+                color: $dark-color-white-1;
+            }
+
+            .trade-position__data {
+                background-color: $dark-color-black-1;
+            }
+
+            .trade-position__actions {
+                &-edit,
+                &-delete {
+                    span {
+                        // color: $dark-color-white-1;
+                    }
+                }
+
+                &-edit {
+                    background-color: #183646;
+                    span{
+                        color: #029FED;
+                    }
+                }
+
+                &-delete {
+                    background: rgba(250, 71, 77, 0.15);
+                    span{
+                        color: #FA474D;
+                    }
+                }
+            }
+        }
+
+    }
+}
+//11-11-2022 Prajakta
+.web{
+    .trade-positions__add-wrapper{
+        padding: 2rem 1.5rem 3rem;
+        // padding-bottom: 1.6rem;
+    }
+    .trade-position__lower span{
+        margin: 0px;
+        font-size: 12px;
+        line-height: 100%;
+    }
+    .trade-position__lower{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 0;
+    }
+}
+//11-11-2022 Prajakta
+
+.web{
+    letter-spacing: 0.0025em;
+    .trade-positions{
+        &__header {
+            display: grid;
+            grid-template-columns: 38% 41% 21%;
+            position: sticky;
+            top: 0;
+            padding: 1.5rem 0;
+            margin: 0;
+        }
+    }
+    .trade-position {        
+        &__data {
+            display: grid;
+            grid-template-columns:  38% 41% 21%;
+            width: 100%;
+            border-bottom: none;
+            // margin-bottom: 2px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        &__right {
+            justify-content: right;
+        }
+        
+        &__mid-right{
+            width: 100%;
+            // display: flex;
+            // justify-content: space-between;
+            color: $color-black-secondary;
+            display: grid;
+            grid-template-columns: 24% 41% 35%;
+            span{
+                text-align: right;
+                color: rgba(43,49,51,.6);
+            }
+        }
+        
+    }
+    .trade-positions__header{
+        #trades{
+            padding-left: 29px;
+        }
+        #qty-avg-ltp{
+            display: grid;
+            grid-template-columns: 24% 41% 35%;
+            width: auto;
+            span{
+                text-align: right;
+            }            
+        }
+        #pnl{
+            width: auto;
+            display: flex;
+            justify-content: right;
+        }
+    }
+    //14-11-2022 Prajakta
+    .trade-container{
+        &__trades{
+            font-size: 14px;
+            font-weight: 400;
+            padding: 0;
+        }
+        .select-all{
+            color: rgba(43, 49, 51, 0.88);
+            margin-right: 4px;
+        }
+        &__left{
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(43, 49, 51, 0.6);
+        }
+        .trade-position:not(:last-child){
+            border-bottom: none;            
+        }
+        .trade-position{
+            margin-bottom: 20px;
+        }
+        &__sticky .hr-divider{
+            border: none;
+            border-top: 1px solid #eef3f6;
+            margin: 0rem 1.6rem;
+            margin-top: 0.5rem;
+        }
+        .trade-positions__add{
+            font-size: 14px;
+        }
+    }
+    // 17-11-2022 parth
+    .trade-position__actions{
+        position: initial;
+        transform: none;
+        align-items: center;
+        height: 4rem; //21-11-2022 parth
+        display: flex;
+        justify-content: right;
+        &-market_depth,
+        &-edit,
+        &-delete{
+            // width: 50%;
+            width: auto;
+            height: 100%;
+            display: flex; 
+            // flex-direction: column;
+            flex-direction: row;
+            gap: 5px;
+            align-items: center;
+            justify-content: left;
+            img {
+                width: 1.5rem;
+            }
+            background-color: transparent !important;
+        }
+    }
+}
+.more-container{
+    position: relative;
+    .trade-actions-more{
+        padding: 6px;
+    }
+    .more-dropdown{
+        background: #FFFFFF;
+        box-shadow: 0px 0px 1px rgb(0 0 0 / 8%), 0px 1px 2px rgb(0 0 0 / 4%), 0px 2px 4px rgb(30 136 250 / 16%);
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 27px;
+        position: absolute;
+        right: -2px;
+        top: 23px;
+        z-index: 100;        
+        cursor: default;
+        animation: .16s ease forwards drop;
+        span{
+            margin: 0;
+            font-weight: 400;
+        }
+    }
+}
+.dark-theme{
+    .more-container{
+        .more-dropdown{
+            background: #141A1F;
+            box-shadow: 0px 2px 2px rgb(0 0 0 / 18%), 0px 4px 1px rgb(0 0 0 / 9%);
+           .trade-position__actions-delete span{
+                color: #F25921;
+           }
+        }
+    }
+}
+.dark-theme.web{
+    .trade-position{
+        &__mid-right span{
+            color: $dark-color-grey;
+        }
+    }    
+    .trade-container__sticky .hr-divider{
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .trade-container .trade-position:not(:last-child){
+        border-bottom: none;
+    }
+    .add-hr-divider{
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        margin: 0 1.5rem;
+    }
+    .trade-container__trades-added .trade-position__price{
+        color: rgba(213, 217, 219, 0.6);
+        font-weight: 500;
+    }
+}

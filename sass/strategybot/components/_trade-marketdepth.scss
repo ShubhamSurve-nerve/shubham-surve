@@ -1,0 +1,921 @@
+// ltp-info-css
+.ltp-info-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1015;
+}
+
+// ltp-info box 
+.ltp-info {
+    height: 100%;
+    max-height: max-content;
+    width: 650px;
+    position: fixed;
+    left: 50%;
+    // right: 0;
+    margin: 0 auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    // bottom: auto;
+    box-shadow: 0px 1px 0px rgba(0,0,0,.1);
+    border-radius: 12px;
+    background: #FFF;
+    overflow: hidden;
+
+
+// ltp-info header 
+
+    &_header {
+        width: 100%;
+        height: 24px;
+        // background: wheat;
+        padding: 0px 24px;
+        margin-top: 24px;
+        }
+
+    &_header .header-text {
+        color: var(--Solid-Primary-blue-700, #0D4582);
+        text-align: center;
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Headings/H5/Mobile */
+        font-family: Roboto;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 20px;
+        /* 125% */
+        letter-spacing: 0.32px;
+    }
+    
+    &_header .header-close {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+
+// ltp-info sub-header     
+    &_sub-header{
+        width: 100%;
+        height: 20px;
+        // background: wheat;
+        padding: 0px 24px;
+        margin: 8px 0;
+        gap:4px;
+    }
+    &_sub-header .ltp-info-text1{
+         color: var(--Text-medium-emphasis, rgba(43, 49, 51, 0.60));
+         font-feature-settings: 'clig' off, 'liga' off;
+         font-family: Roboto;
+         font-size: 14px;
+         font-style: normal;
+         font-weight: 400;
+         line-height: 20px;
+        //  margin-left: 3px;
+         /* 142.857% */
+    }
+    &_sub-header .ltp-info-text2{
+        color: var(--Text-high-emphasis, rgba(43, 49, 51, 0.88));
+        font-feature-settings: 'clig' off, 'liga' off;
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        margin-left: 3px;
+        /* 142.857% */
+    }
+    &_sub-header .ltp-info-text3{
+        color: var(--Decorative-On-negative-BG, #FA474D);
+        font-feature-settings: 'clig' off, 'liga' off;
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        margin-left: 3px;
+        /* 142.857% */
+    }
+
+    &_sub-header .ltp-info-text4{
+        color: var(--Decorative-On-negative-BG, #FA474D);
+        font-feature-settings: 'clig' off, 'liga' off;
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        // margin-left: 3px;
+        /* 142.857% */
+    }
+
+
+
+// ltp-info table 
+    &_table{
+        width: 100%;
+        max-height: 150px;
+        // padding: 0px 24px;
+        // margin-top: 16px;
+        // border-collapse: collapse;
+        border-spacing: 0px;
+
+    }
+    &_table thead{
+        padding: 0px 24px;
+    }
+    &_table thead tr{
+    //    background: red; 
+       background: #EEF3F6;
+       height: 24px;
+    }
+    &_table thead tr th{
+        height: 16px;
+        // color: var(--Text-high-emphasis, rgba(43, 49, 51, 0.88));
+        color: #2B3133;
+        text-align: center;
+        font-feature-settings: 'clig' off, 'liga' off;
+        font-family: Roboto;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px; /* 160% */
+        letter-spacing: 0.025px;
+    }
+    // &_table thead tr th:nth-child(1){
+    //     width: 50px;
+    // }
+    // &_table thead tr th:nth-child(2){
+    //     width: 120px;
+    // }
+    // &_table thead tr th:nth-child(3){
+    //     width: 50px;
+    // }
+    // &_table thead tr th:nth-child(4){
+    //     width: 100px;
+    // }
+    // &_table thead tr th:nth-child(5){
+    //     width: 100px;
+    // }
+    &_table thead tr th:nth-child(6){
+        // width: 80px;
+        // text-align: right;
+        // padding-left: 25px;
+    }
+    &_table thead tr th:nth-child(7){
+        // width: 102px;
+        text-align: center;
+        // padding-left: 25px;
+    }
+
+    &_table tbody tr{
+         height: 30px; ;
+    }
+    &_table tbody tr td{
+        height: 30px;
+        text-align: center;
+
+        color: var(--Text-medium-emphasis, rgba(43, 49, 51, 0.70));
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        // line-height: 130%; /* 18.2px */
+    }
+    &_table .premium-info-row{
+        text-align: center;
+        color: #25C192;
+    }
+    &_table .ltp-info-row{
+        text-align: center;
+        color: #25C192;
+    }
+// ltp-info buttons
+    &_buy{
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        background: rgba(235, 248, 250, 1);
+        // background: wheat;
+        color: rgba(13, 69, 130, 1);  
+        border-radius: 4px;
+        padding: 2px 6px;
+    }
+
+    &_sell{
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        background: rgba(255, 244, 240, 1);
+        // background: wheat;
+        color: rgba(242, 89, 33, 1);  
+        border-radius: 4px;
+        padding: 2px 6px;
+    }
+
+
+// ltp-info net 
+    &_net {
+        width: 100%;
+        height: 36px;
+        // background: wheat;
+        padding: 0px 24px;
+        // margin-top: 24px;
+        // background: wheat;
+        background: rgba(245, 250, 252, 0.96);
+        }
+        
+    &_net .net-text {
+        color: var(--Solid-gray-700, #68767D);
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Mobile/subtitle-small */
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 16px;
+        /* 114.286% */
+        letter-spacing: 0.014px;
+    }
+            
+    &_net .net-number {
+        color: var(--Solid-gray-800, #424F56);
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Mobile/button-small */
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px;
+        /* 142.857% */
+        letter-spacing: 0.28px;
+    }
+// ltp-info footer
+    &_footer{
+        // background-color: lightgreen;
+        background: #EBF8FA;
+        height: 62px;
+        border-radius:0px 0px  12px 12px;
+    }    
+// ltp-info bottom 
+    &_bottom {
+        width: 100%;
+        padding: 12px 24px 0px;
+        // margin-top: 24px;
+        }
+        
+    &_bottom .bottom-text {
+        color: var(--Solid-Primary-blue-700, #0D4582);
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Mobile/subtitle-small */
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 16px; /* 114.286% */
+        letter-spacing: 0.014px;
+    }
+            
+    &_bottom .bottom-number {
+        color: var(--Solid-Primary-blue-700, #0D4582);
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Headings/H6/Mobile */
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 16px;
+        /* 114.286% */
+        letter-spacing: 0.28px;
+    }
+// ltp-info bottom text   
+    &_bottom-text{
+        width: 100%;
+        // background: wheat;
+        // background: #EBF8FA;
+        // border-radius: 0px 0px 12px 12px;
+        padding: 0px 24px 12px;
+        // margin-top: 2px;
+    }   
+    &_bottom-text .bottom-text {
+        color: var(--Text-medium-emphasis, rgba(43, 49, 51, 0.60));
+        font-feature-settings: 'clig' off, 'liga' off;
+        /* Mobile/body-small */
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        /* 142.857% */
+        letter-spacing: 0.035px;
+    }
+}
+
+
+// trade-market-depth 
+.web{
+    .trade-market-depth-overlay {
+        position: fixed;
+        // top: 0;
+        // left: 0;
+        width: 100%;
+        height: 100%;
+        //background-color: rgba(0, 0, 0, 0.3);
+        z-index: 1005;
+    }
+        .dropdown-above{
+            bottom: 3.8rem;
+            // border-radius: 12px 12px 0 0;
+        }
+        .dropdown-below{
+            top: 3.5rem;
+            // border-radius: 0 0 12px 12px;
+        }
+    .trade-market-depth ,.trade-leg-overlay {
+        width: 360px;
+        height: 226px;
+        position: fixed;
+        // left: 0;
+        // right: 0;
+        margin: 0 auto;
+        //top: 26%;
+        bottom: auto;
+        background-color: $color-white;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 4px 16px rgba(30, 136, 250, 0.2);
+        border-radius: 12px;
+        z-index: 1005;
+        
+        &__header{
+            display: flex;
+            align-items: center;
+            padding: 8px 16px 0px 16px;
+            //border-bottom: 1px solid #EEF3F6;
+            h2 {
+                margin-right: 1.1rem;
+                font-weight: 700;
+                font-size: 14px;
+                // line-height: 120%;
+                // letter-spacing: 0.0225em;
+                font-feature-settings: 'liga' off;
+                color: #2b3133e0;                              
+                line-height: 16px;
+                letter-spacing: 2%;
+            }
+
+            span {
+                font-weight: 500;
+                font-size: 1.2rem;
+                text-transform: uppercase;
+                margin-right: 1.1rem;
+                padding: 0.43rem 0.75rem;
+                border-radius: 0.6rem;
+            }
+        }
+        &__topfive{
+            width: 100%;
+            display: grid;
+            grid-template-columns: 48% 4% 48%;
+            padding: 1.2rem 1.6rem 0rem 1.6rem;
+            &-buyers > h3,
+            &-sellers > h3{
+                display: flex;
+                align-items: center;
+                letter-spacing: 0.02em;
+                font-feature-settings: 'liga' off;
+                color: #0D4582;
+                font-family: Roboto;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 14px;
+                letter-spacing: 2%;
+                padding-bottom: 2px;
+                font-family: Roboto;
+                font-weight: 500;
+                vertical-align: middle;
+            }
+            &-sellers > h3{ color: #F25922; }
+            .divider{
+                width: 1.1px;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+            &-buyers > table,
+            &-sellers > table{
+                width: 100%;
+                border-spacing: 0;
+                -webkit-border-vertical-spacing: 8px;
+                th,td{
+                    font-weight: 500;
+                    font-size: 10px;
+                    line-height: 12px;
+                    letter-spacing: 0.02em;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.6);
+                }
+                td{
+                    font-weight: 400;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                th:first-child,
+                td:first-child{
+                    text-align: left;
+                }
+                th:last-child,
+                td:last-child{
+                    text-align: right;
+                }
+                td{
+                    text-align: center;
+                }
+            }
+            &-buyers > table{
+                th:last-child,
+                td:last-child{
+                    color: #0D4582 ;
+                }
+                th:nth-child(2),
+                td:nth-child(2){
+                    text-align: left;
+                }
+            }
+            &-sellers > table{
+                th:first-child,
+                td:first-child{
+                    color: #F25922 !important;
+                }
+                th:nth-child(2),
+                td:nth-child(2){
+                    text-align: right;
+                }
+            }
+
+        }
+        &__details{
+            width: 100%;
+            border-spacing: 0;
+            // -webkit-border-horizontal-spacing: 16px;
+            tbody{
+                tr:nth-child(even){
+                    background-color: #FAFAFA;;
+                }
+                tr{
+                    height: 3.8rem;
+                    td:nth-child(1){
+                        text-align: right;
+                        width: 20%;
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 120%;
+                        font-feature-settings: 'liga' off;
+                        color: rgba(43, 49, 51, 0.6);
+                    }
+                    td:nth-child(2){
+                        width: 30%;
+                        text-align: center;
+                        font-weight: 400;
+                        font-size: 12px;
+                        line-height: 120%;
+                        font-feature-settings: 'liga' off;
+                        color: rgba(43, 49, 51, 0.88);
+                    }
+                    td:nth-child(3){
+                        width: 20%;
+                        text-align: left;
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 120%;
+                        font-feature-settings: 'liga' off;
+                        color: rgba(43, 49, 51, 0.6);
+                    }
+                    td:nth-child(4){
+                        width: 30%;
+                        text-align: right;
+                        font-weight: 400;
+                        font-size: 12px;
+                        line-height: 120%;
+                        font-feature-settings: 'liga' off;
+                        color: rgba(43, 49, 51, 0.88);
+                    }
+                    td:nth-child(1){
+                        //padding: 0px 0px 0px 16px;
+                    }
+                    td:nth-child(2){ 
+                        //padding: 0px 8px 0px 0px;
+                    }
+                    td:nth-child(3){
+                        //padding: 0px 0px 0px 8px;
+                    }
+                    td:nth-child(4){
+                        padding: 0px 16px 0px 0px;
+                    }
+                }
+                .total-qty-tr{
+                    td{
+                        font-size: 10px !important;
+                    }
+                }
+            }
+        } 
+          .trade-leg-div {
+            .leg-details{
+            display: flex;
+             font-family: Roboto;
+           font-weight: 500;
+            font-size: 14px;
+           gap: 8px;
+         line-height: 20px;
+            color: rgba(43, 49, 51, 0.88);}
+            span{
+                font-size: 11px;
+                height: 18px;
+                padding: 0px 2px;
+            }
+              table{
+                width: 100%;
+                tr{
+                  display: grid;
+                  grid-template-columns: repeat(4,2fr);
+                  // padding-bottom: 12px;
+                  padding: 12px 0px;
+                  border-bottom: 1px dashed #00000014;
+                color: #2B3133E0;
+                }
+                td:nth-child(1){
+                  text-align: left;
+                }
+                td:nth-child(2), td:nth-child(3){
+                  text-align: center;
+                }
+                td:nth-child(4){
+                  text-align: right;
+                }
+              }
+              tr:nth-child(1){
+                font-family: Roboto;
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 16px;
+                letter-spacing: 0%;
+                
+              }
+              tr:nth-child(2),tr:nth-child(3){
+                font-family: Roboto;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 20px;
+                td{
+                  font-family: Roboto;
+                  font-weight: 400;
+                  font-size: 14px;
+                  line-height: 20px;
+                }
+              }
+              tr:last-child{
+                border-bottom: none;
+              }
+              .buy{
+                color: #0D4582;
+              }
+              .sell{
+                color: #F25921;
+              }
+            }
+    }
+    // .trade-leg-overlay {
+    //     background-color: green;
+    // }
+}
+.odd-bg{
+    background-color: #FAFAFA;
+}
+.dark-theme{
+    #trade-leg{
+       box-shadow:none; 
+
+       .trade-leg-div {
+           .buy{
+            color: #54BFF4 !important
+           }
+           .sell{
+             color:#FA474D ;
+           }
+       }
+    }
+    .trade-market-depth{
+        background-color: #101419;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.08), 0px 2px 8px rgba(0, 0, 0, 0.04), 0px 4px 16px rgba(30, 136, 250, 0.2);
+        &__header {
+            //border-bottom: 1px solid #202628;
+            h2 {
+                color: #f5fafce0;
+            }
+        }
+        &__topfive{
+            .divider{
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+            &-buyers > table,
+            &-sellers > table{
+                th{
+                    color: rgba(245, 250, 252, 0.96);
+                }
+                td{
+                    color: rgba(245, 250, 252, 0.96);
+                }
+            }
+            &-buyers {
+                h3{
+                    color: #029FED;
+                }
+            }
+            &-buyers > table{
+                th:last-child{
+                    color: #029FED;
+                }
+                td:last-child{
+                    color: #029FED;
+                }
+            }
+        }
+        &__details{
+            tbody{
+                tr:nth-child(even){
+                    background-color: rgba(181, 196, 204, 0.15);;
+                }
+                tr{
+                    td:nth-child(1),
+                    td:nth-child(3){
+                        color: #f5fafce0;
+                    }
+                    td:nth-child(2),
+                    td:nth-child(4){
+                        color: #f5fafce0;
+                    }
+                }
+            }
+        }
+
+        .leg-details{
+         color: rgba(245,250,252,.7)!important;
+        }
+        .trade-leg-div table tr{
+          color: rgba(245,250,252,.7);  
+        }
+    }
+    .odd-bg{
+        background-color: rgba(181, 196, 204, 0.15);
+    }
+}
+
+
+// vikas
+.dark-theme.web{
+
+    .ltp-info-overlay{
+        .ltp-info{
+            background-color: #000000;
+
+            .ltp-info_buy {
+                color: #029fed !important;
+                background-color: rgba(2, 159, 237, .15) !important;
+            }
+
+            
+            .ltp-info_sell {
+                color: #f25921 !important;
+                background-color: rgba(242, 89, 33, .15) !important;
+            }
+        }
+
+        .ltp-info_header {
+            .header-text{
+                color: rgba(245,250,252,.96);
+            }
+        }
+
+        .ltp-info_sub-header {
+            .ltp-info-text1 {
+                color: rgba(245, 250, 252, .96);
+            }
+            .ltp-info-text2 {
+                color: rgba(245, 250, 252, .96);
+            }
+        }
+
+        .ltp-info_table thead tr {
+            background: #141A1F;
+
+            th {
+              color:rgba(245,250,252,.96);
+            }
+        }
+
+        .ltp-info_table tbody tr td {
+            color: rgba(245, 250, 252, .96);
+        }
+
+        .ltp-info_net{
+            background-color: #141A1F;
+
+            .net-text,.net-number{
+                color: rgba(245, 250, 252, .96);
+            }
+        }
+
+        .ltp-info_footer{
+            background-color: rgba(2,159,237,.15) !important;
+        }
+
+        .ltp-info_bottom{
+            .bottom-text, .bottom-number{
+                color: #029fed;
+            }
+        }
+
+        .ltp-info_bottom-text {
+            .bottom-text{
+                color: #D5D9DB;
+            }
+        }
+
+    }
+}
+
+.trade-market-depth{
+    position: relative;
+    background-color: $color-white;
+    &__header{
+        display: flex;
+        align-items: center;
+        padding: 8px 16px 0px 16px;
+        //border-bottom: 1px solid #EEF3F6;
+        h2 {
+            margin-right: 1.1rem;
+            font-weight: 700;
+            font-size: 14px;
+            font-feature-settings: 'liga' off;
+            color: #2B3133;                            
+            line-height: 16px;
+            letter-spacing: 2%;
+        }
+
+        span {
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-right: 1.1rem;
+            padding: 0.43rem 0.75rem;
+            border-radius: 0.6rem;
+        }
+    }
+    &__topfive{
+        width: 100%;
+        display: grid;
+        grid-template-columns: 48% 4% 48%;
+        padding: 1.2rem 1.6rem 0rem 1.6rem;
+        &-buyers > h3,
+        &-sellers > h3{
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.02em;
+            font-feature-settings: 'liga' off;
+            color: #0D4582;
+            font-family: Roboto;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 14px;
+            letter-spacing: 2%;
+            padding-bottom: 2px;
+        }
+        &-sellers > h3{ color: #F25922; }
+        .divider{
+            width: 1.1px;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        &-buyers > table,
+        &-sellers > table{
+            width: 100%;
+            border-spacing: 0;
+            -webkit-border-vertical-spacing: 8px;
+            th,td{
+                font-weight: 500;
+                font-size: 10px;
+                line-height: 12px;
+                letter-spacing: 0.02em;
+                font-feature-settings: 'liga' off;
+                color: rgba(43, 49, 51, 0.6);
+            }
+            td{
+                font-weight: 400;
+                color: rgba(43, 49, 51, 0.88);
+            }
+            th:first-child,
+            td:first-child{
+                text-align: left;
+            }
+            th:last-child,
+            td:last-child{
+                text-align: right;
+            }
+            td{
+                text-align: center;
+            }
+        }
+        &-buyers > table{
+            th:last-child,
+            td:last-child{
+                color: #0D4582 ;
+            }
+            th:nth-child(2),
+            td:nth-child(2){
+                text-align: left;
+            }
+        }
+        &-sellers > table{
+            th:first-child,
+            td:first-child{
+                color: #F25922 !important;
+            }
+            th:nth-child(2),
+            td:nth-child(2){
+                text-align: right;
+            }
+        }
+
+    }
+    &__details{
+        width: 100%;
+        border-spacing: 0;
+        // -webkit-border-horizontal-spacing: 16px;
+        tbody{
+            tr:nth-child(even){
+                background-color: #FAFAFA;;
+            }
+            tr{
+                height: 3.8rem;
+                td:nth-child(1){
+                    text-align: right;
+                    width: 20%;
+                    font-weight: 500;
+                    font-size: 10px;
+                    font-feature-settings: 'liga' off;
+                    font-family: Roboto;
+                    line-height: 12px;
+                    letter-spacing: 2%;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                td:nth-child(2){
+                    width: 30%;
+                    text-align: center;
+                    font-weight: 400;
+                    font-size: 10px;
+                    line-height: 12px;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.88);
+                    font-family: Roboto;
+                    letter-spacing: 2%;
+                }
+                td:nth-child(3){
+                    width: 20%;
+                    text-align: left;
+                    font-weight: 500;
+                    font-size: 10px;
+                    line-height: 12px;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.88);
+                    letter-spacing: 2%;
+                }
+                td:nth-child(4){
+                    width: 30%;
+                    text-align: right;
+                    font-weight: 400;
+                    font-size: 12px;
+                    line-height: 120%;
+                    font-feature-settings: 'liga' off;
+                    color: rgba(43, 49, 51, 0.88);
+                }
+                td:nth-child(1){
+                    //padding: 0px 0px 0px 16px;
+                }
+                td:nth-child(2){ 
+                    //padding: 0px 8px 0px 0px;
+                }
+                td:nth-child(3){
+                    //padding: 0px 0px 0px 8px;
+                }
+                td:nth-child(4){
+                    padding: 0px 16px 0px 0px;
+                }
+            }
+            .total-qty-tr{
+                td{
+                    font-size: 10px !important;
+                }
+            }
+        }
+    } 
+}

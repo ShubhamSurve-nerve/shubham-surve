@@ -1,0 +1,510 @@
+<div class="home-alerts">
+    <div class="home no-scrollbar">
+        <div class="empty-state hidden-d">
+            <div class="empty-state-msg">
+                <% if(initialParams.theme == 'dark') {%>
+                    <img src="/img/dark-mode/megaphone.svg" alt="">
+                <% } else {%>
+                    <img src="/img/megaphone.svg" alt="">
+                <% } %>
+                <div class="empty-active">
+                    <h4>Currently no alerts are active</h4>
+                    <h6>Create an alert by clicking on +icon</h6>
+                </div>
+                <div class="empty-triggered hidden-d">
+                    <h4>Currently no alerts are triggered</h4>
+                    <h6>Your triggered alerts will show up here once the condition is met</h6>
+                </div>
+                
+            </div>
+        </div>
+        <div class="active-alerts hidden-d flex-co">            
+        </div>
+        <div class="triggered-alerts hidden-d flex-co">
+        </div>
+
+        <div class="loading-state">
+            <div class="loading-bar60" style="margin: 1.5rem 2rem;"></div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-bar60" style="margin: 1.5rem 2rem;"></div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-bar60" style="margin: 1.5rem 2rem;"></div>
+            <div class="loading-section">
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+                <div class="loading-card">
+                    <span style="display: flex;justify-content: space-between;">
+                        <div class="loading-bar128"></div>
+                        <div class="loading-bar52"></div>
+                    </span>
+                    <div class="loading-card-divider"></div>
+                    <span style="display: flex;flex-direction: column;gap: 1rem;">
+                        <div class="loading-bar173"></div>
+                        <div class="loading-bar60"></div>
+                    </span>
+                </div>
+            </div>
+            <div class="loading-bar60" style="margin: 1.5rem 2rem;"></div>
+        </div>
+
+        <button id="add-alert">
+            <% if(initialParams.theme == 'dark') {%>
+                <img class="add-alert-plus-svg" src="/img/dark-mode/plus-white.svg" alt="">
+            <% } else {%>
+                <img class="add-alert-plus-svg" src="/img/plus-white.svg" alt="">
+            <% } %>
+            <img class="add-alert-load-svg rotateSVG hidden-d" src="/img/reload-white.svg" alt="">
+        </button>
+    </div>
+
+    <!-- overlays -->
+    <div class="sort-overlay overlay hidden-d">
+        <div class="overlay-model">
+            <div class="sort-overlay_header flex-sb">
+                <p class="sort-overlay_header_top_bar">Sort alerts</p>
+                <button>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img id="close-sort-overlay" style="width: 13.33px;" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                    <% } else { %> 
+                        <img id="close-sort-overlay" style="width: 13.33px;" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+                    <% } %>
+                </button>                
+            </div>
+            <div class="sort-overlay_body">
+                  <label class="sort-opt">
+                    <p><span class="sort-overlay_body_date">Date created: </span><span class="sort-overlay_body_created">newest first</span></p>
+                    <input checked data-option="above" onclick="selectSortOption('new')" type="radio" name="sort-checkbox" value="newest-first" class="hidden-d">
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/check-circle-green.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                    <% } %>    
+
+                </label>
+                <label class="sort-opt">
+                    <p><span class="sort-overlay_body_date">Date created: </span><span class="sort-overlay_body_created">oldest first</span></p>
+                    <input  data-option="below" onclick="selectSortOption('old')" type="radio" name="sort-checkbox" value="oldest-first" class="hidden-d">
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/check-circle-green.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                    <% } %>  
+                </label>
+            </div>
+        </div>
+    </div>
+    <!-- overlay  of active state when clicked on home content -->
+    <div class="overlay hidden-d" id="active-card-overlay">
+        <div class="overlay-model" id="overlay_model_active">
+          <div class="overlay_containts">
+            <div class="home-overlay-header">
+              <div class="home-overlay-top-header">
+                <div class="home-overlay-top-header-details">
+                  <div class="flex" style="gap: 8px;">
+
+                    <h1 id="active-edit-overlay_name" class="home-overlay-top-header-details-name">
+                      
+                      <span
+                        >
+                        <!-- <% if (initialParams.theme === 'dark') { %> 
+                          <img  src="<%= initialParams.CDN %>/img/dark-mode/briefcase.svg" class="hidden-d" alt="">
+                      <% } else { %> 
+                          <img  src="<%= initialParams.CDN %>/img/briefcase.svg" class="hidden-d" alt="">
+                      <% } %> 
+                       -->
+                      </span>
+                    </h1>
+                    <span id="active-overlay_exchange" class="symbol-exchange"></span>
+
+                  </div>
+
+                  <% if (initialParams.theme === 'dark') { %> 
+                    <img class="active-card-close home-overlay-top-header-details-cross" id="cross" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                  <% } else { %> 
+                      <img class="active-card-close home-overlay-top-header-details-cross" id="cross"  src="<%= initialParams.CDN %>/img/cross.svg" alt="" >
+                  <% } %> 
+
+                </div>
+              </div>
+  
+              <div class="home-overlay-bottom-header-full">
+                <div class="home-overlay-bottom-header-main-content">
+                  <p id="0-active-edit-overlay_ltp" class="active-edit-overlay_ltp home-overlay-bottom-header-main-content-value1">
+                    0
+                  </p>
+                  <p id="0-active-edit-overlay_per-change" class="active-edit-overlay_per-change home-overlay-bottom-header-main-content-value2">
+                    (0.00%)
+                  </p>
+                </div>
+              </div>
+            </div>
+  
+            <div class="home-overlay-body">
+              <div class="home-overlay-body_header">
+                <p id="active-edit-overlay_alert-text" class="home-overlay-body_header-direction">
+                  
+                </p>
+                <div class="home-overlay-body_header-date">
+                  <span class="home-overlay-body_header-date-content_1"
+                    >Created on:</span
+                  >
+                  <span id="active-edit-overlay_created-date" class="home-overlay-body_header-date-content_2"
+                    ></span
+                  >
+                  <span id="active-edit-overlay_created-time"  class="home-overlay-body_header-date-content_3"
+                    ></span
+                  >
+                </div>
+              </div>
+  
+              <div class="home-overlay-body-value-and-holdings">
+                <div class="home-overlay-body-value">
+                  <span class="home-overlay-body-value_1">Current value</span>
+  
+                  <div class="home-overlay-body-value-and-contents">
+                  <span id="0-active-edit-overlay_current-val" class="active-edit-overlay_current-val home-overlay-body-value_2">0</span>
+                  <span id="0-active-edit-overlay_per-away" class="active-edit-overlay_per-away home-overlay-body-value_3">(0% away)</span>
+                  </div>
+                </div>
+  
+                <div class="active-edit-overlay_note-div home-overlay-body-value_holdings hidden-d">
+                  <span
+                    >
+
+                    <% if (initialParams.theme === 'dark') { %> 
+                      <img  class="home-overlay-body-value_holdings_content_1" src="<%= initialParams.CDN %>/img/dark-mode/note_light-grey.svg" alt="">
+                    <% } else { %> 
+                        <img  class="home-overlay-body-value_holdings_content_1" src="<%= initialParams.CDN %>/img/note_light-grey.svg" alt="">
+                    <% } %> 
+
+
+                </span>
+                <span id="active-edit-overlay_note" class="home-overlay-body-value_holdings_content_2"
+                ></span
+                  >
+                </div>
+  
+                
+              </div>
+            </div>
+            <div class="home-overlay_buttons_main">
+              <div class="home-overlay_buttons w-100">
+                <span onclick="openDeleteAlertOverlay()"
+                  class="home-overlay_delete_button"
+                  >Delete</span
+                >
+                <span
+                  id="edit_overlay_button"
+                  class="home-overlay_edit_button"
+                  >Edit</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  
+    <!-- overlay  of triggered state when clicked on home content -->
+  
+    <div class="overlay hidden-d" id="cardOverlay_triggered">
+        <div class="overlay-model">
+          <div class="overlay_containts">
+            <div class="home-overlay-header">
+              <div class="home-overlay-top-header">
+                <div class="home-overlay-top-header-details">
+                  <h1 id="triggered-edit-overlay_name" class="home-overlay-top-header-details-name">
+                    
+                    <span
+                      >
+
+                      <!-- <% if (initialParams.theme === 'dark') { %> 
+                        <img class="home-overlay-top-header-details-name-case" src="<%= initialParams.CDN %>/img/dark-mode/briefcase.svg" alt="">
+                      <% } else { %> 
+                          <img class="home-overlay-top-header-details-name-case" src="<%= initialParams.CDN %>/img/briefcase.svg" alt="">
+                      <% } %>                       -->
+                    
+                  
+                  </span>
+                  </h1>
+
+                  <!-- <% if (initialParams.theme === 'dark') { %> 
+                    <img class="home-overlay-top-header-details-cross" id="cross_triggered" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                  <% } else { %> 
+                      <img class="home-overlay-top-header-details-cross" id="cross_triggered"  src="<%= initialParams.CDN %>/img/cross.svg" alt="" >
+                  <% } %>  -->
+
+                </div>
+              </div>
+  
+              <div class="home-overlay-bottom-header-full">
+                <div class="home-overlay-bottom-header-main-content">
+                  <p class="home-overlay-bottom-header-main-content-name">LTP:</p>
+                  <p id="0-triggered-edit-overlay_ltp" class="triggered-edit-overlay_ltp home-overlay-bottom-header-main-content-value1">
+                    0.00
+                  </p>
+                  <p id="0-triggered-edit-overlay_per-change" class="triggered-edit-overlay_per-change home-overlay-bottom-header-main-content-value2">
+                    (-0.00%)
+                  </p>
+                </div>
+              </div>
+            </div>
+  
+            <div class="home-overlay-body">
+              <div class="home-overlay-body_header">
+                <p id="triggered-edit-overlay_alert-text" class="home-overlay-body_header-direction">
+                  
+                </p>
+                <div class="home-overlay-body_header-date">
+                  <p class="home-overlay-body_header-date-content_1_triggered">
+                    Triggered on:
+                  </p>
+                  <span id="triggered-edit-overlay_created-date" class="home-overlay-body_header-date-content_2"
+                    ></span
+                  >
+                  <span id="triggered-edit-overlay_created-time" class="home-overlay-body_header-date-content_3"
+                    ></span
+                  >
+                </div>
+              </div>
+  
+              <div class="home-overlay-body-value-and-holdings">
+                <div class="home-overlay-body-value">
+                  <span class="home-overlay-body-value_1">Current value</span>
+  
+                  <div class="home-overlay-body-value-and-contents">
+                    <span
+                      >
+
+                      <!-- <% if (initialParams.theme === 'dark') { %> 
+                        <img class="home-overlay-body-value_rectangle" src="<%= initialParams.CDN %>/img/dark-mode/green-circle.svg" alt="">
+                      <% } else { %> 
+                          <img class="home-overlay-body-value_rectangle" src="<%= initialParams.CDN %>/img/green-circle.svg" alt="">
+                      <% } %> 
+                       -->
+
+                  
+                  </span>
+                  <span id="0-triggered-edit-overlay_current-val" class="triggered-edit-overlay_current-val home-overlay-body-value_2">0</span>
+                  </div>
+                </div>
+  
+                <div class="triggered-edit-overlay_note-div home-overlay-body-value_holdings hidden-d">
+                  <span
+                    >
+
+                    <!-- <% if (initialParams.theme === 'dark') { %> 
+                      <img  class="home-overlay-body-value_holdings_content_1" src="<%= initialParams.CDN %>/img/dark-mode/note_light-grey.svg" alt="">
+                    <% } else { %> 
+                        <img  class="home-overlay-body-value_holdings_content_1" src="<%= initialParams.CDN %>/img/note_light-grey.svg" alt="">
+                    <% } %>  -->
+
+
+                
+                </span>
+                <span id="triggered-edit-overlay_note" class="home-overlay-body-value_holdings_content_2"
+                ></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="home-overlay_button_header">
+              <div  class="home-overlay_button_header_content">
+                <button id="reactivate-alert-btn" style="width: 100%;height: 100%;justify-content: center;" class="main_button">Reactivate alert</button>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+     <!-- Overlay when clicked on delete button => delete overlay -->
+  
+     <div
+     class="overlay hidden-d delete-alert-overlay">
+      <div class="delete_overlay_main" id="delete_overlay">
+        <div class="delete_overlay_main_header">
+          <p class="delete_overlay_main_header_1">Delete this alert?</p>
+          <p class="delete_overlay_main_header_2">
+            You can add another alert on this symbol later.
+          </p>
+        </div>
+
+        <div class="main_buttons">
+          <button id="cancel_button" class="main_buttons_cancel">Cancel</button>
+          <button id="delete_button" class="main_buttons_delete">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay when clicked on edit button => duplicate overlay -->
+
+    
+
+    <!-- Popup when clicked on delete button -->
+    <div class="delete_alert-parent hidden-d" id="pop_up_delete">
+    <div class="delete-alert-body">
+
+        <% if (initialParams.theme === 'dark') { %> 
+        <img  class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/dark-mode/check-circle-green.svg" alt="">
+        <% } else { %> 
+            <img class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+        <% } %> 
+
+        <p class="delete-alert-body_paragraph">Alert on <span class="alert-popup-name" id="delete-alert-name"></span>  deleted!</p>
+
+        <% if (initialParams.theme === 'dark') { %> 
+        <img class="delete-alert-body_close" id="delete_cross_btn" src="<%= initialParams.CDN %>/img/dark-mode/cross-blue.svg" alt="">
+        <% } else { %> 
+            <img class="delete-alert-body_close" id="delete_cross_btn" src="<%= initialParams.CDN %>/img/cross-blue.svg" alt="">
+        <% } %> 
+
+    </div>
+    </div>
+    <!-- </div> -->
+
+    <!-- Popup when clicked on edit button =>-->
+    <div class="delete_alert-parent hidden-d" id="pop_up_edit">
+    <div class="delete-alert-body">
+
+        <% if (initialParams.theme === 'dark') { %> 
+        <img  class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/dark-mode/check-circle-green.svg" alt="">
+        <% } else { %> 
+            <img class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+        <% } %> 
+
+        <p class="delete-alert-body_paragraph">Alert on <span class="alert-popup-name" id="edit-popup-name"> </span> <span id="popup-task">edited</span>!</p>
+
+        <% if (initialParams.theme === 'dark') { %> 
+        <img class="delete-alert-body_close" id="delete_cross_btn_edit" src="<%= initialParams.CDN %>/img/dark-mode/cross-blue.svg" alt="">
+        <% } else { %> 
+            <img class="delete-alert-body_close" id="delete_cross_btn_edit" src="<%= initialParams.CDN %>/img/cross-blue.svg" alt="">
+        <% } %> 
+
+    </div>
+    </div>
+    
+    <!-- Popup when clicked on plus icon and then click on create alert button -->
+    <div class="delete_alert-parent hidden-d" id="pop_up_create_page">
+        <div class="delete-alert-body">
+
+          <% if (initialParams.theme === 'dark') { %> 
+            <img  class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/dark-mode/check-circle-green.svg" alt="">
+          <% } else { %> 
+              <img class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+          <% } %> 
+
+          <p class="delete-alert-body_paragraph">Alert on <span class="alert-popup-name" id="create-popup-name"></span> created!</p>
+
+
+          <% if (initialParams.theme === 'dark') { %> 
+            <img class="delete-alert-body_close" id="delete_cross" src="<%= initialParams.CDN %>/img/dark-mode/cross-blue.svg" alt="">
+          <% } else { %> 
+              <img class="delete-alert-body_close" id="delete_cross" src="<%= initialParams.CDN %>/img/cross-blue.svg" alt="">
+          <% } %> 
+
+
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Error popup -->
+<div class="delete_alert-parent hidden-d" id="pop_up_error">
+  <div class="delete-alert-body">
+    <img class="delete-alert-body_checkmark" src="<%= initialParams.CDN %>/img/error-circle.svg" alt="">
+
+    <p class="delete-alert-body_paragraph" id="error-message"></p>
+
+    <% if (initialParams.theme === 'dark') { %>
+      <img class="delete-alert-body_close" onclick="closeCrossBtnError()" src="<%= initialParams.CDN %>/img/dark-mode/cross-blue.svg" alt="">
+    <% } else { %> 
+      <img class="delete-alert-body_close" onclick="closeCrossBtnError()" src="<%= initialParams.CDN %>/img/cross-blue.svg" alt="">
+    <% } %> 
+  </div>
+</div>
+
+<div class="overlay hidden-d maxlimit-alert-overlay">
+  <div class="maxlimit_overlay_main" id="maxlimit_overlay">
+    <div class="maxlimit_overlay_main_header">
+      <p class="maxlimit_overlay_main_header_1"><span id="utilised-alerts">50</span>/<span class="max-alerts">50</span> : maximum alert limit reached</p>
+      <p class="maxlimit_overlay_main_header_2">
+        To create new alerts, reduce the number of active alerts to less than <span class="max-alerts">50</span> by deleting older alerts.
+      </p>
+    </div>
+
+    <div class="main_buttons">
+      <button id="maxlimit-goto_active_button">Go to active alerts</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden-d socket-msg-overlay">
+  <div class="socket-msg_overlay_main" id="socket-msg_overlay">
+    <div class="socket-msg_overlay_main_header">
+      <p class="socket-msg_overlay_main_header_1">Broadcast Disconnected</p>
+      <p class="socket-msg_overlay_main_header_2">
+        Unable to connect to broadcast server. Kindly reload the page
+      </p>
+    </div>
+
+    <div class="main_buttons">
+      <button id="socket-msg-ok" onclick="closeOverlay(document.querySelector('.socket-msg-overlay'))">OK</button>
+    </div>
+  </div>
+</div>

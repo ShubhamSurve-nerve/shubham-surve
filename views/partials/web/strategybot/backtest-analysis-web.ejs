@@ -1,0 +1,254 @@
+<div
+  id="backtest__parentdiv"
+  class="backtest__parentdiv_class"
+  style="display: none"
+>
+  <!-- <div id="parent_noticediv" style="gap: 10px;">
+    <img src="/img/errorcirclebactesting.svg" />
+    <p style="white-space: nowrap;">
+      Following results are backtested results on historical data. These
+      historical simulations do not represent actual trading and have not been
+      executed in the live market.<a target="_blank" href="https://www.kotaksecurities.com/bulletins/automate-your-option-strategies-with-strategy-bot/">Know more</a>
+    </p>
+  </div> -->
+  <div id="parentdiv__pnlbardiv">
+   <div class="upperDiv" style="display: flex; justify-content: space-between; padding-top: 8px;">
+      <div class="pnlbarValues-div" style="display: flex; align-items: center; justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">P&L (A)</p>
+      <span style="color: #25C192;" id="p&Lvalue">00</span>
+    </div>
+    <div class="pnlbarValues-div" style="position: relative; display: flex; justify-content: center; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <div id="brokarege_infoPopup" class="hidden-d" style="position: absolute;">
+        <p style="margin-top: -6rem;
+          margin-left: 9.6rem;
+          white-space: nowrap;
+          background: black;
+          border-radius: 12px;
+          color: white;
+          width: max-content;
+          padding: 12px;">Brokerage rate is considered as Rs. 10 per order.</p>
+      </div>
+      <p class="resultPageTitles" style="display: flex; align-items: center; gap: 8px;">Brokerage (B)
+        <% if(initialParams.theme === 'dark') { %>
+          <img class="brokarage_infoicon" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/info-skyblue.svg">
+          <% } else { %>
+            <img class="brokarage_infoicon" style="cursor: pointer;" src="<%= initialParams.CDN %>/img/infoIconBlue_BT.svg">
+         <% } %>
+      </p>
+      <span id="brokerageVal">00</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex; justify-content: center; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <!-- <p class="resultPageTitles">Taxes and charges (C)</p>
+      <span>0</span> -->
+      <p class="resultPageTitles">Net P&L (A-B)</p>
+      <span id="netpnlVal" style="color: #25C192;">00</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex; justify-content: center; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; gap: 8px;">
+      <!-- <p class="resultPageTitles">Net P&L (A-B-C)</p>
+      <span id="netpnlVal" style="color: #25C192;">00</span> -->
+      <p class="resultPageTitles">Range</p>
+        <span id="rangeVal" style="letter-spacing: 1px; white-space: nowrap;">-/-/ - -/-/-</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex; justify-content: center; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 205px; opacity: 0;">
+      <!-- <p class="resultPageTitles">Taxes and charges (C)</p>
+      <span>0</span> -->
+      <p class="resultPageTitles">Net P&L (A-B)</p>
+      <span id="netpnlVal" style="color: #25C192;">00</span>
+    </div>
+    
+   </div>
+   <div class="parentdiv__pnlbardiv_separator"></div>
+   <div class="lowerDiv" style="display: flex; justify-content: space-between; padding-top: 16px; padding-bottom: 8px;">
+     <div class="pnlbarValues-div" style="display: flex; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">Max profit</p>
+      <span style="color: 2,00,000;" id="maxprofitVal">00</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex;  align-items: center; justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">Max loss</p>
+      <span id="maxlossVal" style="color: #FA474D;">00</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">Max win streak</p>
+      <span id="maxwinstreakVal" style="color: #25C192;">0</span>
+    </div>
+    <div class="pnlbarValues-div" style="display: flex; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">Max losing streak</p>
+      <span id="maxlosingstkVal" style="color: #FA474D;">0</span>
+    </div>
+     <div class="pnlbarValues-div" style="display: flex; align-items: center;justify-content: space-between; padding-left: 4px; padding-right: 4px; width: 224px;">
+      <p class="resultPageTitles">Expectancy ratio</p>
+      <span class="chartisUpperdivValues" id="expectancyRatioval">0</span>
+    </div>
+   </div>
+
+  </div>
+  <% if(initialParams.theme === 'dark') { %>
+    <div class="chartdiv" style="display: flex; gap: 8px; padding-top: 8px;">
+      <div id="parentdiv__chartdiv" style="gap: 8px; border-radius: 12px; height: 435px; width: 50%; box-shadow: 0px 6px 7px 0px #00000014;">
+        <div class="detailsDiv1 detailsdivsincharts" style="display: flex; justify-content: space-between; align-items: center;">
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Avg profit/trade</p>
+          <span class="chartisUpperdivValues" style="color: #25C192;" id="avgProfitTradeval">00</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">No. of trade</p>
+          <span class="chartisUpperdivValues" id="noOfTradeVal">0</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Win percent %</p>
+          <span class="chartisUpperdivValues" id="winPerVal">0</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Reward to risk ratio</p>
+          <span class="chartisUpperdivValues" id="rewardToRistRatio">0 Days</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Expectancy ratio</p>
+          <span class="chartisUpperdivValues"  id="ExpecRatioChart1">0</span>
+         </div>
+        </div>
+        <!-- Skeleton -->
+        
+
+        <div id="empty_stateBTchart1" class="hidden-dEmpty" style="height: 219px; width: 200px; gap: 8px; margin-left: 36%; margin-top: 72px;">
+          <div style="display: flex; align-items: center; flex-direction: column; ">
+              <img src="/img/dark-mode/emptystate.svg">
+            <div style="display: flex; align-items: center; justify-content: center;">
+              <P class="emptyState_resultPageBT"> No data to show</P>
+            </div>
+          </div>
+        </div>
+        <div id="myChart-parentdiv" style="margin-top: 16px; height: 325px; width: 98%; padding-left: 9px;">
+          <div id="chart-skeleton1" class="chart-skeleton hidden-d">
+          <div class="chart-area">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+          </div>
+        </div>
+          <canvas id="myChart"></canvas>
+        </div>
+      </div>
+      <div id="parentdiv__chartdiv" style="gap : 8px; border-radius: 12px; height: 435px; width: 50%; box-shadow: 0px 6px 7px 0px #00000014">
+        <div class="detailsDiv2 detailsdivsincharts" style="display: flex; justify-content: space-between; align-items: center;">
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Max Drawdown</p>
+          <span class="chartisUpperdivValues" style="color: #FA474D;" id="maxDDVal">00</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Return/MaxDD</p>
+          <span class="chartisUpperdivValues" id="returnMaxDdVal">0</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Duration of Max Drawdown</p>
+          <span class="chartisUpperdivValues" id="durOfMaxDD">0 Days</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Max trades in any Drawdown</p>
+          <span class="chartisUpperdivValues" id="maxTradesInanyDD">0</span>
+         </div>
+        </div>
+         <!-- Skeleton -->
+        
+        <div id="empty_stateBTchart2" class="hidden-dEmpty" style="height: 219px; width: 200px; gap: 8px; margin-left: 36%;margin-top: 72px;">
+          <img src="/img/dark-mode/emptystate.svg">
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <P class="emptyState_resultPageBT"> No data to show</P>
+          </div>
+        </div>
+        <div id="myChart-parentdiv2" style="margin-top: 16px; height: 325px; width: 98%; padding-left: 9px;">
+          <div id="chart-skeleton2" class="chart-skeleton hidden-d">
+          <div class="chart-area">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+          </div>
+        </div>
+        <canvas id="myChart2" ></canvas>
+        </div>
+        
+      </div>
+      </div>
+    <% } else { %>
+      <div class="chartdiv" style="display: flex; gap: 8px; padding-top: 8px;">
+      <div id="parentdiv__chartdiv" style="gap: 8px; border-radius: 12px; height: 435px; width: 50%; box-shadow: 0px 6px 7px 0px #00000014;">
+        <div class="detailsDiv1 detailsdivsincharts" style="display: flex; justify-content: space-between; align-items: center;">
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Avg profit/trade</p>
+          <span class="chartisUpperdivValues" style="color: #25C192;" id="avgProfitTradeval">00</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">No. of trade</p>
+          <span class="chartisUpperdivValues" id="noOfTradeVal">0</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Win percent %</p>
+          <span class="chartisUpperdivValues" id="winPerVal">0</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Reward to risk ratio</p>
+          <span class="chartisUpperdivValues" id="rewardToRistRatio">0 Days</span>
+         </div>
+         <div  style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Expectancy ratio</p>
+          <span class="chartisUpperdivValues"  id="ExpecRatioChart1">0</span>
+         </div>
+        </div>
+        
+
+        <div id="empty_stateBTchart1" class="hidden-dEmpty" style="height: 219px; width: 200px; gap: 8px; margin-left: 36%; margin-top: 72px;">
+          <img src="/img/strat-empty-state.svg">
+          <div style="display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            <P style="font-weight: 700; font-size: 18px; color: #2B31337A;"> No data to show</P>
+          </div>
+        </div>
+        <div id="myChart-parentdiv" style="margin-top: 16px; height: 325px; width: 98%; padding-left: 9px;">
+          <!-- Skeleton -->
+        <div id="chart-skeleton1" class="chart-skeleton hidden-d">
+          <div class="chart-area">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+          </div>
+        </div>
+          <canvas id="myChart"></canvas>
+        </div>
+      </div>
+      <div id="parentdiv__chartdiv" style="gap : 8px; border-radius: 12px; height: 435px; width: 50%; box-shadow: 0px 6px 7px 0px #00000014">
+        <div class="detailsDiv2 detailsdivsincharts" style="display: flex; justify-content: space-between; align-items: center;">
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Max Drawdown</p>
+          <span class="chartisUpperdivValues" style="color: #FA474D;" id="maxDDVal">00</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Return/MaxDD</p>
+          <span class="chartisUpperdivValues" id="returnMaxDdVal">0</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Duration of Max Drawdown</p>
+          <span class="chartisUpperdivValues" id="durOfMaxDD">0 Days</span>
+         </div>
+         <div style="display: flex; flex-direction: column; gap: 16px;">
+          <p class="chartisUpperdivTitles">Max trades in any Drawdown</p>
+          <span class="chartisUpperdivValues" id="maxTradesInanyDD">0</span>
+         </div>
+        </div>
+        
+        <div id="empty_stateBTchart2" class="hidden-dEmpty" style="height: 219px; width: 200px; gap: 8px; margin-left: 36%;margin-top: 72px;">
+          <img src="/img/strat-empty-state.svg">
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <P style="font-weight: 700; font-size: 18px; color: #2B31337A;"> No data to show</P>
+          </div>
+        </div>
+        <div id="myChart-parentdiv2" style="margin-top: 16px; height: 325px; width: 98%; padding-left: 9px;">
+           <!-- Skeleton -->
+        <div id="chart-skeleton2" class="chart-skeleton hidden-d">
+          <div class="chart-area">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+          </div>
+        </div>
+        <canvas id="myChart2" ></canvas>
+        </div>
+        
+      </div>
+      </div>
+    <% } %>
+</div>

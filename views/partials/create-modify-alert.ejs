@@ -1,0 +1,513 @@
+<div class="create-new-alert hidden-d">
+
+    <div class="search-symbol-container">
+        <div class="search-symbol flex-l" id="searched-contract">
+            <% if (initialParams.theme === 'dark') { %> 
+                <img id="create-modfiy-search" src="<%= initialParams.CDN %>/img/dark-mode/search.svg" alt="">
+            <% } else { %> 
+                <img id="create-modfiy-search"  src="<%= initialParams.CDN %>/img/search.svg" alt="">
+            <% } %> 
+            <div class="placeholder">Search for Stocks, Options….</div>
+            <div class="search-result-container hidden-d w-100">
+                <div class="search-result flex-sb">
+                    <div>
+                        <div>
+                            <span class="scrip-name" >ZOMATO</span>
+                            <span class="scrip-exch">NSE</span>
+                        </div>
+                        <div>
+                            <span id='0-search-alert_ltp' class="current-val">0.00</span>
+                            <span id='0-search-alert_point-change' class="c-red" >0.00</span>
+                            <span id='0-search-alert_per-change' class="c-red" > (0.00%)</span>
+                        </div>
+                    </div>
+                    <div id="cancel-searched-contract" >
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/close-columbia-blue.svg" alt="">
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/close-columbia-blue.svg" alt="">
+                        <% } %>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="search-symbol-active hidden-d">
+    <div class="w-100" style="padding: 12px 16px;">
+            <label class="search-symbol flex">
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img class="search-img" src="<%= initialParams.CDN %>/img/dark-mode/search.svg" alt="">
+                <% } else { %> 
+                    <img class="search-img" src="<%= initialParams.CDN %>/img/search.svg" alt="">
+                <% } %> 
+                <input id="search-contract" type="text" >
+                <% if (initialParams.theme === 'dark') { %> 
+                    <img  src="<%= initialParams.CDN %>/img/dark-mode/close-columbia-blue.svg" alt="" onclick="closeSearchContract()">
+                <% } else { %> 
+                    <img src="<%= initialParams.CDN %>/img/close-columbia-blue.svg" alt="" onclick="closeSearchContract()">
+                <% } %>
+                
+            </label>
+        </div>
+        <div class="search-contract-dropdown">
+            <!-- <div class="search-contract-row">Zomato</div>
+            <div class="search-contract-row">Zomato</div>
+            <div class="search-contract-row">Zomato</div>
+            <div class="search-contract-row">Zomato</div> -->
+        </div>
+       
+    </div>
+    <div class="alert-based-on-container">
+        <p>Based on</p>
+        <div class="flex-sb" style="gap: 12px;" >
+            <div class="w-100">
+                <input id="based-on-price" type="radio" name="based-on-option" onclick="selectBasedOnOption('price')" value="price" class="price hidden-d" disabled> 
+                <label class="based-on-option" for="based-on-price">
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/rupee.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/rupee.svg" alt="">
+                    <% } %> 
+                    <span>Price</span>
+                </label>
+            </div>            
+            <div class="w-100">
+                <input id="based-on-qty" type="radio" name="based-on-option" onclick="selectBasedOnOption('quantity')" value="quantity" class="quantity hidden-d" disabled>
+                <label for="based-on-qty" class="based-on-option">
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/quantity.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/quantity.svg" alt="">
+                    <% } %> 
+                    <span>Quantity</span>
+                </label>
+            </div>            
+            <div class="w-100">
+                <input id="based-on-greeks" type="radio" name="based-on-option" onclick="selectBasedOnOption('greeks')" value="greeks" class="greeks hidden-d" disabled>
+                <label for="based-on-greeks" class="based-on-option">
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/greeks.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/greeks.svg" alt="">
+                    <% } %> 
+                <span>Greeks</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-mid">
+        <div class="notif-container">
+            <p style="margin-bottom: 6px;">Notify me when</p>
+            <div class="notif-container_options flex-sb" onclick="opennotifOverlay()">
+                <span id="notif-opt">Last traded price</span>
+                <span>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/dropdown2.svg" alt="">
+                    <% } %>
+                </span>                
+            </div>
+            <div class="currently-container flex-l">
+                <span class="current-label">Currently at:</span>
+                <div class="flex-l">
+                    <span class="rupee-symbol hidden-d">₹</span>
+                    <span id="currently-at-val">-</span>
+                    <span class="percent-symbol hidden-d">%</span>
+                </div>
+               
+            </div>
+        </div>
+        <div class="rel-container">
+            <div class="relational-selector-label flex-l">
+                <p data-option="above" id="relational-selector-opt" class="hidden-d">Moves above</p>
+                <span style="margin-left: 7px;" class="hidden-d">
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="">
+                    <% } else { %> 
+                        <img src="<%= initialParams.CDN %>/img/dropdown2.svg" alt="">
+                    <% } %>
+                </span> 
+                <div class="rel-opts-cont flex-l">
+                    <span class="rel-opt rel-opt_disabled" data-option="above" data-value="Moves above">Moves above</span>
+                    <span class="rel-opt rel-opt_disabled" data-option="below" data-value="Moves below">Moves below</span>
+                    <span class="rel-opt rel-hits-opt rel-opt_disabled" data-option="hits" data-value="Hits">Hits</span>
+                </div>
+            </div>
+            <div class="rel-above-below-container">
+                <div class="rel-input-cont flex-sb fw-blue ">
+                    <div style="width: 100%; height: 100%;"  class="rel-num-label flex-l w-100">
+                        <span class="rel-price rupee-symbol hidden-d">₹</span>
+                        <input id="rel-num-input" value="0.00" style="height: 100%;" class="rel-input w-100" type="number" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" onpaste="return false" disabled>
+                        <span class="rel-price percent-symbol hidden-d">%</span>
+                        <label class="rel-num-label flex-l" for="rel-num-input" style="height: 100%;" > </label>
+                    </div>
+
+                    <div style="width: 100%; height: 100%;" class="rel-per-label flex-l w-100 hidden-d">
+                        <input id="rel-per-input" value="0.00" min="0.00" max="9999.99" class="rel-input" type="number" inputmode="decimal" pattern="\d*" onkeypress="return /[-0.0-9.9]/i.test(event.key)" onpaste="return false">
+                        <label onclick="focusThis()" style="text-wrap: nowrap; height:auto;" for="rel-per-input" class="rel-percent hidden-d w-100">% of <span class="notif-opt-val">LTP</span></label>
+                        <!-- <label for="rel-per-input" onclick="focusThis()" class="rel-price percent-symbol hidden-d w-100 flex-l">%</label> -->
+                    </div>
+                    
+                    <div class="price-percent-container flex-sb">
+                        <div class="price-percent-label flex-l" onclick="togglePricePercent()">
+                            <p data-option="Value" id="price-percent-opt">Value</p>
+                            <span>
+                                <% if (initialParams.theme === 'dark') { %> 
+                                    <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="">
+                                    <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="">
+                                <% } else { %> 
+                                    <img src="<%= initialParams.CDN %>/img/dropdown2.svg" alt="">
+                                    <img src="<%= initialParams.CDN %>/img/dropdown2.svg" alt="">
+                                <% } %>
+                            </span> 
+                        </div>
+                        <div class="price-percent-overlay hidden-d">
+                            <div class="overlay-model">
+                                <div class="price-percent-overlay_body">
+                                    <label class="price-percent-opt" id="price-toggle-opt" onclick="selectMovesOpt('price')">
+                                        <p class="price-percent-opt-position">Value</p>
+                                        <input checked data-option="above" type="radio" name="price-percent-checkbox" value="Value" class="hidden-d">
+                                        
+                                    </label>
+                                    <label class="price-percent-opt" id="percent-toggle-opt" onclick="selectMovesOpt('percent')">
+                                        <p class="price-percent-opt-position">Percentage</p>
+                                        <input  data-option="below" type="radio" name="price-percent-checkbox" value="Percentage" class="hidden-d">
+                                        
+                                    </label>
+                                    <span class="active-rel-option active-price">
+                                    </span>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>   
+                    <!-- <div class="price-percent-toggle flex-sb">
+                        <span id="price-toggle-opt" onclick="selectMovesOpt('price')">
+                            <% if (initialParams.theme === 'dark') { %> 
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/rupee2.svg" alt="">
+                            <% } else { %> 
+                                <img src="<%= initialParams.CDN %>/img/rupee2.svg" alt="">
+                            <% } %>
+                            <span>1</span>
+                        </span>
+                        <span id="percent-toggle-opt" onclick="selectMovesOpt('percent')">
+                            <% if (initialParams.theme === 'dark') { %> 
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/percent.svg" alt="">
+                            <% } else { %> 
+                                <img src="<%= initialParams.CDN %>/img/percent.svg" alt="">
+                            <% } %>
+                        </span>                        
+                        <span class="active-rel-option active-price">
+                            <% if (initialParams.theme === 'dark') { %> 
+                                <img src="<%= initialParams.CDN %>/img/dark-mode/rupee-blue.svg" alt="">
+                            <% } else { %> 
+                                <img src="<%= initialParams.CDN %>/img/rupee-blue.svg" alt="">
+                            <% } %>
+                            <span class="active-rupee" >1</span>
+                        </span>
+                    </div>    -->
+                    <div class="error-state">
+                        <img src="<%= initialParams.CDN %>/img/error-circle.svg" alt="error">
+                    </div>             
+                </div>
+                <div class="rel-label">
+                    <div class="price-active-label">
+                        <span id="rel-per-val">0.00%</span>
+                        <span class="rel-opt-val">above</span>
+                        <span class="notif-opt-val">LTP</span>
+                    </div>
+                    <div class="percent-active-label hidden-d"><span class="target-label">Target: </span><span class="iv-rupee-symbol rupee-symbol hidden-d">₹</span> <span id="rel-num-val">0</span><span class="intraday-unit hidden-d"></span></div>
+                </div>
+                <div class="error-label">Alert condition already met</div>
+                <div class="max-limit-error max-alert-limit-error hidden-d">Max alert limit: 9999.99% of <span id="max-alert-limit-field">LTP</span></div>
+                <div class="max-limit-error max-quantity-input-error hidden-d">Max alert limit: 100 Cr</div>
+                <div class="max-limit-error max-greeks-input-error hidden-d">Max alert limit: 9999.9999</div>
+            </div>
+            <div class="rel-hits-container hidden-d">
+                <div class="hits-container_options flex-sb" onclick="openHitsOverlay()">
+                    <span id="hits-opt" data-option="dailyHigh">Day high</span>
+                    <span class="dropdown-arrow">
+                        <% if (initialParams.theme === 'dark') { %> 
+                            <img src="<%= initialParams.CDN %>/img/dark-mode/dropdown.svg" alt="">
+                        <% } else { %> 
+                            <img src="<%= initialParams.CDN %>/img/dropdown2.svg" alt="">
+                        <% } %>
+                    </span>  
+                    <div class="error-state">
+                        <img src="<%= initialParams.CDN %>/img/error-circle.svg" alt="error">
+                    </div>               
+                </div>
+                <div class="error-label">Alert condition already met</div>
+                <div class="hits-value-label">  <span id="hits-value">0.00</span> </div>
+            </div>           
+        </div>        
+    </div>
+    <div class="add-note-container">
+        <label class="flex-sb fw-blue add_a_note">
+            <input id="add-note-input" maxlength="42" oninput="handleNoteInput(this)" type="text" placeholder="Add a note" class="w-100 input_add_note" disabled>
+            <div style="padding-left: 1rem;">
+                <span id="note-length">0</span><span>/42</span>
+            </div>
+        </label>
+        <p>ALERTS REMAIN ACTIVE FOR 1 YEAR FROM CREATION</p>
+    </div>
+    <!-- overlays -->
+    <!-- notification overlay -->
+    <div class="notif-overlay overlay hidden-d">
+        <div class="overlay-model">
+            <div class="notif-overlay_header flex-sb">
+                <p>Notify me when</p>
+                <button>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img id="close-notif-overlay" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                    <% } else { %> 
+                        <img id="close-notif-overlay" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+                    <% } %>
+                </button>                
+            </div>
+            <div class="notif-overlay_body price-based-notif-overlay_body">
+
+                <label class="notif-opt">
+                    <p>Last traded price<span class="ltp-label"></span></p>
+                    <input checked data-option="ltp" type="radio" name="price-notif-checkbox" value="Last traded price" data-label="LTP" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+
+                <label class="notif-opt index-contract-hide">
+                    <p>Bid</p>
+                    <input data-option="bid" type="radio" name="price-notif-checkbox" value="Bid" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt index-contract-hide">
+                    <p>Ask</p>
+                    <input data-option="ask" type="radio" name="price-notif-checkbox" value="Ask" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Open</p>
+                    <input data-option="open" type="radio" name="price-notif-checkbox" value="Open" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Close</p>
+                    <input data-option="close" type="radio" name="price-notif-checkbox" value="Close" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Day change</p>
+                    <input data-option="percentChange" type="radio" name="price-notif-checkbox" value="Day change" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt index-contract-hide">
+                    <p>Days avg. price</p>
+                    <input data-option="dayVWAP" type="radio" name="price-notif-checkbox" value="Days avg. price" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt index-contract-hide">
+                    <p>Weeks avg. price</p>
+                    <input data-option="weekVWAP" type="radio" name="price-notif-checkbox" value="Weeks avg. price" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                
+            </div>
+            <div class="notif-overlay_body quantity-based-notif-overlay_body hidden-d">
+                <label class="notif-opt">
+                    <p>Last traded quantity</p>
+                    <input checked data-option="ltq" type="radio" name="quantity-notif-checkbox" data-label="LTQ" value="Last traded quantity" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Days volume traded</p>
+                    <input data-option="volTraded" type="radio" name="quantity-notif-checkbox" value="Days volume traded" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Total bid quantity</p>
+                    <input data-option="totBidQty" type="radio" name="quantity-notif-checkbox" value="Total bid quantity" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Total offer quantity</p>
+                    <input data-option="totOfferQty" type="radio" name="quantity-notif-checkbox" value="Total offer quantity" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt oi-notif-opt">
+                    <p>Open interest</p>
+                    <input data-option="oi" type="radio" name="quantity-notif-checkbox" value="Open interest" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+            </div>
+            <div class="notif-overlay_body greeks-based-notif-overlay_body hidden-d">
+                <label class="notif-opt">
+                    <p>Delta</p>
+                    <input checked data-option="delta" type="radio" name="greeks-notif-checkbox" value="Delta" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Theta</p>
+                    <input data-option="theta" type="radio" name="greeks-notif-checkbox" value="Theta" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Vega</p>
+                    <input data-option="vega" type="radio" name="greeks-notif-checkbox" value="Vega" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Gamma</p>
+                    <input data-option="gamma" type="radio" name="greeks-notif-checkbox" value="Gamma" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Decay</p>
+                    <input data-option="decay" type="radio" name="greeks-notif-checkbox" value="Decay" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="notif-opt">
+                    <p>Implied volatility</p>
+                    <input data-option="iv" type="radio" name="greeks-notif-checkbox" data-label="IV" value="Implied volatility" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- relational-selector overlay -->
+    <div class="rel-overlay overlay hidden-d">
+        <div class="overlay-model">
+            <div class="rel-overlay_header flex-sb">
+                <p>Condition</p>
+                <button>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img id="close-rel-overlay" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                    <% } else { %> 
+                        <img id="close-rel-overlay" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+                    <% } %>
+                </button>                
+            </div>
+            <div class="rel-overlay_body">
+                <label class="rel-opt">
+                    <p>Moves above</p>
+                    <input checked data-option="above" type="radio" name="rel-checkbox" value="Moves above" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="rel-opt">
+                    <p>Moves below</p>
+                    <input  data-option="below" type="radio" name="rel-checkbox" value="Moves below" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="rel-opt hits-rel-opt" >
+                    <p>Hits <span class="hits-subtitle">(Day high, day low, wee...)</span></p>
+                    <input  data-option="hits" type="radio" name="rel-checkbox" value="Hits" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- hits overlay -->
+    <div class="hits-overlay overlay hidden-d">
+        <div class="overlay-model">
+            <div class="hits-overlay_header flex-sb">
+                <p>Hits</p>
+                <button>
+                    <% if (initialParams.theme === 'dark') { %> 
+                        <img id="close-hits-overlay" src="<%= initialParams.CDN %>/img/dark-mode/cancel-grey.svg" alt="">
+                    <% } else { %> 
+                        <img id="close-hits-overlay" src="<%= initialParams.CDN %>/img/cancel.svg" alt="">
+                    <% } %>
+                </button>                
+            </div>
+            <div class="hits-overlay_body">
+                <label class="hits-opt oi-hits-opt">
+                    <p>Day high</p>
+                    <input data-option="dailyHigh" type="radio" name="hits-checkbox" value="Day high" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt oi-hits-opt">
+                    <p>Day low</p>
+                    <input data-option="dailyLow" type="radio" name="hits-checkbox" value="Day low" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>7 days high</p>
+                    <input  data-option="weeklyHigh" type="radio" name="hits-checkbox" value="7 days high" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>7 days low</p>
+                    <input  data-option="weeklyLow" type="radio" name="hits-checkbox" value="7 days low" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>30 days high</p>
+                    <input  data-option="monthlyHigh" type="radio" name="hits-checkbox" value="30 days high" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>30 days low</p>
+                    <input  data-option="monthlyLow" type="radio" name="hits-checkbox" value="30 days low" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>52 week high</p>
+                    <input  data-option="yearlyHigh" type="radio" name="hits-checkbox" value="52 week high" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                <label class="hits-opt">
+                    <p>52 week low</p>
+                    <input  data-option="yearlyLow" type="radio" name="hits-checkbox" value="52 week low" class="hidden-d">
+                    <img src="<%= initialParams.CDN %>/img/check-circle-green.svg" alt="">
+                </label>
+                
+                
+                
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- footers -->
+    <div class="create-alert-btn-container footer">
+        <button id="create-modify-alert" class="create-alert" disabled >Create alert</button>
+    </div>
+</div>
+
+<div class="create-loading loading-state hidden-d">
+    <div class="create-loading-sec" style="height: 32%">
+        <div class="loading-bar34per" style="margin-bottom: 2rem;"></div>
+        <div class="loading-bar11per"></div>
+        <div class="loading-bar100per"></div>
+    </div>
+    <div class="create-loading-sec sec_mid" style="height: 43%">
+        <div class="loading-bar21per"></div>
+        <div class="loading-bar100per"></div>
+        <div class="loading-bar21per"></div>
+        <div class="loading-bar100per"></div>
+    </div>
+    <div class="create-loading-sec" style="height: 25%">
+        <div class="loading-bar100per"></div>
+    </div>
+    <div class="create-alert-btn-container footer">
+        <button class="create-alert" disabled >Create alert</button>
+    </div>
+</div>
+
+<div class="overlay hidden-d duplicate-overlay">
+    <div class="duplicate_overlay_main delete_overlay_main">
+      <div class="delete_overlay_main_header">
+        <p class="delete_overlay_main_header_1">Duplicate alert</p>
+        <p class="delete_overlay_main_header_2">
+          An alert with the same condition already exists.
+        </p>
+      </div>
+
+      <div class="main_buttons">
+        <button class="main_buttons_discard">Discard</button>
+        <button class="main_buttons_replace" id="replaceBtn">Replace</button>
+      </div>
+    </div>
+  </div>

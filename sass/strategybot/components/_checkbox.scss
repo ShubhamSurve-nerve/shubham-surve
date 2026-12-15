@@ -1,0 +1,197 @@
+.trade-container__checkbox {
+    display: block;
+    position: relative;
+    height: 1.4rem;
+    width: 1.4rem;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    input {
+        display: none;
+    }
+
+    span {
+        cursor: pointer;
+        border-radius: 0.2rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 14px;
+        width: 14px;
+        border: 0.1rem solid $color-black-secondary;
+    }
+
+    & input:checked ~ span {
+        background-color:#1EB386;;
+        border: 0.1rem solid transparent;
+        cursor: pointer;
+    }
+
+    span:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    & input:checked ~ span:after {
+        display: block;
+    }
+
+    & span:after {
+        left: 19%;
+        top: 45%;
+        width: 0.4rem;
+        height: 0.9rem;
+        border: solid #fff;
+        border-width: 0 0.18rem 0.18rem 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg) translate(-50%, -50%);
+    }
+}
+
+.web{
+    .trade-container__checkbox{
+        height: 1.8rem;
+        width: 1.8rem;
+        span {
+            height: 16px;
+            width: 16px;
+        }
+
+        & span:after{
+            left: 22%;
+            top: 44%;
+            width: 0.45rem;
+            height: 1rem;
+        }
+    }
+}
+
+.strategy-price__checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    margin: 2rem 0;
+    position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    font-weight: 400;
+    font-size: 1.32rem;
+    color: $color-black-secondary;
+
+    input {
+        display: none;
+    }
+
+    span {
+        border-radius: 0.4rem;
+        margin-right: 0.7rem;
+        position: relative;
+        top: 0;
+        left: 0;
+        height: 1.5rem;
+        width: 1.5rem;
+        border: 0.1rem solid $color-black-secondary;
+    }
+
+    & input:checked ~ span {
+        background-color: $color-green;
+        border: 0.1rem solid transparent;
+    }
+
+    span:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    & input:checked ~ span:after {
+        display: block;
+    }
+
+    & span:after {
+        left: 28%;
+        top: 47%;
+        width: 0.4rem;
+        height: 0.7rem;
+        border: solid #fff;
+        border-width: 0 0.18rem 0.18rem 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg) translate(-50%, -50%);
+    }
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    margin: 2rem 0;
+    position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    font-weight: 400;
+    font-size: 1.32rem;
+    color: $color-black-secondary;
+
+    input {
+        display: none;
+    }
+
+    span {
+        border-radius: 0.4rem;
+        margin-right: 0.7rem;
+        position: relative;
+        top: 0;
+        left: 0;
+        height: 1.5rem;
+        width: 1.5rem;
+        border: 0.1rem solid $color-black-secondary;
+    }
+
+    & input:checked ~ span {
+        background-color: $color-green;
+        border: 0.1rem solid transparent;
+    }
+
+    span:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    & input:checked ~ span:after {
+        display: block;
+    }
+
+    & span:after {
+        left: 28%;
+        top: 47%;
+        width: 0.4rem;
+        height: 0.7rem;
+        border: solid #fff;
+        border-width: 0 0.18rem 0.18rem 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg) translate(-50%, -50%);
+    }
+}
+
+//13-10-2022
+.dark-theme{
+    .trade-container__checkbox,
+    .strategy-price__checkbox,
+    .checkbox
+    {
+        span {
+            border: 0.1rem solid #B5C4CC;
+        }
+    }
+}

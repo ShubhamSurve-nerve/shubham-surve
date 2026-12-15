@@ -1,0 +1,147 @@
+13/2/2026, 5:04:20.757 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:05:53.050 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:05:57.102 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:05:57.107 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:05:57.114 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:05:57.115 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:05:57.499 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:05:57.600 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:06:00.588 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:06:00.730 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:06:06.080 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:06:23.977 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:06:36.079 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:06:37.986 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:06:38.372 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:06:38.515 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:06:41.468 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:06:41.485 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:06:44.869 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:06:56.069 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:06:56.071 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:06:56.073 pm : Error occured in fetchRdmStrategies proceed function : ReferenceError: response is not defined UCC: N3RV32o18
+13/2/2026, 5:08:01.449 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:08:02.097 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:08:02.231 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:08:07.092 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:08:07.100 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:08:12.341 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:08:12.347 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:10:06.358 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:10:06.794 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:10:06.924 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:10:10.502 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:10:10.507 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:10:14.310 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:10:17.998 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:10:18.002 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:10:23.122 pm : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of undefined (reading 'list_AccountIDs') UCC: N3RV32o18
+13/2/2026, 5:11:00.381 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:11:01.483 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:11:01.640 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:11:04.826 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:11:04.839 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:11:08.267 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:11:08.271 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:11:29.015 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:12:41.457 pm : Strategybot SLT request received: N3RV32o17
+13/2/2026, 5:12:44.094 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:12:44.239 pm : SLT page loaded: N3RV32o17
+13/2/2026, 5:12:48.330 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+13/2/2026, 5:12:48.571 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:12:49.665 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:12:49.740 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:12:53.151 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:12:54.124 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:12:56.900 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:12:56.902 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:13:48.811 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:13:49.613 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:13:49.713 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:13:52.394 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:13:52.524 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:13:55.818 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:13:55.820 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:14:38.126 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:14:43.814 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:14:43.932 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:14:45.420 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:14:45.424 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:14:48.783 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:14:48.786 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:15:32.243 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:15:32.962 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:15:33.119 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:15:34.717 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:15:34.723 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:15:37.335 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:15:37.338 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:15:57.137 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:15:57.409 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:15:57.451 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:16:01.633 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:16:02.131 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:16:03.875 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:16:03.884 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:16:32.622 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:16:32.876 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:16:32.994 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:16:34.990 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:16:34.998 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:16:39.167 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:16:39.170 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:16:49.396 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:16:49.675 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:16:49.748 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:16:51.512 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:16:51.534 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:17:06.985 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:17:07.371 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:17:07.486 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:17:09.397 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:17:09.647 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:21:46.311 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:21:46.312 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:22:45.358 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:22:45.668 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:22:45.746 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:22:48.302 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:22:48.837 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:22:50.816 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:22:50.818 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:24:48.240 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:24:48.695 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:24:48.806 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:24:51.127 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:24:51.131 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:24:54.280 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:24:54.282 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:26:45.906 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:26:46.175 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:26:46.265 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:26:48.768 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:26:48.890 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:26:51.670 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:27:21.661 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:27:40.527 pm : error while formating date in RDM dropdownTypeError: Cannot read properties of undefined (reading 'replace') UCC: N3RV32o18
+13/2/2026, 5:27:40.530 pm : Error occurred in navigatePage: TypeError: Cannot read properties of undefined (reading 'slice') UCC: N3RV32o18
+13/2/2026, 5:27:43.865 pm : Error occurred in the targetDatePrintTimestamp: TypeError: Cannot read properties of undefined (reading 'list_AccountIDs') UCC: N3RV32o18
+13/2/2026, 5:27:51.269 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:27:51.730 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:27:51.820 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:27:53.397 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:27:54.014 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:27:58.052 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:28:27.687 pm : Error occured in fetchScenarioRefresh : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:28:45.433 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:28:45.738 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:28:45.855 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:28:48.145 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:28:48.910 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:28:59.157 pm : Error occured in setDefaultTooltipLine : TypeError: Cannot read properties of undefined (reading 'setActiveElements') UCC: N3RV32o18
+13/2/2026, 5:29:13.493 pm : Error occurred in findAndUpdateOrderSlices : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o18
+13/2/2026, 5:29:40.112 pm : Strategybot SLT request received: N3RV32o18
+13/2/2026, 5:29:40.435 pm : [USER_AUTH] N3RV32o18:Login successful. Journey:HOME_PAGE
+13/2/2026, 5:29:40.520 pm : SLT page loaded: N3RV32o18
+13/2/2026, 5:29:42.673 pm : Strategy Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18
+13/2/2026, 5:29:43.172 pm : Fast Socket Connection successful. SLT: N3RV32o18 UCC: N3RV32o18

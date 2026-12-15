@@ -1,0 +1,105 @@
+9/1/2026, 5:41:45.187 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 5:41:46.337 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 5:41:46.573 pm : SLT page loaded: N3RV32o17
+9/1/2026, 5:41:47.456 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 5:41:48.323 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:12:26.553 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:12:31.055 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:12:32.408 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:12:35.386 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:14:18.657 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:14:25.256 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 6:14:25.650 pm : Error occured in closeOverlay : TypeError: Cannot read properties of null (reading 'style') UCC: N3RV32o17
+9/1/2026, 6:15:01.862 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:15:02.445 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:15:02.549 pm : SLT page loaded: N3RV32o17
+9/1/2026, 6:15:03.070 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:15:04.031 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:15:04.310 pm : Invalid response from Margin API: [object Promise] UCC: N3RV32o17
+9/1/2026, 6:15:04.316 pm : Error occured in marginCal : TypeError: Failed to execute 'json' on 'Response': body stream already read UCC: N3RV32o17
+9/1/2026, 6:19:08.043 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:19:08.345 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:19:08.870 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:19:10.377 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:19:19.343 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:19:20.002 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:19:20.106 pm : SLT page loaded: N3RV32o17
+9/1/2026, 6:19:20.708 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:19:21.351 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:27:03.388 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:27:05.772 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:27:05.880 pm : SLT page loaded: N3RV32o17
+9/1/2026, 6:27:11.510 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:27:12.200 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:27:12.309 pm : SLT page loaded: N3RV32o17
+9/1/2026, 6:27:13.246 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:27:14.108 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:28:42.886 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:28:43.518 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:28:43.764 pm : SLT page loaded: N3RV32o17
+9/1/2026, 6:28:44.545 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:28:45.320 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:56:22.344 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:56:25.896 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:56:31.874 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:56:32.207 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 6:59:02.505 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:59:12.513 pm : Error occured in validate api: Error: Request time out, SLT: N3RV32o17
+9/1/2026, 6:59:24.668 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 6:59:25.372 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 6:59:25.535 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:00:08.776 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:00:09.761 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:05:32.114 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:05:32.704 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:05:32.833 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:05:33.788 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:05:34.596 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:08:07.952 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:08:16.379 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:08:16.560 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:08:17.797 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:08:18.402 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:11:01.765 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:11:02.186 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:11:02.339 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:11:02.938 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:11:03.691 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:11:18.762 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:11:19.306 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:11:19.422 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:11:20.510 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:11:21.513 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:11:49.638 pm : Error occured in closeTPSLPage : TypeError: Cannot read properties of undefined (reading 'target') UCC: N3RV32o17
+9/1/2026, 7:15:09.201 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:15:09.872 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:15:09.988 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:15:10.759 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:15:11.664 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:19:04.700 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:19:05.439 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:19:05.569 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:19:06.422 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:19:07.438 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:28:04.883 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:28:57.031 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:29:16.142 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:29:26.482 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:29:28.167 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:29:39.213 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:33:24.496 pm : Error occurred in findAndUpdateOrderSlices : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:33:29.014 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:33:29.755 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:33:29.893 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:33:30.855 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:33:31.430 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:33:35.412 pm : Error occurred in findAndUpdateOrderSlices : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:34:21.515 pm : Error occured in renderAddedTradesModal : TypeError: Cannot convert undefined or null to object UCC: N3RV32o17
+9/1/2026, 7:34:38.588 pm : Error occurred in findAndUpdateOrderSlices : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:34:46.633 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:34:59.947 pm : Error occured in modifyTradesAndRequest : TypeError: Cannot read properties of undefined (reading 'forEach') UCC: N3RV32o17
+9/1/2026, 7:37:23.010 pm : Strategybot SLT request received: N3RV32o17
+9/1/2026, 7:37:23.947 pm : [USER_AUTH] N3RV32o17:Login successful. Journey:HOME_PAGE
+9/1/2026, 7:37:24.061 pm : SLT page loaded: N3RV32o17
+9/1/2026, 7:37:25.062 pm : Strategy Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17
+9/1/2026, 7:37:26.945 pm : Fast Socket Connection successful. SLT: N3RV32o17 UCC: N3RV32o17

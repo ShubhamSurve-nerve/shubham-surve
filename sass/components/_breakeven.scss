@@ -1,0 +1,82 @@
+.breakeven-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1012;
+
+    @media only screen and (min-width: 480px) {
+        width: 480px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.breakeven-modal {
+    width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 0.8rem;
+    overflow: hidden;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #D6F2FA;
+        padding: 2rem 1.5rem;
+    }
+
+    &__title {
+        font-weight: 500;
+        font-size: 1.6rem;
+        color: #003366;
+    }
+
+    &__close {
+        width: 1.3rem;
+    }
+
+    &__body {
+        span {
+            display: block;
+            text-align: center;
+            margin: 1.4rem;
+            color: #424F56;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+    }
+
+}
+
+.dark-theme {
+    .breakeven-modal {
+        background-color: #1D242A;
+
+        &__header {
+            background-color: #000;
+        }
+
+        &__title {
+            color: #fff;
+        }
+
+        &__body {
+            span {
+                color: #fff;
+            }
+        }
+
+        &__body-oc {
+            span {
+                color: #fff;
+            }
+        }
+    }
+}
