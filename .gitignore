@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/Contract Files/
+public/js/index-*.js
+public/css/**
+!public/css/error-style.css
+!public/css/external/**
+!public/css/sb-drum.css
+!public/css/drum.css
